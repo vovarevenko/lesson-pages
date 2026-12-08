@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Урок 001 · am/is/are + диагностика</title>
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --card:#ffffff; --line:#e3e1dc;
+  --accent:#2457c5; --accent-bg:#e8eefc; --ok:#1f7a3a; --bad:#b3261e; --gap:#a0a0a8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121214; --fg:#ececef; --muted:#a1a1a8; --card:#1c1c20; --line:#33333a;
+    --accent:#8fb0ff; --accent-bg:#1f2a44; --ok:#6fd38c; --bad:#ff8a80; --gap:#77777f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:19px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:1.5em;line-height:1.25;margin:.4em 0 .2em}
+h2{font-size:1.25em;margin:1.8em 0 .5em;padding-top:.6em;border-top:2px solid var(--line)}
+h3{font-size:1.05em;margin:1.3em 0 .4em}
+p,ul{margin:.5em 0}
+ul{padding-left:1.2em}
+li{margin:.25em 0}
+.sub{color:var(--muted);font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.theory{border-left:4px solid var(--accent)}
+.note{background:var(--accent-bg);border-radius:10px;padding:10px 12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95em}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-bg)}
+.en{font-weight:600}
+.x{color:var(--bad)} .v{color:var(--ok)}
+.ref{font-size:.9em;color:var(--muted)}
+.task{margin-top:1.4em}
+.task-h{font-weight:700}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.n{display:inline-block;min-width:2.6em;font-weight:700;color:var(--accent)}
+.gap{color:var(--gap);letter-spacing:1px}
+.opts{margin:.3em 0 0 2.6em;color:var(--fg)}
+.opts span{display:inline-block;margin-right:.9em}
+.opts b{color:var(--accent)}
+/* поля ввода показываются только при включённом JavaScript */
+.jsonly{display:none}
+.js .jsonly{display:block}
+.js .nojs{display:none}
+.ans{margin:.45em 0 0 2.6em}
+input[type=text],input[type=number],textarea{
+  width:100%;font:inherit;font-size:18px;color:var(--fg);background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{min-height:4.5em;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;min-width:46px;height:44px;padding:0 12px;border-radius:22px;
+  border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;padding:14px;margin:12px 0;border-radius:12px;
+  border:0;background:var(--accent);color:var(--bg)}
+.btn.secondary{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+#out{min-height:10em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+#msg{font-weight:600;color:var(--ok);min-height:1.5em}
+.timer{font-size:.9em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Урок 001 · am / is / are</h1>
+<p class="sub">Murphy, «Essential Grammar in Use», разделы 1–2 + короткая диагностика · ~45 минут</p>
+
+<div class="card">
+<p><b>Цель урока:</b> понять твой текущий уровень по всей книге и уверенно строить предложения и вопросы с <span class="en">am / is / are</span>.</p>
+<table>
+<tr><th>Блок</th><th>Что делаем</th><th>Мин.</th></tr>
+<tr><td>1</td><td>Диагностика: задание 1 (26 вопросов)</td><td>15</td></tr>
+<tr><td>2</td><td>Раздел 1: am/is/are — теория, задания 2–6</td><td>15</td></tr>
+<tr><td>3</td><td>Раздел 2: вопросы с am/is/are — теория, задания 7–10</td><td>12</td></tr>
+<tr><td>4</td><td>Отправь ответы</td><td>3</td></tr>
+</table>
+<p class="sub">Если 45 минут закончились, а блок 3 не сделан — ничего страшного: отправь то, что есть. Остаток перейдёт в следующий урок.</p>
+</div>
+
+<div class="note nojs">
+<b>Как отвечать (поля для ввода не отображаются).</b> Пиши ответы в Telegram одним сообщением: первая строка <b>Урок 001</b>, дальше по строке на задание — номер и ответ, например:<br>
+<span class="en">1.1 D<br>1.2 C?<br>2.1 she's<br>3.1 is</span><br>
+В конце добавь: <b>Время: … мин</b>, <b>Трудно: …</b> и пару слов о себе (см. блок 4).
+</div>
+<div class="note jsonly">
+Ответы вводи прямо на странице — они сохраняются сами, страницу можно закрыть и вернуться. В конце нажми <b>«Скопировать ответы»</b> и вставь текст в Telegram.
+<span class="timer" id="timerTop"></span>
+</div>
+
+<!-- ============ БЛОК 1 ============ -->
+<h2>Блок 1. Диагностика (~15 мин)</h2>
+<div class="card">
+<p>Вопросы взяты из «Руководства по изучению грамматики» в конце учебника и покрывают всю книгу — от первых разделов до последних. <b>Не страшно, если многое незнакомо</b>: тест нужен, чтобы понять, какие темы можно пройти быстрее, а на каких задержаться.</p>
+<ul>
+<li>Выбери правильный вариант. Иногда верных <b>два</b> — тогда выбери оба.</li>
+<li>Не знаешь — ставь <b>?</b>. Угадываешь — выбери букву и добавь <b>?</b> (например <span class="en">C?</span>). Не подглядывай в учебник и не думай над вопросом дольше минуты.</li>
+</ul>
+<p class="ref">Источник: учебник, с. 271–281 (в PDF те же номера). Ключи в книге не открывай до отправки ответов.</p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 1. Выбери правильный вариант.</div>
+
+<div class="q" data-id="1.1" data-t="c" data-o="ABCD"><span class="n">1.1</span> Those people <span class="gap">_____</span> American.
+<div class="opts"><span><b>A</b> isn't</span><span><b>B</b> don't</span><span><b>C</b> not</span><span><b>D</b> aren't</span></div></div>
+
+<div class="q" data-id="1.2" data-t="c" data-o="ABCD"><span class="n">1.2</span> ‘What colour <span class="gap">_____</span>?’ — ‘Red.’
+<div class="opts"><span><b>A</b> your car is</span><span><b>B</b> your car</span><span><b>C</b> is your car</span><span><b>D</b> has your car</span></div></div>
+
+<div class="q" data-id="1.3" data-t="c" data-o="ABCD"><span class="n">1.3</span> You can turn off the TV. <span class="gap">_____</span> it.
+<div class="opts"><span><b>A</b> I'm not watch</span><span><b>B</b> I'm not watching</span><span><b>C</b> I not watching</span><span><b>D</b> I don't watching</span></div></div>
+
+<div class="q" data-id="1.4" data-t="c" data-o="ABCDE"><span class="n">1.4</span> We <span class="gap">_____</span> TV very often.
+<div class="opts"><span><b>A</b> not watch</span><span><b>B</b> doesn't watch</span><span><b>C</b> don't watch</span><span><b>D</b> don't watching</span><span><b>E</b> watch not</span></div></div>
+
+<div class="q" data-id="1.5" data-t="c" data-o="ABCDE"><span class="n">1.5</span> I don't understand this sentence. What <span class="gap">_____</span>?
+<div class="opts"><span><b>A</b> mean this word</span><span><b>B</b> means this word</span><span><b>C</b> does mean this word</span><span><b>D</b> does this word mean</span><span><b>E</b> this word means</span></div></div>
+
+<div class="q" data-id="1.6" data-t="c" data-o="ABCDE"><span class="n">1.6</span> They <span class="gap">_____</span> any children.
+<div class="opts"><span><b>A</b> don't have</span><span><b>B</b> doesn't have</span><span><b>C</b> no have</span><span><b>D</b> haven't got</span><span><b>E</b> hasn't got</span></div></div>
+
+<div class="q" data-id="1.7" data-t="c" data-o="ABCDE"><span class="n">1.7</span> Why <span class="gap">_____</span> late this morning?
+<div class="opts"><span><b>A</b> you was</span><span><b>B</b> did you</span><span><b>C</b> was you</span><span><b>D</b> you were</span><span><b>E</b> were you</span></div></div>
+
+<div class="q" data-id="1.8" data-t="c" data-o="ABCDE"><span class="n">1.8</span> ‘How <span class="gap">_____</span>?’ — ‘I don't know. I didn't see it.’
+<div class="opts"><span><b>A</b> happened the accident</span><span><b>B</b> did happen the accident</span><span><b>C</b> does the accident happen</span><span><b>D</b> did the accident happen</span><span><b>E</b> the accident happened</span></div></div>
+
+<div class="q" data-id="1.9" data-t="c" data-o="ABCDE"><span class="n">1.9</span> Jack was reading a book when his phone <span class="gap">_____</span>.
+<div class="opts"><span><b>A</b> ringing</span><span><b>B</b> ring</span><span><b>C</b> rang</span><span><b>D</b> was ringing</span><span><b>E</b> was ring</span></div></div>
+
+<div class="q" data-id="1.10" data-t="c" data-o="ABCDE"><span class="n">1.10</span> <span class="gap">_____</span> that woman before, but I can't remember where.
+<div class="opts"><span><b>A</b> I see</span><span><b>B</b> I seen</span><span><b>C</b> I've saw</span><span><b>D</b> I've seen</span><span><b>E</b> I've seeing</span></div></div>
+
+<div class="q" data-id="1.11" data-t="c" data-o="ABCD"><span class="n">1.11</span> ‘Do you know Lisa?’ — ‘Yes, <span class="gap">_____</span> her for a long time.’
+<div class="opts"><span><b>A</b> I knew</span><span><b>B</b> I've known</span><span><b>C</b> I know</span><span><b>D</b> I am knowing</span></div></div>
+
+<div class="q" data-id="1.12" data-t="c" data-o="ABCDE"><span class="n">1.12</span> This house <span class="gap">_____</span> 100 years ago.
+<div class="opts"><span><b>A</b> is built</span><span><b>B</b> is building</span><span><b>C</b> was building</span><span><b>D</b> was built</span><span><b>E</b> built</span></div></div>
+
+<div class="q" data-id="1.13" data-t="c" data-o="ABCD"><span class="n">1.13</span> <span class="gap">_____</span> to the cinema on Saturday. Do you want to come with us?
+<div class="opts"><span><b>A</b> We go</span><span><b>B</b> We'll go</span><span><b>C</b> We're going</span><span><b>D</b> We will going</span></div></div>
+
+<div class="q" data-id="1.14" data-t="c" data-o="ABCD"><span class="n">1.14</span> I think Kelly <span class="gap">_____</span> the exam.
+<div class="opts"><span><b>A</b> passes</span><span><b>B</b> will pass</span><span><b>C</b> will be pass</span><span><b>D</b> will passing</span></div></div>
+
+<div class="q" data-id="1.15" data-t="c" data-o="ABCDE"><span class="n">1.15</span> We <span class="gap">_____</span> walk home last night. There were no buses.
+<div class="opts"><span><b>A</b> have to</span><span><b>B</b> had to</span><span><b>C</b> must</span><span><b>D</b> must to</span><span><b>E</b> must have</span></div></div>
+
+<div class="q" data-id="1.16" data-t="c" data-o="ABCDE"><span class="n">1.16</span> <span class="gap">_____</span> a lot of accidents on this road. It's very dangerous.
+<div class="opts"><span><b>A</b> Have</span><span><b>B</b> It has</span><span><b>C</b> There have</span><span><b>D</b> They are</span><span><b>E</b> There are</span></div></div>
+
+<div class="q" data-id="1.17" data-t="c" data-o="ABCD"><span class="n">1.17</span> ‘Who <span class="gap">_____</span> in this house?’ — ‘I don't know.’
+<div class="opts"><span><b>A</b> lives</span><span><b>B</b> does live</span><span><b>C</b> does lives</span><span><b>D</b> living</span></div></div>
+
+<div class="q" data-id="1.18" data-t="c" data-o="ABCD"><span class="n">1.18</span> Tina has decided <span class="gap">_____</span> her car.
+<div class="opts"><span><b>A</b> sell</span><span><b>B</b> to sell</span><span><b>C</b> selling</span><span><b>D</b> to selling</span></div></div>
+
+<div class="q" data-id="1.19" data-t="c" data-o="ABCD"><span class="n">1.19</span> I didn't have an umbrella, so Sarah gave me <span class="gap">_____</span>.
+<div class="opts"><span><b>A</b> her</span><span><b>B</b> hers</span><span><b>C</b> her umbrella</span><span><b>D</b> she's</span></div></div>
+
+<div class="q" data-id="1.20" data-t="c" data-o="ABCD"><span class="n">1.20</span> ‘What's your job?’ — ‘<span class="gap">_____</span>’
+<div class="opts"><span><b>A</b> I dentist.</span><span><b>B</b> I'm a dentist.</span><span><b>C</b> I'm dentist.</span><span><b>D</b> I do dentist.</span></div></div>
+
+<div class="q" data-id="1.21" data-t="c" data-o="ABCD"><span class="n">1.21</span> We don't eat <span class="gap">_____</span> very often.
+<div class="opts"><span><b>A</b> the meat</span><span><b>B</b> some meat</span><span><b>C</b> a meat</span><span><b>D</b> meat</span></div></div>
+
+<div class="q" data-id="1.22" data-t="c" data-o="ABCDE"><span class="n">1.22</span> Have you got <span class="gap">_____</span> friends?
+<div class="opts"><span><b>A</b> a lot of</span><span><b>B</b> much</span><span><b>C</b> many</span><span><b>D</b> much of</span><span><b>E</b> many of</span></div></div>
+
+<div class="q" data-id="1.23" data-t="c" data-o="ABCDE"><span class="n">1.23</span> The Europa Hotel is <span class="gap">_____</span> in the city.
+<div class="opts"><span><b>A</b> the more expensive hotel</span><span><b>B</b> the most expensive hotel</span><span><b>C</b> the hotel most expensive</span><span><b>D</b> the hotel the more expensive</span><span><b>E</b> the hotel more expensive</span></div></div>
+
+<div class="q" data-id="1.24" data-t="c" data-o="ABC"><span class="n">1.24</span> <span class="gap">_____</span> coffee in the morning.
+<div class="opts"><span><b>A</b> I drink always</span><span><b>B</b> Always I drink</span><span><b>C</b> I always drink</span></div></div>
+
+<div class="q" data-id="1.25" data-t="c" data-o="ABCD"><span class="n">1.25</span> I don't know the answer. If I <span class="gap">_____</span> the answer, I'd tell you.
+<div class="opts"><span><b>A</b> know</span><span><b>B</b> would know</span><span><b>C</b> have known</span><span><b>D</b> knew</span></div></div>
+
+<div class="q" data-id="1.26" data-t="c" data-o="ABCDE"><span class="n">1.26</span> Hurry! The train leaves <span class="gap">_____</span> five minutes.
+<div class="opts"><span><b>A</b> at</span><span><b>B</b> on</span><span><b>C</b> from</span><span><b>D</b> after</span><span><b>E</b> in</span></div></div>
+</div>
+
+<!-- ============ БЛОК 2 ============ -->
+<h2>Блок 2. Раздел 1: am / is / are (~15 мин)</h2>
+
+<div class="card theory">
+<h3>Что это</h3>
+<p><span class="en">am / is / are</span> — формы глагола <span class="en">be</span> («быть»). По-русски мы его обычно пропускаем: «Я врач», «Он дома». В английском без него предложение не работает: <span class="en">I'm a doctor. He's at home.</span></p>
+
+<table>
+<tr><th></th><th>утверждение</th><th>отрицание</th></tr>
+<tr><td class="en">I</td><td class="en">am = I'm</td><td class="en">I'm not</td></tr>
+<tr><td class="en">he / she / it</td><td class="en">is = he's, she's, it's</td><td class="en">isn't = 's not</td></tr>
+<tr><td class="en">we / you / they</td><td class="en">are = we're, you're, they're</td><td class="en">aren't = 're not</td></tr>
+</table>
+<p>С любым существительным то же самое: один предмет/человек — <span class="en">is</span>, несколько — <span class="en">are</span>. <span class="en">My car is old. My keys are on the table. Anna and I are friends.</span> (<span class="en">Anna and I</span> = <span class="en">we</span> → <span class="en">are</span>)</p>
+
+<h3>Где нужен be, хотя по-русски глагола нет</h3>
+<ul>
+<li>кто ты / профессия: <span class="en">She's a teacher.</span> (перед профессией — <span class="en">a/an</span>)</li>
+<li>откуда: <span class="en">I'm from Kazan.</span></li>
+<li>возраст: <span class="en">I'm 32.</span> — «мне 32» (не <span class="x">I have 32</span>)</li>
+<li>состояние, чувства: <span class="en">I'm tired. We're hungry.</span></li>
+<li>где находится: <span class="en">Your keys are on the table.</span></li>
+<li>время, «рано/поздно», погода — всегда с <span class="en">it</span>: <span class="en">It's 9 o'clock. It's late. It's cold.</span></li>
+</ul>
+
+<h3>Полезные сокращения</h3>
+<ul>
+<li><span class="en">that's</span> = that is: <span class="en">That's very kind of you.</span> — Очень мило с вашей стороны.</li>
+<li><span class="en">there's</span> = there is: <span class="en">Look! There's Chris.</span> — Смотри, вот Крис.</li>
+<li><span class="en">here's</span> = here is: <span class="en">Here's your key.</span> — Вот ваш ключ.</li>
+</ul>
+
+<h3>Частые ошибки</h3>
+<ul>
+<li><span class="x">She very nice.</span> → <span class="v">She's very nice.</span></li>
+<li><span class="x">I have 30 years.</span> → <span class="v">I'm 30.</span></li>
+<li><span class="x">I amn't</span> → <span class="v">I'm not</span></li>
+<li><span class="x">Is cold today.</span> → <span class="v">It's cold today.</span></li>
+</ul>
+<p class="ref">Подробнее — учебник, с. 12 (PDF стр. 13), упражнения там же на с. 13. Все краткие формы — Приложение 4, с. 246.</p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 2. Напиши краткую форму.</div>
+<p class="sub">Пример: she is → she's. Где возможны два варианта, хватит одного.</p>
+<div class="q" data-id="2.1" data-t="t"><span class="n">2.1</span> she is</div>
+<div class="q" data-id="2.2" data-t="t"><span class="n">2.2</span> we are not</div>
+<div class="q" data-id="2.3" data-t="t"><span class="n">2.3</span> I am</div>
+<div class="q" data-id="2.4" data-t="t"><span class="n">2.4</span> it is not</div>
+<div class="q" data-id="2.5" data-t="t"><span class="n">2.5</span> they are</div>
+<div class="q" data-id="2.6" data-t="t"><span class="n">2.6</span> I am not</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 3. Вставь am, is или are.</div>
+<div class="q" data-id="3.1" data-t="t"><span class="n">3.1</span> My name <span class="gap">_____</span> Anna.</div>
+<div class="q" data-id="3.2" data-t="t"><span class="n">3.2</span> I <span class="gap">_____</span> 35 years old.</div>
+<div class="q" data-id="3.3" data-t="t"><span class="n">3.3</span> My parents <span class="gap">_____</span> from Kazan.</div>
+<div class="q" data-id="3.4" data-t="t"><span class="n">3.4</span> The coffee <span class="gap">_____</span> cold.</div>
+<div class="q" data-id="3.5" data-t="t"><span class="n">3.5</span> Tom and I <span class="gap">_____</span> friends.</div>
+<div class="q" data-id="3.6" data-t="t"><span class="n">3.6</span> You <span class="gap">_____</span> late again!</div>
+<div class="q" data-id="3.7" data-t="t"><span class="n">3.7</span> It <span class="gap">_____</span> ten o'clock.</div>
+<div class="q" data-id="3.8" data-t="t"><span class="n">3.8</span> These shoes <span class="gap">_____</span> very expensive.</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 4. Это неправда. Напиши отрицание и как на самом деле.</div>
+<p class="sub">Пример: Paris is in Italy. → <span class="en">Paris isn't in Italy. It's in France.</span></p>
+<div class="q" data-id="4.1" data-t="t"><span class="n">4.1</span> Moscow is in Spain.</div>
+<div class="q" data-id="4.2" data-t="t"><span class="n">4.2</span> Elephants are small. <span class="sub">(elephants — слоны)</span></div>
+<div class="q" data-id="4.3" data-t="t"><span class="n">4.3</span> Ice is hot. <span class="sub">(ice — лёд)</span></div>
+<div class="q" data-id="4.4" data-t="t"><span class="n">4.4</span> Bananas are blue.</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 5. Напиши правду о себе: I'm … или I'm not …</div>
+<p class="sub">Пример: (tall) → <span class="en">I'm tall.</span> или <span class="en">I'm not tall.</span> В 5.6 — <span class="en">It's … / It isn't …</span></p>
+<div class="q" data-id="5.1" data-t="t"><span class="n">5.1</span> (tired)</div>
+<div class="q" data-id="5.2" data-t="t"><span class="n">5.2</span> (hungry)</div>
+<div class="q" data-id="5.3" data-t="t"><span class="n">5.3</span> (a good cook) <span class="sub">— хороший повар</span></div>
+<div class="q" data-id="5.4" data-t="t"><span class="n">5.4</span> (from Moscow)</div>
+<div class="q" data-id="5.5" data-t="t"><span class="n">5.5</span> (married) <span class="sub">— женат / замужем</span></div>
+<div class="q" data-id="5.6" data-t="t"><span class="n">5.6</span> (it / late now)</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 6. Переведи на английский.</div>
+<p class="sub">Слова: врач — doctor; на работе — at work; ключи — keys; стол — table; хотеть пить — be thirsty; голодный — hungry.</p>
+<div class="q" data-id="6.1" data-t="t"><span class="n">6.1</span> Мне 30 лет.</div>
+<div class="q" data-id="6.2" data-t="t"><span class="n">6.2</span> Моя сестра — врач.</div>
+<div class="q" data-id="6.3" data-t="t"><span class="n">6.3</span> Они не дома. Они на работе.</div>
+<div class="q" data-id="6.4" data-t="t"><span class="n">6.4</span> Сейчас поздно.</div>
+<div class="q" data-id="6.5" data-t="t"><span class="n">6.5</span> Мои ключи на столе.</div>
+<div class="q" data-id="6.6" data-t="t"><span class="n">6.6</span> Вот твой кофе.</div>
+<div class="q" data-id="6.7" data-t="t"><span class="n">6.7</span> Мы не голодны, но хотим пить.</div>
+</div>
+
+<!-- ============ БЛОК 3 ============ -->
+<h2>Блок 3. Раздел 2: вопросы с am / is / are (~12 мин)</h2>
+
+<div class="card theory">
+<h3>Вопрос = поменять местами</h3>
+<p><span class="en">You are tired.</span> → <span class="en">Are you tired?</span><br>
+<span class="en">She is at home.</span> → <span class="en">Is she at home?</span></p>
+<table>
+<tr><th>вопрос</th><th>да</th><th>нет</th></tr>
+<tr><td class="en">Am I …?</td><td class="en">Yes, I am.</td><td class="en">No, I'm not.</td></tr>
+<tr><td class="en">Is he / she / it …?</td><td class="en">Yes, she is.</td><td class="en">No, she isn't.</td></tr>
+<tr><td class="en">Are we / you / they …?</td><td class="en">Yes, they are.</td><td class="en">No, they aren't.</td></tr>
+</table>
+<p>Даже если подлежащее длинное, <span class="en">is/are</span> всё равно встаёт в начало: <span class="en">Is your mother at home? Are your shoes new?</span> (а не <span class="x">Your mother is at home?</span>)</p>
+<p>В кратком ответе «да» не сокращай: <span class="v">Yes, I am.</span> <span class="x">Yes, I'm.</span> · <span class="v">Yes, they are.</span> <span class="x">Yes, they're.</span></p>
+
+<h3>Вопросительное слово — в самое начало</h3>
+<ul>
+<li><span class="en">Where are you from?</span> — Откуда ты? (<span class="en">from</span> остаётся в конце)</li>
+<li><span class="en">What colour is your car?</span> — Какого цвета твоя машина?</li>
+<li><span class="en">How old is Joe?</span> — Сколько лет Джо?</li>
+<li><span class="en">How are your parents?</span> — Как поживают твои родители?</li>
+<li><span class="en">Who's that man?</span> — Кто тот мужчина?</li>
+<li><span class="en">Why is it so expensive?</span> — Почему это так дорого?</li>
+<li><span class="en">What's your name?</span> — Как тебя зовут? (дословно «какое твоё имя»)</li>
+</ul>
+<p>Сокращения: <span class="en">what's, where's, who's, how's</span> = … <span class="en">is</span>.</p>
+<p class="ref">Подробнее — учебник, с. 14 (PDF стр. 15), упражнения на с. 15. По желанию после урока: дополнительные упражнения 1–2, с. 252–253.</p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 7. Составь вопрос из слов.</div>
+<p class="sub">Пример: (at home / your parents / are) → <span class="en">Are your parents at home?</span></p>
+<div class="q" data-id="7.1" data-t="t"><span class="n">7.1</span> (is / your job / interesting)</div>
+<div class="q" data-id="7.2" data-t="t"><span class="n">7.2</span> (from / where / you / are)</div>
+<div class="q" data-id="7.3" data-t="t"><span class="n">7.3</span> (your sister / how old / is)</div>
+<div class="q" data-id="7.4" data-t="t"><span class="n">7.4</span> (these seats / free / are)</div>
+<div class="q" data-id="7.5" data-t="t"><span class="n">7.5</span> (why / you / are / late)</div>
+<div class="q" data-id="7.6" data-t="t"><span class="n">7.6</span> (the station / is / near here)</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 8. Задай вопрос, на который это ответ.</div>
+<p class="sub">Используй <span class="en">What / What colour / Who / Where / How / How old</span>. В скобках — о ком или о чём вопрос.<br>Пример: (your car) — It's red. → <span class="en">What colour is your car?</span></p>
+<div class="q" data-id="8.1" data-t="t"><span class="n">8.1</span> (your bag) — It's black.</div>
+<div class="q" data-id="8.2" data-t="t"><span class="n">8.2</span> (your parents) — They're fine, thanks.</div>
+<div class="q" data-id="8.3" data-t="t"><span class="n">8.3</span> (the bus stop) — At the end of the street.</div>
+<div class="q" data-id="8.4" data-t="t"><span class="n">8.4</span> (that man) — That's my brother.</div>
+<div class="q" data-id="8.5" data-t="t"><span class="n">8.5</span> (you) — I'm 41.</div>
+<div class="q" data-id="8.6" data-t="t"><span class="n">8.6</span> (the time) — It's half past seven.</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 9. Ответь кратко и правдиво.</div>
+<p class="sub">Пример: Are you American? → <span class="en">No, I'm not.</span></p>
+<div class="q" data-id="9.1" data-t="t"><span class="n">9.1</span> Are you married?</div>
+<div class="q" data-id="9.2" data-t="t"><span class="n">9.2</span> Is it cold today?</div>
+<div class="q" data-id="9.3" data-t="t"><span class="n">9.3</span> Are you tired?</div>
+<div class="q" data-id="9.4" data-t="t"><span class="n">9.4</span> Are your friends English?</div>
+<div class="q" data-id="9.5" data-t="t"><span class="n">9.5</span> Is your phone new?</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 10. Переведи на английский.</div>
+<p class="sub">Слова: телефон — phone; машина — car; здесь — here.</p>
+<div class="q" data-id="10.1" data-t="t"><span class="n">10.1</span> Вы голодны?</div>
+<div class="q" data-id="10.2" data-t="t"><span class="n">10.2</span> Где мой телефон?</div>
+<div class="q" data-id="10.3" data-t="t"><span class="n">10.3</span> Как тебя зовут?</div>
+<div class="q" data-id="10.4" data-t="t"><span class="n">10.4</span> Откуда твои друзья?</div>
+<div class="q" data-id="10.5" data-t="t"><span class="n">10.5</span> Какого цвета твоя машина?</div>
+<div class="q" data-id="10.6" data-t="t"><span class="n">10.6</span> Почему ты здесь?</div>
+</div>
+
+<!-- ============ БЛОК 4 ============ -->
+<h2 id="send">Блок 4. Отправь ответы</h2>
+
+<div class="card nojs">
+<p>Напиши в Telegram одним сообщением:</p>
+<p class="en">Урок 001<br>1.1 …<br>1.2 …<br>…<br>10.6 …<br>Время: … мин<br>Трудно: …<br>О себе: …</p>
+<p>Пропущенные задания можно не писать. «Трудно» — что было непонятно или долго. «О себе» (только в этом уроке, по желанию): сколько и когда учил(а) английский и зачем он нужен.</p>
+</div>
+
+<div class="card jsonly">
+<p id="count" class="sub"></p>
+<p><b>Сколько минут занял урок?</b> <span class="sub">(посчитано автоматически, можно исправить)</span></p>
+<input type="number" id="min" inputmode="numeric" min="0" max="300">
+<p><b>Что было трудно?</b> <span class="sub">(непонятное правило, слово, долго думал(а)…)</span></p>
+<textarea id="hard"></textarea>
+<p><b>Пара слов о себе</b> <span class="sub">(по желанию: сколько и когда учил(а) английский, зачем он нужен)</span></p>
+<textarea id="about"></textarea>
+<button type="button" class="btn" id="copy">Скопировать ответы</button>
+<p id="msg"></p>
+<textarea id="out" readonly hidden></textarea>
+<p class="sub">Дальше открой чат в Telegram и вставь текст одним сообщением.</p>
+<button type="button" class="btn secondary" id="reset">Очистить все ответы</button>
+</div>
+
+<p class="sub">Проверка — после отправки: ассистент разберёт ошибки и подготовит урок 002 с учётом результатов.</p>
+
+</main>
+<script>
+(function () {
+  var LESSON = '001';
+  var KEY = 'egu-lesson-' + LESSON;
+  var st = { a: {}, sec: 0, min: '', hard: '', about: '' };
+  var store = null;
+  try {
+    store = window.localStorage;
+    var raw = store.getItem(KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      for (var k in saved) if (saved.hasOwnProperty(k)) st[k] = saved[k];
+    }
+  } catch (e) { store = null; }
+
+  function save() {
+    if (!store) return;
+    try { store.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  var lastActive = Date.now();
+  function touch() { lastActive = Date.now(); }
+  ['input', 'click', 'scroll', 'touchstart', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, touch, { passive: true });
+  });
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.q'));
+
+  function chipValue(letters, unsure) {
+    return letters.join(',') + (unsure ? '?' : '');
+  }
+
+  items.forEach(function (q) {
+    var id = q.getAttribute('data-id');
+    var type = q.getAttribute('data-t');
+    var box = document.createElement('div');
+    box.className = 'ans';
+    if (type === 'c') {
+      box.className += ' chips';
+      var opts = q.getAttribute('data-o').split('').concat(['?']);
+      var cur = st.a[id] || '';
+      var letters = cur.replace('?', '').split(',').filter(Boolean);
+      var unsure = cur.indexOf('?') !== -1;
+      var buttons = [];
+      opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = o;
+        b.setAttribute('aria-label', o === '?' ? 'не знаю или не уверен(а)' : 'вариант ' + o);
+        b.setAttribute('aria-pressed', (o === '?' ? unsure : letters.indexOf(o) !== -1) ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          if (o === '?') {
+            unsure = !unsure;
+          } else {
+            var i = letters.indexOf(o);
+            if (i === -1) letters.push(o); else letters.splice(i, 1);
+            letters.sort();
+          }
+          buttons.forEach(function (bb) {
+            var t = bb.textContent;
+            bb.setAttribute('aria-pressed', (t === '?' ? unsure : letters.indexOf(t) !== -1) ? 'true' : 'false');
+          });
+          var v = chipValue(letters, unsure);
+          if (v) st.a[id] = v; else delete st.a[id];
+          save(); updCount();
+        });
+        buttons.push(b);
+        box.appendChild(b);
+      });
+    } else {
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.setAttribute('autocapitalize', 'off');
+      inp.setAttribute('autocorrect', 'off');
+      inp.setAttribute('autocomplete', 'off');
+      inp.spellcheck = false;
+      inp.setAttribute('aria-label', 'ответ ' + id);
+      inp.value = st.a[id] || '';
+      inp.addEventListener('input', function () {
+        var v = inp.value.trim();
+        if (v) st.a[id] = inp.value; else delete st.a[id];
+        save(); updCount();
+      });
+      box.appendChild(inp);
+    }
+    q.appendChild(box);
+  });
+
+  var minEl = document.getElementById('min');
+  var hardEl = document.getElementById('hard');
+  var aboutEl = document.getElementById('about');
+  var outEl = document.getElementById('out');
+  var msgEl = document.getElementById('msg');
+  var countEl = document.getElementById('count');
+  var timerTop = document.getElementById('timerTop');
+
+  function autoMin() { return Math.max(1, Math.round(st.sec / 60)); }
+  function updTime() {
+    if (!st.min) minEl.value = st.sec > 0 ? autoMin() : '';
+    timerTop.textContent = st.sec > 0 ? ' Время на уроке: ' + autoMin() + ' мин.' : '';
+  }
+  function updCount() {
+    var done = items.filter(function (q) { return st.a[q.getAttribute('data-id')]; }).length;
+    countEl.textContent = 'Отвечено: ' + done + ' из ' + items.length + '.';
+  }
+
+  minEl.value = st.min || '';
+  hardEl.value = st.hard || '';
+  aboutEl.value = st.about || '';
+  minEl.addEventListener('input', function () { st.min = minEl.value; save(); });
+  hardEl.addEventListener('input', function () { st.hard = hardEl.value; save(); });
+  aboutEl.addEventListener('input', function () { st.about = aboutEl.value; save(); });
+
+  // активное время: считаем, только пока страница видна и были действия за последние 3 минуты
+  setInterval(function () {
+    if (document.visibilityState !== 'hidden' && Date.now() - lastActive < 180000) {
+      st.sec += 10; save(); updTime();
+    }
+  }, 10000);
+
+  function oneLine(s) { return String(s).replace(/\s*\n+\s*/g, ' / ').trim(); }
+
+  function build() {
+    var lines = ['Урок ' + LESSON];
+    items.forEach(function (q) {
+      var id = q.getAttribute('data-id');
+      lines.push(id + ' ' + (st.a[id] ? oneLine(st.a[id]) : '—'));
+    });
+    lines.push('Время: ' + (st.min || autoMin()) + ' мин');
+    lines.push('Трудно: ' + (st.hard.trim() ? oneLine(st.hard) : '—'));
+    if (st.about.trim()) lines.push('О себе: ' + oneLine(st.about));
+    return lines.join('\n');
+  }
+
+  function fallbackCopy() {
+    outEl.hidden = false;
+    outEl.focus();
+    outEl.select();
+    try { outEl.setSelectionRange(0, outEl.value.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    msgEl.textContent = ok ? 'Скопировано ✓ Вставь в Telegram.'
+      : 'Не получилось скопировать автоматически: выдели текст ниже и скопируй вручную.';
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = build();
+    outEl.value = text;
+    outEl.hidden = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        msgEl.textContent = 'Скопировано ✓ Вставь в Telegram.';
+      }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!window.confirm('Стереть все ответы этого урока?')) return;
+    try { if (store) store.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+
+  updTime();
+  updCount();
+})();
+</script>
+</body>
+</html>
