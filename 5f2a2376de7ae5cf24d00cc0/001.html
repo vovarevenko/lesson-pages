@@ -461,7 +461,8 @@ textarea{min-height:4.5em;resize:vertical}
     } else {
       var inp = document.createElement('input');
       inp.type = 'text';
-      inp.setAttribute('autocapitalize', 'off');
+      inp.setAttribute('autocapitalize', 'sentences');
+      inp.setAttribute('enterkeyhint', 'next');
       inp.setAttribute('autocorrect', 'off');
       inp.setAttribute('autocomplete', 'off');
       inp.spellcheck = false;
@@ -471,6 +472,13 @@ textarea{min-height:4.5em;resize:vertical}
         var v = inp.value.trim();
         if (v) st.a[id] = inp.value; else delete st.a[id];
         save(); updCount();
+      });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.keyCode !== 13) return;
+        e.preventDefault();
+        var all = Array.prototype.slice.call(document.querySelectorAll('.q .ans input[type=text]'));
+        var nxt = all[all.indexOf(inp) + 1];
+        if (nxt) { nxt.focus(); } else { inp.blur(); }
       });
       box.appendChild(inp);
     }
