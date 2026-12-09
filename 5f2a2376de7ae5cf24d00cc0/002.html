@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Урок 002 · present continuous</title>
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --card:#ffffff; --line:#e3e1dc;
+  --accent:#2457c5; --accent-bg:#e8eefc; --ok:#1f7a3a; --bad:#b3261e; --gap:#a0a0a8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121214; --fg:#ececef; --muted:#a1a1a8; --card:#1c1c20; --line:#33333a;
+    --accent:#8fb0ff; --accent-bg:#1f2a44; --ok:#6fd38c; --bad:#ff8a80; --gap:#77777f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:19px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:1.5em;line-height:1.25;margin:.4em 0 .2em}
+h2{font-size:1.25em;margin:1.8em 0 .5em;padding-top:.6em;border-top:2px solid var(--line)}
+h3{font-size:1.05em;margin:1.3em 0 .4em}
+p,ul{margin:.5em 0}
+ul{padding-left:1.2em}
+li{margin:.25em 0}
+.sub{color:var(--muted);font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.theory{border-left:4px solid var(--accent)}
+.note{background:var(--accent-bg);border-radius:10px;padding:10px 12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95em}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-bg)}
+.en{font-weight:600}
+.x{color:var(--bad)} .v{color:var(--ok)}
+.ref{font-size:.9em;color:var(--muted)}
+.task{margin-top:1.4em}
+.task-h{font-weight:700}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.n{display:inline-block;min-width:2.6em;font-weight:700;color:var(--accent)}
+.gap{color:var(--gap);letter-spacing:1px}
+.opts{margin:.3em 0 0 2.6em;color:var(--fg)}
+.opts span{display:inline-block;margin-right:.9em}
+.opts b{color:var(--accent)}
+/* поля ввода показываются только при включённом JavaScript */
+.jsonly{display:none}
+.js .jsonly{display:block}
+.js .nojs{display:none}
+.ans{margin:.45em 0 0 2.6em}
+input[type=text],input[type=number],textarea{
+  width:100%;font:inherit;font-size:18px;color:var(--fg);background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{min-height:4.5em;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;min-width:46px;height:44px;padding:0 12px;border-radius:22px;
+  border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;padding:14px;margin:12px 0;border-radius:12px;
+  border:0;background:var(--accent);color:var(--bg)}
+.btn.secondary{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+#out{min-height:10em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+#msg{font-weight:600;color:var(--ok);min-height:1.5em}
+.timer{font-size:.9em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Урок 002 · I'm scared / I'm late… и present continuous</h1>
+<p class="sub">Murphy, «Essential Grammar in Use», разделы 3–4 + разминка · ~45 минут</p>
+
+<div class="card">
+<p><b>Цель урока:</b> закрепить порядок слов в вопросах с <span class="en">be</span>, выучить частые выражения с <span class="en">am/is/are</span> (<span class="en">I'm scared of…, I'm late</span>) и научиться говорить о том, что происходит сейчас (<span class="en">I'm working. It's raining.</span>).</p>
+<table>
+<tr><th>Блок</th><th>Что делаем</th><th>Мин.</th></tr>
+<tr><td>1</td><td>Разминка: вопросы с be и мелкие ошибки прошлого урока — задание 1</td><td>7</td></tr>
+<tr><td>2</td><td>Раздел 3: I'm scared / I'm late… — теория, задания 2–5</td><td>14</td></tr>
+<tr><td>3</td><td>Раздел 4: present continuous — теория, задания 6–10</td><td>21</td></tr>
+<tr><td>4</td><td>Отправь ответы</td><td>3</td></tr>
+</table>
+<p class="sub">Если 45 минут закончились, а блок 3 не доделан — ничего страшного: отправь то, что есть.</p>
+</div>
+
+<div class="note nojs">
+<b>Как отвечать (поля для ввода не отображаются).</b> Пиши ответы в Telegram одним сообщением: первая строка <b>Урок 002</b>, дальше по строке на задание — номер и ответ, например:<br>
+<span class="en">1.1 How old is your brother?<br>2.1 late<br>8.1 B</span><br>
+В конце добавь: <b>Время: … мин</b> и <b>Трудно: …</b> (см. блок 4).
+</div>
+<div class="note jsonly">
+Ответы вводи прямо на странице — они сохраняются сами, страницу можно закрыть и вернуться. В конце нажми <b>«Скопировать ответы»</b> и вставь текст в Telegram.
+<span class="timer" id="timerTop"></span>
+</div>
+
+<!-- ============ БЛОК 1 ============ -->
+<h2>Блок 1. Разминка (~7 мин)</h2>
+<div class="card">
+<p>В прошлый раз чаще всего хромал порядок слов в вопросах: <span class="x">How old your sister is?</span> → <span class="v">How old is your sister?</span> <b>Правило:</b> вопросительное слово — первое, сразу за ним <span class="en">am/is/are</span>, и только потом подлежащее: <span class="en">Wh-слово + is/are + подлежащее</span>.</p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 1. Разминка.</div>
+<p class="sub">1.1–1.5: составь вопрос из слов. 1.6–1.8: следи за мелочами — <span class="en">Here's</span> / <span class="en">There's</span>, <span class="en">are</span> вместо <span class="en">'re</span> после существительного, заглавная <span class="en">I</span>.</p>
+<div class="q" data-id="1.1" data-t="t"><span class="n">1.1</span> (how old / your brother / is)</div>
+<div class="q" data-id="1.2" data-t="t"><span class="n">1.2</span> (where / your parents / are)</div>
+<div class="q" data-id="1.3" data-t="t"><span class="n">1.3</span> (what colour / your phone / is)</div>
+<div class="q" data-id="1.4" data-t="t"><span class="n">1.4</span> (why / you / are / tired)</div>
+<div class="q" data-id="1.5" data-t="t"><span class="n">1.5</span> (these shoes / how much / are)</div>
+<div class="q" data-id="1.6" data-t="t"><span class="n">1.6</span> Официант приносит чай. Как он скажет «Вот ваш чай»? <span class="gap">_____</span> your tea. <span class="sub">(Here's / There's)</span></div>
+<div class="q" data-id="1.7" data-t="t"><span class="n">1.7</span> Напиши правильно: <span class="en">My keys're in the car.</span></div>
+<div class="q" data-id="1.8" data-t="t"><span class="n">1.8</span> Исправь ошибки: <span class="en">Anna and i are friends.</span></div>
+</div>
+
+<!-- ============ БЛОК 2 ============ -->
+<h2>Блок 2. Раздел 3: I'm scared / I'm late… (~14 мин)</h2>
+
+<div class="card theory">
+<h3>Устойчивые выражения с be</h3>
+<p>Многие русские глаголы («бояться», «интересоваться», «торопиться») в английском выражаются через <span class="en">be + прилагательное</span>. Просто выучи их как готовые блоки:</p>
+<table>
+<tr><th>по-русски</th><th>по-английски</th></tr>
+<tr><td>я боюсь (кого-то/чего-то)</td><td class="en">I'm scared of / afraid of … <br><span class="v">I'm scared of dogs.</span></td></tr>
+<tr><td>я интересуюсь …</td><td class="en">I'm interested in … <br><span class="v">I'm interested in politics.</span></td></tr>
+<tr><td>я чувствую себя хорошо / плохо</td><td class="en">I'm well / I'm not well</td></tr>
+<tr><td>я тороплюсь</td><td class="en">I'm in a hurry</td></tr>
+<tr><td>он / она / они спит / спят</td><td class="en">he's / she's / they're asleep</td></tr>
+<tr><td>сколько стоит / стоят …?</td><td class="en">How much is / are …? <br><span class="v">How much is this shirt? How much are these shoes?</span></td></tr>
+</table>
+<p>А вот случаи, где по-русски — глагол в прошедшем времени, а по-английски — <span class="en">be</span> в настоящем:</p>
+<ul>
+<li><span class="en">I'm tired.</span> — Я устал(а). &nbsp; <span class="en">Sorry, I'm late.</span> — Извините, я опоздал(а).</li>
+</ul>
+<p>И ещё несколько, где русский и английский расходятся:</p>
+<ul>
+<li><span class="en">Anna is married.</span> — Анна замужем. &nbsp; <span class="en">Tom isn't married.</span> — Том не женат.</li>
+<li><span class="en">The bank is closed on Sundays.</span> — Банк закрыт по воскресеньям. &nbsp; <span class="en">Shops are open.</span> — Магазины открыты.</li>
+<li><span class="en">It's hot / cold / sunny / dark.</span> — про погоду и обстановку: жарко, холодно, солнечно, темно. <span class="en">It's dark.</span> — Темно.</li>
+<li><span class="en">I'm hot / cold.</span> — про себя: мне жарко / холодно. <span class="en">It's hot</span> = жарко вокруг, <span class="en">I'm hot</span> = мне жарко.</li>
+</ul>
+
+<h3>Частые ошибки</h3>
+<ul>
+<li><span class="x">I'm afraid dogs.</span> → <span class="v">I'm afraid of dogs.</span> (нужен предлог <span class="en">of</span>)</li>
+<li><span class="x">I'm interested music.</span> → <span class="v">I'm interested in music.</span></li>
+<li><span class="x">I'm married with Anna.</span> → <span class="v">I'm married to Anna.</span></li>
+<li><span class="x">I'm hurry.</span> → <span class="v">I'm in a hurry.</span></li>
+</ul>
+<p class="ref">Подробнее — учебник, с. 16 (PDF стр. 17), упражнения на с. 17 (PDF стр. 18).</p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 2. Вставь слово из рамки.</div>
+<p class="sub">asleep · closed · in a hurry · interested · late · married · scared · well (одно слово лишнее — не нужно)</p>
+<div class="q" data-id="2.1" data-t="t"><span class="n">2.1</span> Sorry, I'm <span class="gap">_____</span>. The bus was very slow.</div>
+<div class="q" data-id="2.2" data-t="t"><span class="n">2.2</span> It's midnight and the baby is <span class="gap">_____</span>.</div>
+<div class="q" data-id="2.3" data-t="t"><span class="n">2.3</span> The bank is <span class="gap">_____</span> on Sundays.</div>
+<div class="q" data-id="2.4" data-t="t"><span class="n">2.4</span> Anna is <span class="gap">_____</span> to Mike. They have two children.</div>
+<div class="q" data-id="2.5" data-t="t"><span class="n">2.5</span> My son is <span class="gap">_____</span> of dogs.</div>
+<div class="q" data-id="2.6" data-t="t"><span class="n">2.6</span> I'm not <span class="gap">_____</span> in football.</div>
+<div class="q" data-id="2.7" data-t="t"><span class="n">2.7</span> Please hurry! I'm <span class="gap">_____</span>.</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 3. Вставь am, is, are, it's или I'm.</div>
+<div class="q" data-id="3.1" data-t="t"><span class="n">3.1</span> <span class="gap">_____</span> you in a hurry?</div>
+<div class="q" data-id="3.2" data-t="t"><span class="n">3.2</span> How much <span class="gap">_____</span> these shoes?</div>
+<div class="q" data-id="3.3" data-t="t"><span class="n">3.3</span> It's 35 degrees today. <span class="gap">_____</span> very hot.</div>
+<div class="q" data-id="3.4" data-t="t"><span class="n">3.4</span> Can I have some water, please? <span class="gap">_____</span> hot and thirsty.</div>
+<div class="q" data-id="3.5" data-t="t"><span class="n">3.5</span> 'Are the children in bed?' — 'Yes, they <span class="gap">_____</span> asleep.'</div>
+<div class="q" data-id="3.6" data-t="t"><span class="n">3.6</span> Why <span class="gap">_____</span> John always late?</div>
+<div class="q" data-id="3.7" data-t="t"><span class="n">3.7</span> My grandfather <span class="gap">_____</span> well today. He's in bed. <span class="sub">(отрицание)</span></div>
+<div class="q" data-id="3.8" data-t="t"><span class="n">3.8</span> Andy's favourite sport is tennis. He <span class="gap">_____</span> very interested in it.</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 4. Напиши правду о себе.</div>
+<p class="sub">Пример: (scared of snakes) → <span class="en">I'm scared of snakes.</span> или <span class="en">I'm not scared of snakes.</span></p>
+<div class="q" data-id="4.1" data-t="t"><span class="n">4.1</span> (scared of snakes)</div>
+<div class="q" data-id="4.2" data-t="t"><span class="n">4.2</span> (interested in sport)</div>
+<div class="q" data-id="4.3" data-t="t"><span class="n">4.3</span> (in a hurry now)</div>
+<div class="q" data-id="4.4" data-t="t"><span class="n">4.4</span> (scared of dogs)</div>
+<div class="q" data-id="4.5" data-t="t"><span class="n">4.5</span> (interested in history)</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 5. Переведи на английский.</div>
+<p class="sub">Слова: тёмный — dark; сын — son; кошка — cat; шапка — hat.</p>
+<div class="q" data-id="5.1" data-t="t"><span class="n">5.1</span> В комнате темно.</div>
+<div class="q" data-id="5.2" data-t="t"><span class="n">5.2</span> Анна не замужем.</div>
+<div class="q" data-id="5.3" data-t="t"><span class="n">5.3</span> Я не интересуюсь музыкой.</div>
+<div class="q" data-id="5.4" data-t="t"><span class="n">5.4</span> Мой сын боится кошек.</div>
+<div class="q" data-id="5.5" data-t="t"><span class="n">5.5</span> Сколько стоит эта шапка?</div>
+<div class="q" data-id="5.6" data-t="t"><span class="n">5.6</span> Ты устал?</div>
+</div>
+
+<!-- ============ БЛОК 3 ============ -->
+<h2>Блок 3. Раздел 4: present continuous (~21 мин)</h2>
+
+<div class="card theory">
+<h3>Что это</h3>
+<p><b>Present continuous</b> — действие, которое происходит <b>прямо сейчас</b>, в момент речи. По-русски это обычное настоящее время («я работаю»), а в английском для этого особая форма: <span class="en">am/is/are + глагол-ing</span>.</p>
+<table>
+<tr><th></th><th>утверждение</th><th>отрицание</th></tr>
+<tr><td class="en">I</td><td class="en">I'm working</td><td class="en">I'm not working</td></tr>
+<tr><td class="en">he / she / it</td><td class="en">she's reading</td><td class="en">she isn't (she's not) reading</td></tr>
+<tr><td class="en">we / you / they</td><td class="en">they're playing</td><td class="en">they aren't (they're not) playing</td></tr>
+</table>
+<ul>
+<li><span class="en">Please be quiet. I'm working.</span> — Тише, я работаю (сейчас).</li>
+<li><span class="en">Look! It's raining.</span> — Смотри, идёт дождь. &nbsp; <span class="en">The sun isn't shining.</span></li>
+<li><span class="en">We're having dinner now. Can I call you later?</span> — Мы ужинаем.</li>
+<li><span class="en">You can turn off the TV. I'm not watching it.</span> — Я его не смотрю.</li>
+</ul>
+<p>Подсказки: <span class="en">now, at the moment, Look!, Listen!</span></p>
+
+<h3>Как пишется -ing</h3>
+<table>
+<tr><th>правило</th><th>примеры</th></tr>
+<tr><td>обычно просто + <span class="en">ing</span></td><td class="en">work → working, eat → eating, play → playing</td></tr>
+<tr><td>на «немую» <span class="en">e</span> — e отбрасываем</td><td class="en">come → coming, write → writing, dance → dancing, have → having</td></tr>
+<tr><td>одна гласная + одна согласная — согласную удваиваем</td><td class="en">run → running, sit → sitting, swim → swimming, stop → stopping</td></tr>
+<tr><td>на <span class="en">ie</span> → <span class="en">y</span> + ing</td><td class="en">lie → lying</td></tr>
+</table>
+
+<h3>Частые ошибки</h3>
+<ul>
+<li><span class="x">I working now.</span> → <span class="v">I'm working now.</span> (be нельзя забывать!)</li>
+<li><span class="x">She is work.</span> → <span class="v">She is working.</span></li>
+<li><span class="x">They are runing.</span> → <span class="v">They are running.</span></li>
+<li><span class="x">I don't watching TV.</span> → <span class="v">I'm not watching TV.</span> (отрицание — через <span class="en">be + not</span>, без <span class="en">don't</span>)</li>
+</ul>
+<p class="ref">Подробнее — учебник, с. 18 (PDF стр. 19), упражнения на с. 19 (PDF стр. 20). Вопросы <span class="en">Are you working?</span> — в следующем уроке.</p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 6. Напиши форму с -ing.</div>
+<p class="sub">Пример: eat → eating.</p>
+<div class="q" data-id="6.1" data-t="t"><span class="n">6.1</span> come</div>
+<div class="q" data-id="6.2" data-t="t"><span class="n">6.2</span> run</div>
+<div class="q" data-id="6.3" data-t="t"><span class="n">6.3</span> write</div>
+<div class="q" data-id="6.4" data-t="t"><span class="n">6.4</span> sit</div>
+<div class="q" data-id="6.5" data-t="t"><span class="n">6.5</span> play</div>
+<div class="q" data-id="6.6" data-t="t"><span class="n">6.6</span> have</div>
+<div class="q" data-id="6.7" data-t="t"><span class="n">6.7</span> swim</div>
+<div class="q" data-id="6.8" data-t="t"><span class="n">6.8</span> stop</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 7. Вставь глагол из рамки в нужной форме.</div>
+<p class="sub">cook · wait · sleep · read · listen · rain · have · wear. Пример: Tom <span class="en">is reading</span> a newspaper. (read)</p>
+<div class="q" data-id="7.1" data-t="t"><span class="n">7.1</span> Please be quiet. The baby <span class="gap">_____</span>.</div>
+<div class="q" data-id="7.2" data-t="t"><span class="n">7.2</span> 'Where's Tom?' — 'He's in the kitchen. He <span class="gap">_____</span> dinner.'</div>
+<div class="q" data-id="7.3" data-t="t"><span class="n">7.3</span> Look! It <span class="gap">_____</span>. Take an umbrella.</div>
+<div class="q" data-id="7.4" data-t="t"><span class="n">7.4</span> We <span class="gap">_____</span> for a bus.</div>
+<div class="q" data-id="7.5" data-t="t"><span class="n">7.5</span> I <span class="gap">_____</span> a book about Spain.</div>
+<div class="q" data-id="7.6" data-t="t"><span class="n">7.6</span> The students <span class="gap">_____</span> to the teacher.</div>
+<div class="q" data-id="7.7" data-t="t"><span class="n">7.7</span> She <span class="gap">_____</span> a black coat today.</div>
+<div class="q" data-id="7.8" data-t="t"><span class="n">7.8</span> They <span class="gap">_____</span> lunch at the moment.</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 8. Выбери правильный вариант.</div>
+<div class="q" data-id="8.1" data-t="c" data-o="ABCD"><span class="n">8.1</span> Look! Anna <span class="gap">_____</span> a new dress.
+<div class="opts"><span><b>A</b> wears</span><span><b>B</b> is wearing</span><span><b>C</b> wearing</span><span><b>D</b> are wearing</span></div></div>
+
+<div class="q" data-id="8.2" data-t="c" data-o="ABCD"><span class="n">8.2</span> ‘Can I turn off the TV?’ — ‘Yes, <span class="gap">_____</span> it.’
+<div class="opts"><span><b>A</b> I'm not watching</span><span><b>B</b> I not watching</span><span><b>C</b> I don't watching</span><span><b>D</b> I'm not watch</span></div></div>
+
+<div class="q" data-id="8.3" data-t="c" data-o="ABCD"><span class="n">8.3</span> ‘Where are Ben and Lara?’ — ‘They <span class="gap">_____</span> TV.’
+<div class="opts"><span><b>A</b> watching</span><span><b>B</b> is watching</span><span><b>C</b> are watching</span><span><b>D</b> watch</span></div></div>
+
+<div class="q" data-id="8.4" data-t="c" data-o="ABCD"><span class="n">8.4</span> You <span class="gap">_____</span> to me. Please listen!
+<div class="opts"><span><b>A</b> don't listen</span><span><b>B</b> aren't listening</span><span><b>C</b> isn't listening</span><span><b>D</b> not listening</span></div></div>
+
+<div class="q" data-id="8.5" data-t="c" data-o="ABCD"><span class="n">8.5</span> It's a nice day. It <span class="gap">_____</span> and the sun is shining.
+<div class="opts"><span><b>A</b> isn't raining</span><span><b>B</b> doesn't raining</span><span><b>C</b> not raining</span><span><b>D</b> aren't raining</span></div></div>
+
+<div class="q" data-id="8.6" data-t="c" data-o="ABCD"><span class="n">8.6</span> Hurry up! The train <span class="gap">_____</span>.
+<div class="opts"><span><b>A</b> is coming</span><span><b>B</b> coming</span><span><b>C</b> come</span><span><b>D</b> are coming</span></div></div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 9. Что происходит сейчас? Напиши правду.</div>
+<p class="sub">Пример: (I / sit / on a chair) → <span class="en">I'm sitting on a chair.</span> или <span class="en">I'm not sitting on a chair.</span> В 9.5–9.6 — про погоду: <span class="en">It's raining. / It isn't raining.</span></p>
+<div class="q" data-id="9.1" data-t="t"><span class="n">9.1</span> (I / sit / on a sofa)</div>
+<div class="q" data-id="9.2" data-t="t"><span class="n">9.2</span> (I / eat)</div>
+<div class="q" data-id="9.3" data-t="t"><span class="n">9.3</span> (I / wear / shoes)</div>
+<div class="q" data-id="9.4" data-t="t"><span class="n">9.4</span> (I / listen / to music)</div>
+<div class="q" data-id="9.5" data-t="t"><span class="n">9.5</span> (it / snow)</div>
+<div class="q" data-id="9.6" data-t="t"><span class="n">9.6</span> (the sun / shine)</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 10. Переведи на английский.</div>
+<p class="sub">Слова: смотри — look; поезд — train; готовить — cook; обедать — have lunch; болен — ill; Поторопись! — Hurry up!</p>
+<div class="q" data-id="10.1" data-t="t"><span class="n">10.1</span> Смотри! Бен танцует.</div>
+<div class="q" data-id="10.2" data-t="t"><span class="n">10.2</span> «Где Анна и Лара?» — «Они смотрят телевизор».</div>
+<div class="q" data-id="10.3" data-t="t"><span class="n">10.3</span> Поторопись! Поезд подъезжает.</div>
+<div class="q" data-id="10.4" data-t="t"><span class="n">10.4</span> Том сейчас готовит ужин.</div>
+<div class="q" data-id="10.5" data-t="t"><span class="n">10.5</span> Кевин сегодня не работает. Он болен.</div>
+<div class="q" data-id="10.6" data-t="t"><span class="n">10.6</span> Мы сейчас обедаем. Ты голоден?</div>
+</div>
+
+<!-- ============ БЛОК 4 ============ -->
+<h2 id="send">Блок 4. Отправь ответы</h2>
+
+<div class="card nojs">
+<p>Напиши в Telegram одним сообщением:</p>
+<p class="en">Урок 002<br>1.1 …<br>1.2 …<br>…<br>10.6 …<br>Время: … мин<br>Трудно: …</p>
+<p>Пропущенные задания можно не писать. Сомневаешься — добавь «?» к ответу. «Трудно» — что было непонятно или долго.</p>
+</div>
+
+<div class="card jsonly">
+<p id="count" class="sub"></p>
+<p><b>Сколько минут занял урок?</b> <span class="sub">(посчитано автоматически, можно исправить)</span></p>
+<input type="number" id="min" inputmode="numeric" min="0" max="300">
+<p><b>Что было трудно?</b> <span class="sub">(непонятное правило, слово, долго думал(а)…)</span></p>
+<textarea id="hard"></textarea>
+<button type="button" class="btn" id="copy">Скопировать ответы</button>
+<p id="msg"></p>
+<textarea id="out" readonly hidden></textarea>
+<p class="sub">Дальше открой чат в Telegram и вставь текст одним сообщением.</p>
+<button type="button" class="btn secondary" id="reset">Очистить все ответы</button>
+</div>
+
+<p class="sub">Проверка — после отправки: ассистент разберёт ошибки и подготовит урок 003 с учётом результатов.</p>
+
+</main>
+<script>
+(function () {
+  var LESSON = '002';
+  var KEY = 'egu-lesson-' + LESSON;
+  var st = { a: {}, sec: 0, min: '', hard: '' };
+  var store = null;
+  try {
+    store = window.localStorage;
+    var raw = store.getItem(KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      for (var k in saved) if (saved.hasOwnProperty(k)) st[k] = saved[k];
+    }
+  } catch (e) { store = null; }
+
+  function save() {
+    if (!store) return;
+    try { store.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  var lastActive = Date.now();
+  function touch() { lastActive = Date.now(); }
+  ['input', 'click', 'scroll', 'touchstart', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, touch, { passive: true });
+  });
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.q'));
+
+  function chipValue(letters, unsure) {
+    return letters.join(',') + (unsure ? '?' : '');
+  }
+
+  items.forEach(function (q) {
+    var id = q.getAttribute('data-id');
+    var type = q.getAttribute('data-t');
+    var box = document.createElement('div');
+    box.className = 'ans';
+    if (type === 'c') {
+      box.className += ' chips';
+      var opts = q.getAttribute('data-o').split('').concat(['?']);
+      var cur = st.a[id] || '';
+      var letters = cur.replace('?', '').split(',').filter(Boolean);
+      var unsure = cur.indexOf('?') !== -1;
+      var buttons = [];
+      opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = o;
+        b.setAttribute('aria-label', o === '?' ? 'не знаю или не уверен(а)' : 'вариант ' + o);
+        b.setAttribute('aria-pressed', (o === '?' ? unsure : letters.indexOf(o) !== -1) ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          if (o === '?') {
+            unsure = !unsure;
+          } else {
+            var i = letters.indexOf(o);
+            if (i === -1) letters.push(o); else letters.splice(i, 1);
+            letters.sort();
+          }
+          buttons.forEach(function (bb) {
+            var t = bb.textContent;
+            bb.setAttribute('aria-pressed', (t === '?' ? unsure : letters.indexOf(t) !== -1) ? 'true' : 'false');
+          });
+          var v = chipValue(letters, unsure);
+          if (v) st.a[id] = v; else delete st.a[id];
+          save(); updCount();
+        });
+        buttons.push(b);
+        box.appendChild(b);
+      });
+    } else {
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.setAttribute('autocapitalize', 'sentences');
+      inp.setAttribute('enterkeyhint', 'next');
+      inp.setAttribute('autocorrect', 'off');
+      inp.setAttribute('autocomplete', 'off');
+      inp.spellcheck = false;
+      inp.setAttribute('aria-label', 'ответ ' + id);
+      inp.value = st.a[id] || '';
+      inp.addEventListener('input', function () {
+        var v = inp.value.trim();
+        if (v) st.a[id] = inp.value; else delete st.a[id];
+        save(); updCount();
+      });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.keyCode !== 13) return;
+        e.preventDefault();
+        var all = Array.prototype.slice.call(document.querySelectorAll('.q .ans input[type=text]'));
+        var nxt = all[all.indexOf(inp) + 1];
+        if (nxt) { nxt.focus(); } else { inp.blur(); }
+      });
+      box.appendChild(inp);
+    }
+    q.appendChild(box);
+  });
+
+  var minEl = document.getElementById('min');
+  var hardEl = document.getElementById('hard');
+  var outEl = document.getElementById('out');
+  var msgEl = document.getElementById('msg');
+  var countEl = document.getElementById('count');
+  var timerTop = document.getElementById('timerTop');
+
+  function autoMin() { return Math.max(1, Math.round(st.sec / 60)); }
+  function updTime() {
+    if (!st.min) minEl.value = st.sec > 0 ? autoMin() : '';
+    timerTop.textContent = st.sec > 0 ? ' Время на уроке: ' + autoMin() + ' мин.' : '';
+  }
+  function updCount() {
+    var done = items.filter(function (q) { return st.a[q.getAttribute('data-id')]; }).length;
+    countEl.textContent = 'Отвечено: ' + done + ' из ' + items.length + '.';
+  }
+
+  minEl.value = st.min || '';
+  hardEl.value = st.hard || '';
+  minEl.addEventListener('input', function () { st.min = minEl.value; save(); });
+  hardEl.addEventListener('input', function () { st.hard = hardEl.value; save(); });
+
+  // активное время: считаем, только пока страница видна и были действия за последние 3 минуты
+  setInterval(function () {
+    if (document.visibilityState !== 'hidden' && Date.now() - lastActive < 180000) {
+      st.sec += 10; save(); updTime();
+    }
+  }, 10000);
+
+  function oneLine(s) { return String(s).replace(/\s*\n+\s*/g, ' / ').trim(); }
+
+  function build() {
+    var lines = ['Урок ' + LESSON];
+    items.forEach(function (q) {
+      var id = q.getAttribute('data-id');
+      lines.push(id + ' ' + (st.a[id] ? oneLine(st.a[id]) : '—'));
+    });
+    lines.push('Время: ' + (st.min || autoMin()) + ' мин');
+    lines.push('Трудно: ' + (st.hard.trim() ? oneLine(st.hard) : '—'));
+    return lines.join('\n');
+  }
+
+  function fallbackCopy() {
+    outEl.hidden = false;
+    outEl.focus();
+    outEl.select();
+    try { outEl.setSelectionRange(0, outEl.value.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    msgEl.textContent = ok ? 'Скопировано ✓ Вставь в Telegram.'
+      : 'Не получилось скопировать автоматически: выдели текст ниже и скопируй вручную.';
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = build();
+    outEl.value = text;
+    outEl.hidden = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        msgEl.textContent = 'Скопировано ✓ Вставь в Telegram.';
+      }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!window.confirm('Стереть все ответы этого урока?')) return;
+    try { if (store) store.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+
+  updTime();
+  updCount();
+})();
+</script>
+</body>
+</html>
