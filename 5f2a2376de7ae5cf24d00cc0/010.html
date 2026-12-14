@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Урок 010 · Повторение: настоящее и прошедшее время</title>
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --card:#ffffff; --line:#e3e1dc;
+  --accent:#2457c5; --accent-bg:#e8eefc; --ok:#1f7a3a; --bad:#b3261e; --gap:#a0a0a8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121214; --fg:#ececef; --muted:#a1a1a8; --card:#1c1c20; --line:#33333a;
+    --accent:#8fb0ff; --accent-bg:#1f2a44; --ok:#6fd38c; --bad:#ff8a80; --gap:#77777f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:19px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:1.5em;line-height:1.25;margin:.4em 0 .2em}
+h2{font-size:1.25em;margin:1.8em 0 .5em;padding-top:.6em;border-top:2px solid var(--line)}
+h3{font-size:1.05em;margin:1.3em 0 .4em}
+p,ul{margin:.5em 0}
+ul{padding-left:1.2em}
+li{margin:.25em 0}
+.sub{color:var(--muted);font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.theory{border-left:4px solid var(--accent)}
+.note{background:var(--accent-bg);border-radius:10px;padding:10px 12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95em}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-bg)}
+.en{font-weight:600}
+.x{color:var(--bad)} .v{color:var(--ok)}
+/* блоки теории и тексты для чтения: Tab/Enter останавливаются на них (tabindex ставит JS) */
+.theory:focus,.read:focus{outline:none}
+.theory:focus-visible,.read:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.task{margin-top:1.4em}
+.task-h{font-weight:700}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.n{display:inline-block;min-width:2.6em;font-weight:700;color:var(--accent)}
+.gap{color:var(--gap);letter-spacing:1px}
+.opts{margin:.3em 0 0 2.6em;color:var(--fg)}
+.opts span{display:inline-block;margin-right:.9em}
+.opts b{color:var(--accent)}
+/* поля ввода показываются только при включённом JavaScript */
+.jsonly{display:none}
+.js .jsonly{display:block}
+.js .nojs{display:none}
+.ans{margin:.45em 0 0 2.6em}
+input[type=text],input[type=number],textarea{
+  width:100%;font:inherit;font-size:18px;color:var(--fg);background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{min-height:4.5em;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;min-width:46px;height:44px;padding:0 12px;border-radius:22px;
+  border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;padding:14px;margin:12px 0;border-radius:12px;
+  border:0;background:var(--accent);color:var(--bg)}
+.btn.secondary{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+#out{min-height:10em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+#msg{font-weight:600;color:var(--ok);min-height:1.5em}
+.timer{font-size:.9em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Урок 010 · Повторение: настоящее и прошедшее время</h1>
+<p class="sub">Повторение разделов 1–15 + артикли + запятые · ~45 минут</p>
+
+<div class="card">
+<p><b>Цель урока:</b> собрать вместе всё пройденное — <span class="en">am / is / are</span>, <span class="en">was / were</span>, четыре времени (<span class="en">I work · I'm working · I worked · I was working</span>) — и уверенно выбирать нужное по смыслу; разобраться с артиклями <span class="en">a / the</span> / без артикля и с запятыми — на уровне того, что уже пройдено.</p>
+<table>
+<tr><th>Блок</th><th>Что делаем</th><th>Мин.</th></tr>
+<tr><td>1</td><td>Разбор урока 009 и разминка — задание 1</td><td>10</td></tr>
+<tr><td>2</td><td>Шпаргалка по временам; выбор, сообщение, вопросы — задания 2–4</td><td>14</td></tr>
+<tr><td>3</td><td>Артикли: a / the / без артикля — задание 5</td><td>6</td></tr>
+<tr><td>4</td><td>Запятые — задание 6</td><td>5</td></tr>
+<tr><td>5</td><td>Найди ошибку, перевод, о себе — задания 7–9</td><td>8</td></tr>
+<tr><td>6</td><td>Перечитай и отправь ответы</td><td>2</td></tr>
+</table>
+<p class="sub">Если 45 минут закончились, а блок не доделан — ничего страшного: отправь то, что есть.</p>
+</div>
+
+<div class="note">
+<b>Это урок-повторение:</b> нового времени нет, зато все пройденные — вперемешку, как в жизни. Начни с разбора урока 009 (блок 1): там твои ошибки, как правильно и почему, — а задание 1 тренирует те же правила на новых предложениях. Перед отправкой перечитай ответы: автозамена в полях выключена специально.
+</div>
+
+<div class="note nojs">
+<b>Как отвечать (поля для ввода не отображаются).</b> Пиши ответы в Telegram одним сообщением: первая строка <b>Урок 010</b>, дальше по строке на задание — номер и ответ, например:<br>
+<span class="en">1.1 (предложение целиком)<br>2.1 (буква)<br>3.1 (только то, что в пропуске)<br>5.1 (артикль или «нет»)<br>6.1 (слово или «нет»)</span><br>
+В заданиях с выбором — одна буква; сомневаешься — добавь «?». В конце добавь: <b>Время: … мин</b> и <b>Трудно: …</b> (см. последний блок).
+</div>
+<div class="note jsonly">
+Ответы вводи прямо на странице — они сохраняются сами, страницу можно закрыть и вернуться. В конце нажми <b>«Скопировать ответы»</b> и вставь текст в Telegram. С клавиатуры: Tab и Enter ведут дальше по странице — к следующему заданию или блоку теории; в выборе Enter выбирает вариант и переходит дальше, пробел — только отмечает.
+<span class="timer" id="timerTop"></span>
+</div>
+
+<!-- ============ БЛОК 1 ============ -->
+<h2>Блок 1. Разбор урока 009 и разминка (~10 мин)</h2>
+<p>Сначала прочитай разбор: что было не так, как правильно и почему. Потом задание 1 — те же правила на новых предложениях.</p>
+
+<div class="card theory">
+<h3>Разбор урока 009</h3>
+<p>Итог — 57 из 69 (83 %), без опечаток — 88 %. Главная тема урока — «фон или событие» (<span class="en">was doing / did</span>) — <b>без единой ошибки</b> во всех 56 пунктах: в выборе, в историях, в переводах и в твоём рассказе. Ошибки — в другом: <span class="en">was / were</span>, маленькие слова при глаголах, <span class="en">say / tell</span>, артикли.</p>
+
+<h3>1. you / we — только were</h3>
+<p>Твой ответ (5.11): <span class="x">What was you doing?</span> → <span class="v">What were you doing?</span><br>
+И в пометке к 5.4: <span class="x">while we was at the party</span> → <span class="v">while we were at the party</span></p>
+<p><span class="en">was</span> — только с <span class="en">I, he, she, it</span> и с одним человеком или предметом. <span class="en">you, we, they</span> — всегда <span class="en">were</span>, даже если «ты» один: <span class="en">Where were you at ten? — We were at the cinema.</span></p>
+<p>В переводах (1.1–1.2) у тебя всё верно — правило ты знаешь, а ошибка проскакивает, когда пишешь быстро. Это уже пятый раз, поэтому совет: перечитывая ответы, отдельно ищи глазами пары <span class="en">you was / we was</span>.</p>
+
+<h3>2. say или tell</h3>
+<p>Твой ответ (1.6, и так же в 10.2): <span class="x">she told me "thanks"</span> → <span class="v">she said "thank you"</span></p>
+<p>По-русски оба — «сказать», но:</p>
+<ul>
+<li><span class="en">say</span> — <b>какие слова</b> сказали; после него сразу слова, без «кому»: <span class="en">He said "Good morning". She said (that) she was busy.</span></li>
+<li><span class="en">tell</span> — <b>кому</b> сказали или рассказали; после него человек: <span class="en">She told me her name. Tell me the truth.</span></li>
+</ul>
+<p>Поэтому <span class="x">told me "thank you"</span> и <span class="x">said me</span> — неверно. Слова в кавычках почти всегда вводит <span class="en">said</span>.</p>
+
+<h3>3. wait for — ждать кого-то или что-то</h3>
+<p>Твой ответ (9.1, и так же в 10.2): <span class="x">She was waiting the bus</span> → <span class="v">She was waiting for the bus</span></p>
+<p>«Ждать автобус, ждать Анну» — <span class="en">wait <b>for</b></span> + кого / что, без <span class="en">for</span> нельзя. Тот же случай, что <span class="en">listen <b>to</b> music</span>: в русском предлога нет, а в английском он обязателен.<br>
+<span class="en">Wait for me! · I'm waiting for Anna.</span></p>
+
+<h3>4. answer и ask</h3>
+<p>Твой ответ (10.2): <span class="x">I asked on her question</span> → <span class="v">I answered her question</span></p>
+<p><span class="en">answer</span> — «отвечать»; после него сразу то, на что отвечаешь, <b>без</b> <span class="en">on</span> (это калька с «ответить <b>на</b>»): <span class="en">answer an email, answer the phone, answer me</span>. <span class="en">ask</span> — «спрашивать»: <span class="en">ask a question</span> — задать вопрос.</p>
+<p>Там же: <span class="x">asked me time</span> → <span class="v">asked me the time</span>. «Спросить, который час» = <span class="en">ask the time</span>, с <span class="en">the</span> — как в <span class="en">What's the time?</span> Похоже: <span class="en">He asked me the way to the station.</span></p>
+
+<h3>5. Артикли</h3>
+<p>Твои ответы: 8.1 <span class="x">I was watching series</span> → <span class="v">I was watching a series</span> (один сериал — <span class="en">a</span>, как <span class="en">a film</span>; без <span class="en">a</span> читается «смотрел сериалы»); 8.7 <span class="x">children were sleeping</span> → <span class="v">the children were sleeping</span> (дети в этой комнате — понятно, какие именно); 10.2 <span class="x">to football stadium</span> → <span class="v">to the football stadium</span>, <span class="x">by the bus</span> → <span class="v">by bus</span>.</p>
+<p>Ошибки с артиклями — пятый урок подряд, поэтому сегодня им отдельный блок 3 с правилами.</p>
+
+<h3>6. «Кто» не пропускаем; run → running</h3>
+<p>Твой ответ (8.5): <span class="x">She fell while was ranning</span> → <span class="v">She fell while she was running</span></p>
+<p>(1) По-русски можно «упала, когда бежала» — без «она». В английском у каждой части предложения своё «кто»: <span class="en">while <b>she</b> was running</span>, <span class="en">when <b>I</b> was young</span>. Можно и короче — без «кто» и без <span class="en">was</span>: <span class="en">while running</span> (так ты верно написал в 6.5: <span class="en">while skiing</span>). А <span class="x">while was running</span> — нельзя.</p>
+<p>(2) <span class="en">run → running</span>: у короткого глагола на «гласная + согласная» последняя буква удваивается: <span class="en">swim → swimming, stop → stopping</span>. <span class="en">ran</span> — это прошедшее: <span class="en">She ran to the bus.</span></p>
+
+<h3>7. started to snow или started snowing</h3>
+<p>Твой ответ (8.6): <span class="x">it started to showing</span> → <span class="v">it started to snow</span> или <span class="v">it started snowing</span></p>
+<p>После <span class="en">start</span> можно и <span class="en">to</span> + начальная форма, и <span class="en">-ing</span> — но не вместе: после <span class="en">to</span> всегда начальная форма.<br>
+<span class="en">She started to cry. = She started crying.</span> (<span class="en">showing</span> — опечатка, нужно <span class="en">snowing</span>.)</p>
+
+<h3>Мелочи</h3>
+<ul>
+<li>Опечатки: <span class="x">Wa</span> → <span class="v">We</span> (второй раз), <span class="x">happend</span> → <span class="v">happened</span>, <span class="x">part</span> → <span class="v">park</span>, <span class="x">sumebody</span> → <span class="v">somebody</span>, <span class="x">fot</span> → <span class="v">for</span>, <span class="x">tanks</span> → <span class="v">thanks</span> (<span class="en">tanks</span> — «танки»).</li>
+<li>10.2: <span class="x">at the bus station</span> → <span class="v">at the bus stop</span>: <span class="en">bus stop</span> — остановка, <span class="en">bus station</span> — автовокзал. <span class="en">We were speaking</span> — верно, но про болтовню естественнее <span class="en">We were talking / chatting</span>.</li>
+<li>Засчитано с замечанием: 4.4 <span class="en">didn't look</span> — точнее <span class="en">wasn't looking</span> (не смотрел в тот момент — тоже фон, как 4.5); 5.2 <span class="en">snowed</span> — точнее <span class="en">was snowing</span> (что было за окном, когда проснулся, — фон).</li>
+<li>Запятые: в 6.4, 7.1 и 8.1 не хватает запятой после части с <span class="en">When</span> в начале. Ошибкой это не считалось — правила сегодня в блоке 4.</li>
+</ul>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 1. У каждого пункта своя пометка — читай её. Переводы пиши целым предложением. В выборе — одна буква.</div>
+<div class="q" data-id="1.1" data-t="t"><span class="n">1.1</span> Переведи вопрос, не отвечай на него: Почему ты был такой грустный сегодня утром?</div>
+<div class="q" data-id="1.2" data-t="t"><span class="n">1.2</span> Переведи: Пока мы ждали такси, пошёл дождь.</div>
+<div class="q" data-id="1.3" data-t="c" data-o="ABCD"><span class="n">1.3</span> Anna <span class="gap">_____</span> "Hi!" and <span class="gap">_____</span> me about her new job.
+<div class="opts"><span><b>A</b> said … told</span><span><b>B</b> told … said</span><span><b>C</b> said … said</span><span><b>D</b> told … told</span></div></div>
+<div class="q" data-id="1.4" data-t="t"><span class="n">1.4</span> Переведи: Расскажи мне о своей поездке в Минск.</div>
+<div class="q" data-id="1.5" data-t="t"><span class="n">1.5</span> Найди ошибку и напиши верно: I asked him about the price, but he didn't answer on my question.</div>
+<div class="q" data-id="1.6" data-t="t"><span class="n">1.6</span> Переведи: Какой-то мужчина на улице спросил меня, который час.</div>
+<div class="q" data-id="1.7" data-t="t"><span class="n">1.7</span> Переведи: Когда я вернулся домой, дети смотрели мультфильм. <span class="sub">(мультфильм = <span class="en">cartoon</span>)</span></div>
+<div class="q" data-id="1.8" data-t="t"><span class="n">1.8</span> Переведи вопрос, не отвечай на него: Почему ты не заплатил за билеты?</div>
+</div>
+
+<!-- ============ БЛОК 2 ============ -->
+<h2>Блок 2. Настоящее и прошедшее вместе (~14 мин)</h2>
+<div class="card theory">
+<h3>Шпаргалка: be и четыре времени</h3>
+<table>
+<tr><th>Сейчас / обычно</th><th>В прошлом</th></tr>
+<tr><th colspan="2">be — какой, где, кто: + прилагательное, место, профессия</th></tr>
+<tr><td class="en">I am · he / she / it is · you / we / they are<br>Are you tired? — No, I'm not.</td><td class="en">I / he / she / it was · you / we / they were<br>Were you at home? — Yes, I was.</td></tr>
+<tr><th colspan="2">Обычно, всегда, факт · что случилось, по порядку</th></tr>
+<tr><td class="en">I work · she works<br>Do you work? · She doesn't work.</td><td class="en">I worked · I went<br>Did you go? · I didn't go.</td></tr>
+<tr><th colspan="2">Идёт прямо сейчас · шло в тот момент (фон)</th></tr>
+<tr><td class="en">I'm working<br>Are you working? · She isn't working.</td><td class="en">I was working<br>Were you working? · We weren't working.</td></tr>
+<tr><th colspan="2">have — иметь</th></tr>
+<tr><td class="en">I have = I've got a car<br>Do you have…? = Have you got…?</td><td class="en">I had a car<br>Did you have…?</td></tr>
+</table>
+<h3>Как выбрать: пять проверок</h3>
+<ul>
+<li><b>Маркер.</b> <span class="en">every day, usually, often, never</span> → <span class="en">I work</span>; <span class="en">now, Look!, Listen!, at the moment</span> → <span class="en">I'm working</span>; <span class="en">yesterday, last week, two days ago</span> → <span class="en">I worked</span>; «в 8 вечера», «когда… (застало посреди дела)» → <span class="en">I was working</span>.</li>
+<li><b>Одно из двух.</b> Либо <span class="en">am / is / are / was / were</span> (+ <span class="en">-ing</span>, прилагательное или место), либо <span class="en">do / does / did</span> + глагол. Вместе — нельзя: <span class="x">Are you work?</span> <span class="x">I'm don't know.</span> <span class="x">Was he go?</span></li>
+<li><b>После do / does / did / didn't — начальная форма:</b> без <span class="en">-s</span> и без прошедшего: <span class="en">Does he work…?</span> (не <span class="x">works</span>), <span class="en">Did you go…?</span> (не <span class="x">went</span>).</li>
+<li><b>Без -ing:</b> <span class="en">know, want, like, understand, mean, need, remember, see</span> («видеть») — и сейчас, и в прошлом: <span class="x">I'm wanting</span> → <span class="v">I want</span>, <span class="x">I was remembering</span> → <span class="v">I remembered</span>.</li>
+<li><b>Вопрос:</b> вопросительное слово + <span class="en">do / does / did / am / is / are / was / were</span> + кто + остальное: <span class="en">Where did you go? What are you reading? Why didn't she call?</span></li>
+</ul>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 2. Выбери одну букву. Смотри на маркер и смысл.</div>
+<div class="q" data-id="2.1" data-t="c" data-o="ABC"><span class="n">2.1</span> 'Where's Tom?' 'In the bathroom. He <span class="gap">_____</span> a shower.'
+<div class="opts"><span><b>A</b> has</span><span><b>B</b> is having</span><span><b>C</b> was having</span></div></div>
+<div class="q" data-id="2.2" data-t="c" data-o="ABC"><span class="n">2.2</span> Kate <span class="gap">_____</span> coffee. She prefers tea.
+<div class="opts"><span><b>A</b> doesn't drink</span><span><b>B</b> isn't drinking</span><span><b>C</b> don't drink</span></div></div>
+<div class="q" data-id="2.3" data-t="c" data-o="ABC"><span class="n">2.3</span> <span class="gap">_____</span> you at home last night? I called you twice.
+<div class="opts"><span><b>A</b> Did</span><span><b>B</b> Was</span><span><b>C</b> Were</span></div></div>
+<div class="q" data-id="2.4" data-t="c" data-o="ABC"><span class="n">2.4</span> I <span class="gap">_____</span> my keys yesterday, so I waited for my wife outside.
+<div class="opts"><span><b>A</b> lost</span><span><b>B</b> was losing</span><span><b>C</b> lose</span></div></div>
+<div class="q" data-id="2.5" data-t="c" data-o="ABC"><span class="n">2.5</span> 'What <span class="gap">_____</span>?' 'I'm a manager in a bank.'
+<div class="opts"><span><b>A</b> are you doing</span><span><b>B</b> do you do</span><span><b>C</b> you do</span></div></div>
+<div class="q" data-id="2.6" data-t="c" data-o="ABC"><span class="n">2.6</span> Listen! Somebody <span class="gap">_____</span> at the door.
+<div class="opts"><span><b>A</b> knocks</span><span><b>B</b> is knocking</span><span><b>C</b> knocked</span></div></div>
+<div class="q" data-id="2.7" data-t="c" data-o="ABC"><span class="n">2.7</span> When I left home this morning, it <span class="gap">_____</span>, so I took an umbrella.
+<div class="opts"><span><b>A</b> rained</span><span><b>B</b> was raining</span><span><b>C</b> rains</span></div></div>
+<div class="q" data-id="2.8" data-t="c" data-o="ABC"><span class="n">2.8</span> I <span class="gap">_____</span> what you mean. Can you explain?
+<div class="opts"><span><b>A</b> am not understanding</span><span><b>B</b> don't understand</span><span><b>C</b> not understand</span></div></div>
+<div class="q" data-id="2.9" data-t="c" data-o="ABC"><span class="n">2.9</span> My parents <span class="gap">_____</span> in Kazan for ten years. Now they live in Moscow.
+<div class="opts"><span><b>A</b> lived</span><span><b>B</b> were living</span><span><b>C</b> are living</span></div></div>
+<div class="q" data-id="2.10" data-t="c" data-o="ABC"><span class="n">2.10</span> '<span class="gap">_____</span> Anna got a car?' 'No, she <span class="gap">_____</span>.'
+<div class="opts"><span><b>A</b> Has … hasn't</span><span><b>B</b> Does … doesn't</span><span><b>C</b> Has … doesn't</span></div></div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 3. Сообщение от Димы. Сначала прочитай все пункты подряд, потом раскрой скобки: время выбирай по смыслу — обычно, сейчас, что случилось, что шло в тот момент. Пиши только то, что в пропуске.</div>
+<div class="q" data-id="3.1" data-t="t"><span class="n">3.1</span> Hi Masha! Sorry, I <span class="gap">_____</span> (not / answer) your message yesterday —</div>
+<div class="q" data-id="3.2" data-t="t"><span class="n">3.2</span> I <span class="gap">_____</span> (be) at a conference in Minsk.</div>
+<div class="q" data-id="3.3" data-t="t"><span class="n">3.3</span> I usually <span class="gap">_____</span> (not / travel) for work,</div>
+<div class="q" data-id="3.4" data-t="t"><span class="n">3.4</span> but this time my boss <span class="gap">_____</span> (ask) me to go.</div>
+<div class="q" data-id="3.5" data-t="t"><span class="n">3.5</span> Right now I <span class="gap">_____</span> (sit) on the train back home.</div>
+<div class="q" data-id="3.6" data-t="t"><span class="n">3.6</span> It <span class="gap">_____</span> (snow) outside — so beautiful!</div>
+<div class="q" data-id="3.7" data-t="t"><span class="n">3.7</span> Yesterday was a funny day. While I <span class="gap">_____</span> (give) my talk,</div>
+<div class="q" data-id="3.8" data-t="t"><span class="n">3.8</span> my phone <span class="gap">_____</span> (ring) — I forgot to turn it off!</div>
+<div class="q" data-id="3.9" data-t="t"><span class="n">3.9</span> Everybody <span class="gap">_____</span> (laugh).</div>
+<div class="q" data-id="3.10" data-t="t"><span class="n">3.10</span> <span class="gap">_____</span> (you / still / want) to meet on Saturday? Write to me!</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 4. Составь вопрос из слов в скобках так, чтобы он подходил к ответу. Время выбери сам — по ответу. Пиши вопрос целиком.</div>
+<div class="q" data-id="4.1" data-t="t"><span class="n">4.1</span> (what / you / do?) — 'I'm cooking dinner. Come to the kitchen!'</div>
+<div class="q" data-id="4.2" data-t="t"><span class="n">4.2</span> (how often / your sister / call / you?) — 'Every Sunday.'</div>
+<div class="q" data-id="4.3" data-t="t"><span class="n">4.3</span> (who / you / meet / at the party?) — 'Some old friends from school.'</div>
+<div class="q" data-id="4.4" data-t="t"><span class="n">4.4</span> (why / you / late / this morning?) — 'Sorry, the bus didn't come.'</div>
+<div class="q" data-id="4.5" data-t="t"><span class="n">4.5</span> (what / Anna / wear / when you saw her?) — 'A long red coat.'</div>
+<div class="q" data-id="4.6" data-t="t"><span class="n">4.6</span> (it / rain / when you left home?) — 'No, but it was very windy.'</div>
+</div>
+
+<!-- ============ БЛОК 3 ============ -->
+<h2>Блок 3. Артикли: a / the / без артикля (~6 мин)</h2>
+<div class="card theory">
+<h3>a / an — «один, какой-то»</h3>
+<p>Только с <b>одним</b> предметом, который можно посчитать. Ставим, когда упоминаем впервые, когда неважно, какой именно, и с профессией:<br>
+<span class="en">I've got a dog. · I'm reading a good book. · She's a doctor.</span><br>
+<span class="en">an</span> — перед гласным <b>звуком</b>: <span class="en">an apple, an idea, an interesting film</span>.</p>
+<p>Без <span class="en">a</span>: множественное число и то, что не считают поштучно: <span class="x">a trousers</span> → <span class="v">trousers</span>, <span class="x">a money</span> → <span class="v">money</span>, <span class="x">a music</span> → <span class="v">music</span>.</p>
+
+<h3>the — «тот самый»</h3>
+<p>Когда и тебе, и собеседнику понятно, о каком именно речь:</p>
+<ul>
+<li>уже говорили о нём: <span class="en">I've got a dog and a cat. The cat is very old.</span></li>
+<li>он один такой в этой ситуации: <span class="en">Turn off the light, please. Where's the station?</span> (в городе она одна) · наши дети дома — <span class="en">the children</span>; автобус, который мы ждём, — <span class="en">the bus</span>;</li>
+<li>устойчиво: <span class="en">What's the time? · in the morning · in the evening</span>.</li>
+</ul>
+
+<h3>Без артикля</h3>
+<ul>
+<li>имена, города, страны: <span class="en">Anna, Moscow, Russia</span> (<span class="x">the Moscow</span> → <span class="v">Moscow</span>);</li>
+<li>множественное число и «вообще», в общем смысле: <span class="en">I like cats. Music helps me relax.</span>;</li>
+<li>устойчивые сочетания: <span class="en">by car / by train / by taxi</span> (способ — без артикля) · <span class="en">at home, at work, go to bed, go home</span> · <span class="en">have breakfast / have dinner</span> · <span class="en">on Monday, last week, next year</span>.</li>
+</ul>
+<p class="sub">Почему это трудно: в русском артиклей нет, поэтому их тянет пропустить (<span class="x">I'm watching film</span>) или поставить «для порядка» там, где не нужно (<span class="x">by the car</span>). Помогает вопрос: «один какой-то?» → <span class="en">a</span>; «понятно какой?» → <span class="en">the</span>; «много / вообще / имя / устойчивое?» → без артикля.</p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 5. Вставь <span class="en">a</span>, <span class="en">an</span> или <span class="en">the</span>. Если артикль не нужен — напиши «нет». Пиши только артикль (или «нет»).</div>
+<div class="q" data-id="5.1" data-t="t"><span class="n">5.1</span> I usually go to work by <span class="gap">_____</span> bus.</div>
+<div class="q" data-id="5.2" data-t="t"><span class="n">5.2</span> Yesterday I started watching <span class="gap">_____</span> new series. It's about doctors.</div>
+<div class="q" data-id="5.3" data-t="t"><span class="n">5.3</span> It's cold in here. Can you close <span class="gap">_____</span> window, please?</div>
+<div class="q" data-id="5.4" data-t="t"><span class="n">5.4</span> My sister is <span class="gap">_____</span> engineer.</div>
+<div class="q" data-id="5.5" data-t="t"><span class="n">5.5</span> I need <span class="gap">_____</span> new jeans — my old ones are too small.</div>
+<div class="q" data-id="5.6" data-t="t"><span class="n">5.6</span> Last summer we stayed in <span class="gap">_____</span> small hotel near the sea.</div>
+<div class="q" data-id="5.7" data-t="t"><span class="n">5.7</span> My parents live in <span class="gap">_____</span> Kazan.</div>
+<div class="q" data-id="5.8" data-t="t"><span class="n">5.8</span> This morning I saw <span class="gap">_____</span> old man in the park.</div>
+<div class="q" data-id="5.9" data-t="t"><span class="n">5.9</span> (продолжение) <span class="gap">_____</span> man was feeding the birds.</div>
+<div class="q" data-id="5.10" data-t="t"><span class="n">5.10</span> 'Where are <span class="gap">_____</span> children?' 'They're in the garden.'</div>
+</div>
+
+<!-- ============ БЛОК 4 ============ -->
+<h2>Блок 4. Запятые (~5 мин)</h2>
+<div class="card theory">
+<h3>Запятые: пять правил</h3>
+<p>В английском запятых меньше, чем в русском. Для того, что мы уже прошли, хватит пяти правил.</p>
+<p><b>1. Часть с <span class="en">when / while / if / because</span> в начале — после неё запятая. В конце — без запятой.</b><br>
+<span class="en">When Max called, I was at work.</span> ↔ <span class="en">I was at work when Max called.</span><br>
+<span class="en">If you're tired, go to bed.</span> ↔ <span class="en">Go to bed if you're tired.</span></p>
+<p><b>2. Перед <span class="en">so</span> и <span class="en">but</span>, если после них целое предложение (своё «кто» + глагол), — запятая.</b><br>
+<span class="en">I was hungry, so I made a sandwich.</span> · <span class="en">She likes tea, but she doesn't like coffee.</span></p>
+<p><b>3. Перед <span class="en">because</span> — обычно без запятой. Перед <span class="en">and</span>, если это два действия одного человека, — тоже без.</b><br>
+<span class="en">We were late because the traffic was bad.</span> · <span class="en">I came home and had a shower.</span></p>
+<p><b>4. После <span class="en">Yes / No</span> в коротком ответе, после обращения и после <span class="en">Sorry / Thanks / Hi</span> — запятая.</b><br>
+<span class="en">No, I don't. · Thanks, Max. · Hi, Anna! · Sorry, I don't know.</span></p>
+<p><b>5. Не как в русском:</b> перед <span class="en">that</span> («что»), <span class="en">what, when, where</span> в середине предложения английский запятую <b>не</b> ставит, хотя по-русски она нужна.<br>
+Я думаю, что это хорошая идея. → <span class="en">I think (that) it's a good idea.</span><br>
+Я не знаю, чего он хочет. → <span class="en">I don't know what he wants.</span></p>
+<p class="sub">Короткое «когда» в начале — <span class="en">Yesterday, Last week, At 8 o'clock</span> — запятой можно не отделять: <span class="en">Yesterday I went to the cinema.</span></p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 6. Нужна ли запятая? Напиши слово, <b>после которого</b> она нужна. Если запятая не нужна — напиши «нет». В каждом пункте — не больше одной запятой.</div>
+<div class="q" data-id="6.1" data-t="t"><span class="n">6.1</span> When the film finished we went to a café.</div>
+<div class="q" data-id="6.2" data-t="t"><span class="n">6.2</span> I stayed at home because I had a cold.</div>
+<div class="q" data-id="6.3" data-t="t"><span class="n">6.3</span> It was very cold so we took a taxi.</div>
+<div class="q" data-id="6.4" data-t="t"><span class="n">6.4</span> I was reading a book when the lights went out.</div>
+<div class="q" data-id="6.5" data-t="t"><span class="n">6.5</span> 'Did you see Anna yesterday?' 'Yes I did.' <span class="sub">(запятая — в ответе)</span></div>
+<div class="q" data-id="6.6" data-t="t"><span class="n">6.6</span> Anna said that she was busy.</div>
+<div class="q" data-id="6.7" data-t="t"><span class="n">6.7</span> I called you twice but you didn't answer.</div>
+<div class="q" data-id="6.8" data-t="t"><span class="n">6.8</span> While she was cooking the children were playing in the garden.</div>
+</div>
+
+<!-- ============ БЛОК 5 ============ -->
+<h2>Блок 5. Найди ошибку, перевод, о себе (~8 мин)</h2>
+
+<div class="task card">
+<div class="task-h">Задание 7. Найди ошибку и напиши предложение верно. Если ошибки нет — напиши OK.</div>
+<div class="q" data-id="7.1" data-t="t"><span class="n">7.1</span> Look at that boy! He's runing very fast.</div>
+<div class="q" data-id="7.2" data-t="t"><span class="n">7.2</span> Were you see the football match last night?</div>
+<div class="q" data-id="7.3" data-t="t"><span class="n">7.3</span> My brother don't like coffee.</div>
+<div class="q" data-id="7.4" data-t="t"><span class="n">7.4</span> We was at the cinema when you called.</div>
+<div class="q" data-id="7.5" data-t="t"><span class="n">7.5</span> I'm not knowing his phone number.</div>
+<div class="q" data-id="7.6" data-t="t"><span class="n">7.6</span> She said me that she was tired.</div>
+<div class="q" data-id="7.7" data-t="t"><span class="n">7.7</span> When I arrived, Tom was talking on the phone.</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 8. Переведи на английский. Вопрос переводи, не отвечай на него. Запятые ставь по правилам блока 4.</div>
+<p class="sub">выйти из кафе = <span class="en">leave the café</span> · по выходным = <span class="en">at weekends</span></p>
+<div class="q" data-id="8.1" data-t="t"><span class="n">8.1</span> Вчера я заплатил за такси.</div>
+<div class="q" data-id="8.2" data-t="t"><span class="n">8.2</span> Обычно я работаю дома, но сегодня я работаю в офисе.</div>
+<div class="q" data-id="8.3" data-t="t"><span class="n">8.3</span> Что ты обычно делаешь по выходным?</div>
+<div class="q" data-id="8.4" data-t="t"><span class="n">8.4</span> Вчера в девять вечера я ещё был на работе.</div>
+<div class="q" data-id="8.5" data-t="t"><span class="n">8.5</span> Когда мы вышли из кафе, шёл снег.</div>
+<div class="q" data-id="8.6" data-t="t"><span class="n">8.6</span> У моих родителей нет машины.</div>
+<div class="q" data-id="8.7" data-t="t"><span class="n">8.7</span> Я не понял, что он сказал.</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 9. О себе — по 2 предложения.</div>
+<div class="q" data-id="9.1" data-t="t"><span class="n">9.1</span> Что ты обычно делаешь по вечерам — и что делаешь прямо сейчас?</div>
+<div class="q" data-id="9.2" data-t="t"><span class="n">9.2</span> Что ты делал(а) вчера в девять вечера — и что было потом? Хотя бы раз <span class="en">was / were + -ing</span>.</div>
+</div>
+
+<!-- ============ БЛОК 6 ============ -->
+<h2 id="send">Блок 6. Перечитай и отправь ответы (~2 мин)</h2>
+
+<div class="note">Сначала пробеги глазами все ответы: <span class="en">you / we / they — were</span>; после <span class="en">do / does / did / didn't</span> — начальная форма; <span class="en">wait for, listen to</span>, а <span class="en">answer</span> — без <span class="en">on</span>; <span class="en">say</span> — слова, <span class="en">tell</span> — кому; <span class="en">a</span> — только с одним предметом; запятая — после части с <span class="en">When / While</span> в начале; заглавная <span class="en">I</span>.</div>
+
+<div class="card nojs">
+<p>Напиши в Telegram одним сообщением:</p>
+<p class="en">Урок 010<br>1.1 …<br>1.2 …<br>…<br>N.M …<br>Время: … мин<br>Трудно: …</p>
+<p>Пропущенные задания можно не писать. Сомневаешься — добавь «?» к ответу. «Трудно» — что было непонятно или долго.</p>
+</div>
+
+<div class="card jsonly">
+<p id="count" class="sub"></p>
+<p><b>Сколько минут занял урок?</b> <span class="sub">(посчитано автоматически, можно исправить)</span></p>
+<input type="number" id="min" inputmode="numeric" min="0" max="300">
+<p><b>Что было трудно?</b> <span class="sub">(непонятное правило, слово, долго думал(а)…)</span></p>
+<textarea id="hard"></textarea>
+<button type="button" class="btn" id="copy">Скопировать ответы</button>
+<p id="msg"></p>
+<textarea id="out" readonly hidden></textarea>
+<p class="sub">Дальше открой чат в Telegram и вставь текст одним сообщением.</p>
+<button type="button" class="btn secondary" id="reset">Очистить все ответы</button>
+</div>
+
+</main>
+<script>
+(function () {
+  var LESSON = '010';
+  var KEY = 'egu-lesson-' + LESSON;
+  var st = { a: {}, sec: 0, min: '', hard: '' };
+  var store = null;
+  try {
+    store = window.localStorage;
+    var raw = store.getItem(KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      for (var k in saved) if (saved.hasOwnProperty(k)) st[k] = saved[k];
+    }
+  } catch (e) { store = null; }
+
+  function save() {
+    if (!store) return;
+    try { store.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  var lastActive = Date.now();
+  function touch() { lastActive = Date.now(); }
+  ['input', 'click', 'scroll', 'touchstart', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, touch, { passive: true });
+  });
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.q'));
+
+  // Порядок перехода по Tab и Enter — как на странице: блоки теории (.theory), тексты для чтения (.read)
+  // и задания. Теорию между заданиями не перепрыгиваем — фокус останавливается на ней.
+  var flow = Array.prototype.slice.call(document.querySelectorAll('.theory, .read, .q'));
+  function target(el) {
+    if (!el.classList.contains('q')) return el;
+    return el.querySelector('input[type=text]') || el.querySelector('button[tabindex="0"]');
+  }
+  function focusNext(el) {
+    var nx = flow[flow.indexOf(el) + 1];
+    var t = nx && target(nx);
+    if (t) { t.focus(); }
+    else if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); }
+  }
+  // прокручивать к началу блока теории — только при переходе с клавиатуры, не при касании
+  var viaKeys = false;
+  document.addEventListener('keydown', function () { viaKeys = true; }, true);
+  document.addEventListener('mousedown', function () { viaKeys = false; }, true);
+  document.addEventListener('touchstart', function () { viaKeys = false; }, { capture: true, passive: true });
+  flow.forEach(function (el) {
+    if (el.classList.contains('q')) return;
+    el.tabIndex = 0;
+    el.setAttribute('role', 'region');
+    var h = el.querySelector('h3');
+    el.setAttribute('aria-label', h ? h.textContent : 'Текст для чтения');
+    el.addEventListener('focus', function () {
+      if (!viaKeys) return;
+      setTimeout(function () {
+        var top = el.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ block: 'start' });
+      }, 0);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.target !== el || (e.key !== 'Enter' && e.keyCode !== 13)) return;
+      e.preventDefault();
+      focusNext(el);
+    });
+  });
+
+  function chipValue(letters, unsure) {
+    return letters.join(',') + (unsure ? '?' : '');
+  }
+
+  items.forEach(function (q) {
+    var id = q.getAttribute('data-id');
+    var type = q.getAttribute('data-t');
+    var box = document.createElement('div');
+    box.className = 'ans';
+    if (type === 'c') {
+      box.className += ' chips';
+      var opts = q.getAttribute('data-o').split('').concat(['?']);
+      var cur = st.a[id] || '';
+      var letters = cur.replace('?', '').split(',').filter(Boolean);
+      var unsure = cur.indexOf('?') !== -1;
+      var buttons = [];
+      var setTab = function (x) {
+        buttons.forEach(function (bb) { bb.tabIndex = (bb === x) ? 0 : -1; });
+      };
+      var apply = function () {
+        buttons.forEach(function (bb) {
+          var t = bb.textContent;
+          bb.setAttribute('aria-pressed', (t === '?' ? unsure : letters.indexOf(t) !== -1) ? 'true' : 'false');
+        });
+        var v = chipValue(letters, unsure);
+        if (v) st.a[id] = v; else delete st.a[id];
+        save(); updCount();
+      };
+      opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = o;
+        b.setAttribute('aria-label', o === '?' ? 'не знаю или не уверен(а)' : 'вариант ' + o);
+        b.setAttribute('aria-pressed', (o === '?' ? unsure : letters.indexOf(o) !== -1) ? 'true' : 'false');
+        // касание / пробел — переключить вариант
+        b.addEventListener('click', function () {
+          if (o === '?') {
+            unsure = !unsure;
+          } else {
+            var i = letters.indexOf(o);
+            if (i === -1) letters.push(o); else letters.splice(i, 1);
+            letters.sort();
+          }
+          apply();
+        });
+        b.tabIndex = -1;
+        b.addEventListener('focus', function () { setTab(b); });
+        b.addEventListener('keydown', function (e) {
+          // Enter — выбрать этот вариант (только его; «?» — пометить) и перейти к следующему элементу
+          if (e.key === 'Enter' || e.keyCode === 13) {
+            e.preventDefault();
+            if (o === '?') unsure = true; else letters = [o];
+            apply();
+            focusNext(q);
+            return;
+          }
+          var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1
+                : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          var nb = buttons[(buttons.indexOf(b) + d + buttons.length) % buttons.length];
+          setTab(nb); nb.focus();
+        });
+        buttons.push(b);
+        box.appendChild(b);
+      });
+      setTab(buttons.filter(function (bb) { return bb.getAttribute('aria-pressed') === 'true'; })[0] || buttons[0]);
+    } else {
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.setAttribute('autocapitalize', 'sentences');
+      inp.setAttribute('enterkeyhint', 'next');
+      inp.setAttribute('autocorrect', 'off');
+      inp.setAttribute('autocomplete', 'off');
+      inp.spellcheck = false;
+      inp.setAttribute('aria-label', 'ответ ' + id);
+      inp.value = st.a[id] || '';
+      inp.addEventListener('input', function () {
+        var v = inp.value.trim();
+        if (v) st.a[id] = inp.value; else delete st.a[id];
+        save(); updCount();
+      });
+      inp.addEventListener('keydown', function (e) {
+        if ((e.key !== 'Enter' && e.keyCode !== 13) || e.isComposing) return;
+        e.preventDefault();
+        focusNext(q);
+      });
+      box.appendChild(inp);
+    }
+    q.appendChild(box);
+  });
+
+  var minEl = document.getElementById('min');
+  var hardEl = document.getElementById('hard');
+  var outEl = document.getElementById('out');
+  var msgEl = document.getElementById('msg');
+  var countEl = document.getElementById('count');
+  var timerTop = document.getElementById('timerTop');
+
+  function autoMin() { return Math.max(1, Math.round(st.sec / 60)); }
+  function updTime() {
+    if (!st.min) minEl.value = st.sec > 0 ? autoMin() : '';
+    timerTop.textContent = st.sec > 0 ? ' Время на уроке: ' + autoMin() + ' мин.' : '';
+  }
+  function updCount() {
+    var done = items.filter(function (q) { return st.a[q.getAttribute('data-id')]; }).length;
+    countEl.textContent = 'Отвечено: ' + done + ' из ' + items.length + '.';
+  }
+
+  minEl.value = st.min || '';
+  hardEl.value = st.hard || '';
+  minEl.addEventListener('input', function () { st.min = minEl.value; save(); });
+  hardEl.addEventListener('input', function () { st.hard = hardEl.value; save(); });
+
+  // активное время: считаем, только пока страница видна и были действия за последние 3 минуты
+  setInterval(function () {
+    if (document.visibilityState !== 'hidden' && Date.now() - lastActive < 180000) {
+      st.sec += 10; save(); updTime();
+    }
+  }, 10000);
+
+  function oneLine(s) { return String(s).replace(/\s*\n+\s*/g, ' / ').trim(); }
+
+  function build() {
+    var lines = ['Урок ' + LESSON];
+    items.forEach(function (q) {
+      var id = q.getAttribute('data-id');
+      lines.push(id + ' ' + (st.a[id] ? oneLine(st.a[id]) : '—'));
+    });
+    lines.push('Время: ' + (st.min || autoMin()) + ' мин');
+    lines.push('Трудно: ' + (st.hard.trim() ? oneLine(st.hard) : '—'));
+    return lines.join('\n');
+  }
+
+  function fallbackCopy() {
+    outEl.hidden = false;
+    outEl.focus();
+    outEl.select();
+    try { outEl.setSelectionRange(0, outEl.value.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    msgEl.textContent = ok ? 'Скопировано ✓ Вставь в Telegram.'
+      : 'Не получилось скопировать автоматически: выдели текст ниже и скопируй вручную.';
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = build();
+    outEl.value = text;
+    outEl.hidden = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        msgEl.textContent = 'Скопировано ✓ Вставь в Telegram.';
+      }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!window.confirm('Стереть все ответы этого урока?')) return;
+    try { if (store) store.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+
+  updTime();
+  updCount();
+})();
+</script>
+</body>
+</html>
