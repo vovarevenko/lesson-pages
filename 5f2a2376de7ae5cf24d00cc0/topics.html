@@ -7,14 +7,16 @@
 <meta name="color-scheme" content="light dark">
 <title>Карта тем · английский</title>
 <style>
+/* --g / --y — метки статуса (полоски, точки, край строки); пара проверена на различимость, в т. ч. при дальтонизме,
+   отдельно для светлой и тёмной темы. --track — «не начато» в полосках. */
 :root{
-  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --line:#e3e1dc;
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --line:#e3e1dc; --track:#dcd9d2;
   --y-bg:#fff3c4; --y:#d9a800; --g-bg:#ddf2e2; --g:#2e9d4f;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#121214; --fg:#ececef; --muted:#a1a1a8; --line:#33333a;
-    --y-bg:#3a3113; --y:#d8b136; --g-bg:#16351f; --g:#58c27b;
+    --bg:#121214; --fg:#ececef; --muted:#a1a1a8; --line:#33333a; --track:#46464e;
+    --y-bg:#3a3113; --y:#bf9410; --g-bg:#16351f; --g:#278546;
   }
 }
 *{box-sizing:border-box}
@@ -23,14 +25,29 @@ body{margin:0;background:var(--bg);color:var(--fg);
   font:18px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 main{max-width:42rem;margin:0 auto;padding:16px 16px 56px}
 h1{font-size:1.5em;line-height:1.25;margin:.4em 0 .3em}
-.sum{margin:.2em 0}
-.k{white-space:nowrap}
-.k::before{content:"";display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.3em}
-.k.y::before{background:var(--y)} .k.g::before{background:var(--g)}
-.bar{display:flex;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:.55em 0 .45em}
-.bar i{display:block;height:100%}
-.bar .g{background:var(--g)} .bar .y{background:var(--y)}
-.sub{color:var(--muted);font-size:.8em;margin:.2em 0}
+/* сводка */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:.3em 0 .7em}
+.hero{margin:0}
+.hero b{display:block;font-size:52px;line-height:1;font-weight:650;letter-spacing:-.02em}
+.hero small{font-size:.55em;font-weight:600;letter-spacing:0}
+.hero span{display:block;margin-top:4px;color:var(--muted);font-size:15px}
+.lg{border-collapse:collapse;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.lg th{font-weight:400;text-align:left;padding:1px 10px 1px 0;white-space:nowrap}
+.lg td{text-align:right;padding:1px 0 1px 10px;white-space:nowrap;color:var(--muted)}
+.lg td+td{color:var(--fg);font-weight:600}
+.lg .tot th,.lg .tot td{color:var(--muted);font-weight:400;border-top:1px solid var(--line);padding-top:3px}
+.d{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.d.g{background:var(--g)} .d.y{background:var(--y)} .d.n{background:var(--track)}
+.sb{display:flex;gap:2px}
+.sb i{flex-basis:0;min-width:3px;border-radius:999px}
+.sb .g{background:var(--g)} .sb .y{background:var(--y)} .sb .n{background:var(--track)}
+.sb.big{height:8px}
+.sb.sm{height:4px;margin-top:4px}
+.lvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.lt p{display:flex;justify-content:space-between;align-items:baseline;gap:2px;margin:0;font-size:13px;line-height:1.2;white-space:nowrap}
+.lt span{color:var(--muted)}
+.lt b{font-weight:600}
+.upd{margin:2em 0 0;color:var(--muted);font-size:13px}
 /* уровень — узкая колонка слева, вплотную к списку; при прокрутке прилипает к верху экрана */
 .lv{display:grid;grid-template-columns:1.9em minmax(0,1fr);column-gap:4px;
   margin-top:1.5em;padding-top:.5em;border-top:1px solid var(--line)}
@@ -57,9 +74,23 @@ ul.t li.g{background:var(--g-bg);border-left-color:var(--g)}
 <body>
 <main>
 <h1>Карта тем</h1>
-<p class="sum">Всего тем: <b>124</b> · <span class="k y">изучается: <b>12</b></span> · <span class="k g">изучено: <b>19</b></span></p>
-<div class="bar" role="img" aria-label="Изучено 19 из 124, изучается 12"><i class="g" style="width:15.3%"></i><i class="y" style="width:9.7%"></i></div>
-<p class="sub">📖 — есть в учебнике (нажми — уроки и разделы) · обновлено 16.12.2026</p>
+<div class="top">
+<p class="hero"><b>15<small> %</small></b><span>изучено</span></p>
+<table class="lg">
+<tr><th><i class="d g"></i>изучено</th><td>19</td><td>15 %</td></tr>
+<tr><th><i class="d y"></i>изучается</th><td>12</td><td>10 %</td></tr>
+<tr><th><i class="d n"></i>не начато</th><td>93</td><td>75 %</td></tr>
+<tr class="tot"><th>всего</th><td>124</td><td></td></tr>
+</table>
+</div>
+<div class="sb big" role="img" aria-label="Всего 124: изучено 19 (15 %), изучается 12 (10 %), не начато 93 (75 %)"><i class="g" style="flex-grow:19"></i><i class="y" style="flex-grow:12"></i><i class="n" style="flex-grow:93"></i></div>
+<div class="lvs">
+<div class="lt"><p><span>A1</span><b>56 %</b></p><div class="sb sm" role="img" aria-label="A1: изучено 15 (56 %), изучается 3 (11 %), не начато 9 (33 %)"><i class="g" style="flex-grow:15"></i><i class="y" style="flex-grow:3"></i><i class="n" style="flex-grow:9"></i></div></div>
+<div class="lt"><p><span>A2</span><b>7 %</b></p><div class="sb sm" role="img" aria-label="A2: изучено 4 (7 %), изучается 9 (17 %), не начато 42 (76 %)"><i class="g" style="flex-grow:4"></i><i class="y" style="flex-grow:9"></i><i class="n" style="flex-grow:42"></i></div></div>
+<div class="lt"><p><span>B1</span><b>0 %</b></p><div class="sb sm" role="img" aria-label="B1: изучено 0 (0 %), изучается 0 (0 %), не начато 21 (100 %)"><i class="n" style="flex-grow:21"></i></div></div>
+<div class="lt"><p><span>B2</span><b>0 %</b></p><div class="sb sm" role="img" aria-label="B2: изучено 0 (0 %), изучается 0 (0 %), не начато 14 (100 %)"><i class="n" style="flex-grow:14"></i></div></div>
+<div class="lt"><p><span>C1</span><b>0 %</b></p><div class="sb sm" role="img" aria-label="C1: изучено 0 (0 %), изучается 0 (0 %), не начато 7 (100 %)"><i class="n" style="flex-grow:7"></i></div></div>
+</div>
 
 <section class="lv">
 <h2>A1</h2>
@@ -215,6 +246,7 @@ ul.t li.g{background:var(--g-bg);border-left-color:var(--g)}
 </ul>
 </section>
 
+<p class="upd">Обновлено 16.12.2026</p>
 </main>
 <script>
 (function(){
