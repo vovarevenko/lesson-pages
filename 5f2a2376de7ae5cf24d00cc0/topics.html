@@ -31,13 +31,27 @@ h1{font-size:1.5em;line-height:1.25;margin:.4em 0 .3em}
 .bar i{display:block;height:100%}
 .bar .g{background:var(--g)} .bar .y{background:var(--y)}
 .sub{color:var(--muted);font-size:.8em;margin:.2em 0}
-h2{font-size:.95em;color:var(--muted);letter-spacing:.06em;margin:1.5em 0 .35em;padding-top:.5em;border-top:1px solid var(--line)}
-ul.t{list-style:none;margin:0;padding:0}
-ul.t li{padding:6px 10px;margin:3px 0;border-left:4px solid transparent;border-radius:8px}
+/* уровень — узкая колонка слева, вплотную к списку; при прокрутке прилипает к верху экрана */
+.lv{display:grid;grid-template-columns:1.9em minmax(0,1fr);column-gap:4px;
+  margin-top:1.5em;padding-top:.5em;border-top:1px solid var(--line)}
+.lv h2{position:-webkit-sticky;position:sticky;top:0;align-self:start;margin:0;padding:9px 0 0;
+  font-size:.85em;line-height:1.2;color:var(--muted);letter-spacing:.03em}
+ul.t{list-style:none;margin:0;padding:0;min-width:0}
+ul.t li{display:flex;align-items:flex-start;gap:6px;padding:6px 8px 6px 10px;margin:0 0 3px;
+  border-left:4px solid transparent;border-radius:8px}
 ul.t li.y{background:var(--y-bg);border-left-color:var(--y)}
 ul.t li.g{background:var(--g-bg);border-left-color:var(--g)}
-.bk{white-space:nowrap}
-.bk small{color:var(--muted);font-size:.72em;margin-left:.15em}
+.nm{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+/* 📖 у правого края; подсказка — наведение (мышь) или тап (телефон, тап мимо закрывает) */
+.bk{flex:none;position:relative;margin:0 -4px 0 0;padding:0 4px;border:0;border-radius:6px;background:none;
+  color:inherit;font:inherit;line-height:inherit;cursor:help;-webkit-tap-highlight-color:transparent}
+.bk:focus{outline:none}
+.bk:focus-visible{outline:2px solid var(--muted)}
+.tip{display:none;position:absolute;right:0;bottom:calc(100% + 4px);z-index:10;width:max-content;max-width:16em;
+  padding:4px 8px;border-radius:6px;background:var(--fg);color:var(--bg);
+  font-size:13px;line-height:1.35;font-weight:400;text-align:left;white-space:normal;pointer-events:none}
+@media (hover:hover){.bk:hover .tip{display:block}}
+.bk.open .tip{display:block}
 </style>
 </head>
 <body>
@@ -45,152 +59,179 @@ ul.t li.g{background:var(--g-bg);border-left-color:var(--g)}
 <h1>Карта тем</h1>
 <p class="sum">Всего тем: <b>124</b> · <span class="k y">изучается: <b>12</b></span> · <span class="k g">изучено: <b>19</b></span></p>
 <div class="bar" role="img" aria-label="Изучено 19 из 124, изучается 12"><i class="g" style="width:15.3%"></i><i class="y" style="width:9.7%"></i></div>
-<p class="sub">📖 — есть в учебнике, цифры — разделы · обновлено 16.12.2026</p>
+<p class="sub">📖 — есть в учебнике (нажми — уроки и разделы) · обновлено 16.12.2026</p>
 
+<section class="lv">
 <h2>A1</h2>
 <ul class="t">
-<li class="g">to be: am / is / are <span class="bk">📖<small>1</small></span></li>
-<li class="g">Вопросы с to be: Are you…? Where is…? <span class="bk">📖<small>2</small></span></li>
-<li class="g">Краткие ответы: Yes, I am. / No, I don't. <span class="bk">📖<small>2, 41</small></span></li>
-<li class="g">be + прилагательное: I'm tired, I'm late <span class="bk">📖<small>3</small></span></li>
-<li>Личные местоимения: I / me, he / him, they / them <span class="bk">📖<small>60</small></span></li>
-<li>Притяжательные: my / your / his / their <span class="bk">📖<small>61</small></span></li>
-<li>Множественное число: cars, buses, children <span class="bk">📖<small>67</small></span></li>
-<li class="g">Артикль a / an <span class="bk">📖<small>66</small></span></li>
-<li>this / that / these / those <span class="bk">📖<small>75</small></span></li>
-<li>there is / there are <span class="bk">📖<small>38</small></span></li>
-<li class="g">have / have got <span class="bk">📖<small>10</small></span></li>
-<li class="g">Present Simple: I work / she works <span class="bk">📖<small>6</small></span></li>
-<li class="g">Present Simple: don't / doesn't, Do you…? <span class="bk">📖<small>7, 8</small></span></li>
-<li class="g">Наречия частоты: always, usually, never <span class="bk">📖<small>6, 95</small></span></li>
-<li class="g">Present Continuous: I'm doing <span class="bk">📖<small>4</small></span></li>
-<li class="g">Present Continuous: Are you doing…? <span class="bk">📖<small>5</small></span></li>
-<li class="g">Present Simple или Present Continuous <span class="bk">📖<small>9</small></span></li>
-<li class="g">Вопросы с what / where / why…: порядок слов <span class="bk">📖<small>45</small></span></li>
-<li>can / can't <span class="bk">📖<small>31</small></span></li>
-<li>Повелительное: Do it! Don't… Let's… <span class="bk">📖<small>36</small></span></li>
-<li class="y">was / were <span class="bk">📖<small>11</small></span></li>
-<li class="g">Past Simple: worked, went <span class="bk">📖<small>12</small></span></li>
-<li class="g">Past Simple: didn't, Did you…? <span class="bk">📖<small>13</small></span></li>
-<li class="y">Предлоги времени: at / on / in <span class="bk">📖<small>103</small></span></li>
-<li>Предлоги места: in / at / on <span class="bk">📖<small>106, 107</small></span></li>
-<li>and / but / or / so / because <span class="bk">📖<small>98</small></span></li>
-<li class="y">Правописание окончаний: -s, -ing, -ed <span class="bk">📖<small>прил. 5</small></span></li>
+<li class="g"><span class="nm">to be: am / is / are</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 001–012. Murphy: разд. 1">📖<span class="tip" role="tooltip">Уроки 001–012<br>Murphy: разд. 1</span></button></li>
+<li class="g"><span class="nm">Вопросы с to be: Are you…? Where is…?</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 001, 002, 004–012. Murphy: разд. 2">📖<span class="tip" role="tooltip">Уроки 001, 002, 004–012<br>Murphy: разд. 2</span></button></li>
+<li class="g"><span class="nm">Краткие ответы: Yes, I am. / No, I don't.</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 001, 003–005, 008, 009. Murphy: разд. 2, 41">📖<span class="tip" role="tooltip">Уроки 001, 003–005, 008, 009<br>Murphy: разд. 2, 41</span></button></li>
+<li class="g"><span class="nm">be + прилагательное: I'm tired, I'm late</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 002–012. Murphy: разд. 3">📖<span class="tip" role="tooltip">Уроки 002–012<br>Murphy: разд. 3</span></button></li>
+<li><span class="nm">Личные местоимения: I / me, he / him, they / them</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 60">📖<span class="tip" role="tooltip">Murphy: разд. 60</span></button></li>
+<li><span class="nm">Притяжательные: my / your / his / their</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 61">📖<span class="tip" role="tooltip">Murphy: разд. 61</span></button></li>
+<li><span class="nm">Множественное число: cars, buses, children</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 67">📖<span class="tip" role="tooltip">Murphy: разд. 67</span></button></li>
+<li class="g"><span class="nm">Артикль a / an</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 006–012. Murphy: разд. 66">📖<span class="tip" role="tooltip">Уроки 006–012<br>Murphy: разд. 66</span></button></li>
+<li><span class="nm">this / that / these / those</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 75">📖<span class="tip" role="tooltip">Murphy: разд. 75</span></button></li>
+<li><span class="nm">there is / there are</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 38">📖<span class="tip" role="tooltip">Murphy: разд. 38</span></button></li>
+<li class="g"><span class="nm">have / have got</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 006–008, 010, 011. Murphy: разд. 10">📖<span class="tip" role="tooltip">Уроки 006–008, 010, 011<br>Murphy: разд. 10</span></button></li>
+<li class="g"><span class="nm">Present Simple: I work / she works</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 003–012. Murphy: разд. 6">📖<span class="tip" role="tooltip">Уроки 003–012<br>Murphy: разд. 6</span></button></li>
+<li class="g"><span class="nm">Present Simple: don't / doesn't, Do you…?</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 003–012. Murphy: разд. 7, 8">📖<span class="tip" role="tooltip">Уроки 003–012<br>Murphy: разд. 7, 8</span></button></li>
+<li class="g"><span class="nm">Наречия частоты: always, usually, never</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 003, 010–012. Murphy: разд. 6, 95">📖<span class="tip" role="tooltip">Уроки 003, 010–012<br>Murphy: разд. 6, 95</span></button></li>
+<li class="g"><span class="nm">Present Continuous: I'm doing</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 002–012. Murphy: разд. 4">📖<span class="tip" role="tooltip">Уроки 002–012<br>Murphy: разд. 4</span></button></li>
+<li class="g"><span class="nm">Present Continuous: Are you doing…?</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 003–012. Murphy: разд. 5">📖<span class="tip" role="tooltip">Уроки 003–012<br>Murphy: разд. 5</span></button></li>
+<li class="g"><span class="nm">Present Simple или Present Continuous</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 005–008, 010–012. Murphy: разд. 9">📖<span class="tip" role="tooltip">Уроки 005–008, 010–012<br>Murphy: разд. 9</span></button></li>
+<li class="g"><span class="nm">Вопросы с what / where / why…: порядок слов</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 001, 003, 004, 008–012. Murphy: разд. 45">📖<span class="tip" role="tooltip">Уроки 001, 003, 004, 008–012<br>Murphy: разд. 45</span></button></li>
+<li><span class="nm">can / can't</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 31">📖<span class="tip" role="tooltip">Murphy: разд. 31</span></button></li>
+<li><span class="nm">Повелительное: Do it! Don't… Let's…</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 36">📖<span class="tip" role="tooltip">Murphy: разд. 36</span></button></li>
+<li class="y"><span class="nm">was / were</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 006–012. Murphy: разд. 11">📖<span class="tip" role="tooltip">Уроки 006–012<br>Murphy: разд. 11</span></button></li>
+<li class="g"><span class="nm">Past Simple: worked, went</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 007–012. Murphy: разд. 12">📖<span class="tip" role="tooltip">Уроки 007–012<br>Murphy: разд. 12</span></button></li>
+<li class="g"><span class="nm">Past Simple: didn't, Did you…?</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 008–012. Murphy: разд. 13">📖<span class="tip" role="tooltip">Уроки 008–012<br>Murphy: разд. 13</span></button></li>
+<li class="y"><span class="nm">Предлоги времени: at / on / in</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 003, 005, 006, 010–012. Murphy: разд. 103">📖<span class="tip" role="tooltip">Уроки 003, 005, 006, 010–012<br>Murphy: разд. 103</span></button></li>
+<li><span class="nm">Предлоги места: in / at / on</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 106, 107">📖<span class="tip" role="tooltip">Murphy: разд. 106, 107</span></button></li>
+<li><span class="nm">and / but / or / so / because</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 98">📖<span class="tip" role="tooltip">Murphy: разд. 98</span></button></li>
+<li class="y"><span class="nm">Правописание окончаний: -s, -ing, -ed</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 002, 003, 007–012. Murphy: прил. 5">📖<span class="tip" role="tooltip">Уроки 002, 003, 007–012<br>Murphy: прил. 5</span></button></li>
 </ul>
+</section>
 
+<section class="lv">
 <h2>A2</h2>
 <ul class="t">
-<li class="y">Неправильные глаголы: go – went – gone <span class="bk">📖<small>25</small></span></li>
-<li class="g">Past Continuous: I was doing <span class="bk">📖<small>14</small></span></li>
-<li class="g">Past Continuous или Past Simple <span class="bk">📖<small>15</small></span></li>
-<li>Притяжательный падеж: Kate's car <span class="bk">📖<small>65</small></span></li>
-<li>whose; mine / yours; myself <span class="bk">📖<small>62–64</small></span></li>
-<li class="y">Present Perfect: I have done <span class="bk">📖<small>16</small></span></li>
-<li class="y">just / already / yet <span class="bk">📖<small>17, 96</small></span></li>
-<li>Have you ever…? been to / gone to <span class="bk">📖<small>18</small></span></li>
-<li>How long have you…? for / since / ago <span class="bk">📖<small>19, 20</small></span></li>
-<li class="y">Present Perfect или Past Simple <span class="bk">📖<small>21</small></span></li>
-<li class="y">Вспомогательные глаголы be / do / have <span class="bk">📖<small>24, 44</small></span></li>
-<li>Будущее: I'm doing tomorrow; расписания <span class="bk">📖<small>26</small></span></li>
-<li>be going to <span class="bk">📖<small>27</small></span></li>
-<li>will / shall <span class="bk">📖<small>28, 29</small></span></li>
-<li>might <span class="bk">📖<small>30</small></span></li>
-<li>could: просьбы и прошлое <span class="bk">📖<small>31</small></span></li>
-<li>must / mustn't / don't need to <span class="bk">📖<small>32</small></span></li>
-<li>should <span class="bk">📖<small>33</small></span></li>
-<li>have to <span class="bk">📖<small>34</small></span></li>
-<li>Would you like…? I'd like… <span class="bk">📖<small>35</small></span></li>
-<li>used to <span class="bk">📖<small>37</small></span></li>
-<li>there was / there will be <span class="bk">📖<small>39</small></span></li>
-<li>it: It's cold. It's 10 km. <span class="bk">📖<small>40</small></span></li>
-<li>So do I / Neither do I; too / either <span class="bk">📖<small>43</small></span></li>
-<li class="y">Вопросы: Who saw you? / Who did you see? <span class="bk">📖<small>46</small></span></li>
-<li>Вопросы с предлогом в конце: Who are you talking to? <span class="bk">📖<small>47</small></span></li>
-<li>What / Which / How…? How long does it take? <span class="bk">📖<small>48, 49</small></span></li>
-<li>Глагол + to / -ing: want to do, enjoy doing <span class="bk">📖<small>52, 53</small></span></li>
-<li>I want you to… / He told me to… <span class="bk">📖<small>54</small></span></li>
-<li>to для цели: I went out to buy bread <span class="bk">📖<small>55</small></span></li>
-<li>go, get, do / make, have <span class="bk">📖<small>56–59</small></span></li>
-<li class="y">Артикль the <span class="bk">📖<small>70, 71</small></span></li>
-<li class="y">Без артикля: by bus, at home, I like music <span class="bk">📖<small>72, 73</small></span></li>
-<li>the с географическими названиями <span class="bk">📖<small>74</small></span></li>
-<li>Исчисляемые и неисчисляемые <span class="bk">📖<small>68, 69</small></span></li>
-<li>some / any; no / none <span class="bk">📖<small>77, 78</small></span></li>
-<li>somebody / nobody / anything / nowhere <span class="bk">📖<small>79, 80</small></span></li>
-<li>every / all / most; both / either / neither <span class="bk">📖<small>81–83</small></span></li>
-<li>much / many / a lot of; a few / a little <span class="bk">📖<small>84, 85</small></span></li>
-<li>one / ones <span class="bk">📖<small>76</small></span></li>
-<li>Прилагательные и наречия: quick / quickly <span class="bk">📖<small>86, 87</small></span></li>
-<li class="g">Прилагательные на -ed / -ing: interested / interesting</li>
-<li>Сравнительная степень: bigger, more expensive than <span class="bk">📖<small>88, 89</small></span></li>
-<li>as … as / not as … as <span class="bk">📖<small>90</small></span></li>
-<li>Превосходная степень: the biggest <span class="bk">📖<small>91</small></span></li>
-<li>too / enough <span class="bk">📖<small>92, 93</small></span></li>
-<li>Порядок слов: I like it very much <span class="bk">📖<small>94</small></span></li>
-<li>Два дополнения: Give it to me <span class="bk">📖<small>97</small></span></li>
-<li>Предлоги: until / since / for; before / during / while <span class="bk">📖<small>104, 105</small></span></li>
-<li>Предлоги места и движения: to / into / through / opposite <span class="bk">📖<small>108–110</small></span></li>
-<li>on / at / by / with / about <span class="bk">📖<small>111</small></span></li>
-<li class="y">Глагол + предлог: listen to, wait for <span class="bk">📖<small>113</small></span></li>
-<li>Прилагательное + предлог; предлог + -ing <span class="bk">📖<small>112</small></span></li>
-<li>Фразовые глаголы: get up, put on <span class="bk">📖<small>114, 115</small></span></li>
-<li class="g">Запятые: основные правила</li>
+<li class="y"><span class="nm">Неправильные глаголы: go – went – gone</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 007–012. Murphy: разд. 25">📖<span class="tip" role="tooltip">Уроки 007–012<br>Murphy: разд. 25</span></button></li>
+<li class="g"><span class="nm">Past Continuous: I was doing</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 008–012. Murphy: разд. 14">📖<span class="tip" role="tooltip">Уроки 008–012<br>Murphy: разд. 14</span></button></li>
+<li class="g"><span class="nm">Past Continuous или Past Simple</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 009–011. Murphy: разд. 15">📖<span class="tip" role="tooltip">Уроки 009–011<br>Murphy: разд. 15</span></button></li>
+<li><span class="nm">Притяжательный падеж: Kate's car</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 65">📖<span class="tip" role="tooltip">Murphy: разд. 65</span></button></li>
+<li><span class="nm">whose; mine / yours; myself</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 62–64">📖<span class="tip" role="tooltip">Murphy: разд. 62–64</span></button></li>
+<li class="y"><span class="nm">Present Perfect: I have done</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Урок 012. Murphy: разд. 16">📖<span class="tip" role="tooltip">Урок 012<br>Murphy: разд. 16</span></button></li>
+<li class="y"><span class="nm">just / already / yet</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Урок 012. Murphy: разд. 17, 96">📖<span class="tip" role="tooltip">Урок 012<br>Murphy: разд. 17, 96</span></button></li>
+<li><span class="nm">Have you ever…? been to / gone to</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 18">📖<span class="tip" role="tooltip">Murphy: разд. 18</span></button></li>
+<li><span class="nm">How long have you…? for / since / ago</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 19, 20">📖<span class="tip" role="tooltip">Murphy: разд. 19, 20</span></button></li>
+<li class="y"><span class="nm">Present Perfect или Past Simple</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Урок 012. Murphy: разд. 21">📖<span class="tip" role="tooltip">Урок 012<br>Murphy: разд. 21</span></button></li>
+<li class="y"><span class="nm">Вспомогательные глаголы be / do / have</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 002–005, 007–012. Murphy: разд. 24, 44">📖<span class="tip" role="tooltip">Уроки 002–005, 007–012<br>Murphy: разд. 24, 44</span></button></li>
+<li><span class="nm">Будущее: I'm doing tomorrow; расписания</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 26">📖<span class="tip" role="tooltip">Murphy: разд. 26</span></button></li>
+<li><span class="nm">be going to</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 27">📖<span class="tip" role="tooltip">Murphy: разд. 27</span></button></li>
+<li><span class="nm">will / shall</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 28, 29">📖<span class="tip" role="tooltip">Murphy: разд. 28, 29</span></button></li>
+<li><span class="nm">might</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 30">📖<span class="tip" role="tooltip">Murphy: разд. 30</span></button></li>
+<li><span class="nm">could: просьбы и прошлое</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 31">📖<span class="tip" role="tooltip">Murphy: разд. 31</span></button></li>
+<li><span class="nm">must / mustn't / don't need to</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 32">📖<span class="tip" role="tooltip">Murphy: разд. 32</span></button></li>
+<li><span class="nm">should</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 33">📖<span class="tip" role="tooltip">Murphy: разд. 33</span></button></li>
+<li><span class="nm">have to</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 34">📖<span class="tip" role="tooltip">Murphy: разд. 34</span></button></li>
+<li><span class="nm">Would you like…? I'd like…</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 35">📖<span class="tip" role="tooltip">Murphy: разд. 35</span></button></li>
+<li><span class="nm">used to</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 37">📖<span class="tip" role="tooltip">Murphy: разд. 37</span></button></li>
+<li><span class="nm">there was / there will be</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 39">📖<span class="tip" role="tooltip">Murphy: разд. 39</span></button></li>
+<li><span class="nm">it: It's cold. It's 10 km.</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 40">📖<span class="tip" role="tooltip">Murphy: разд. 40</span></button></li>
+<li><span class="nm">So do I / Neither do I; too / either</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 43">📖<span class="tip" role="tooltip">Murphy: разд. 43</span></button></li>
+<li class="y"><span class="nm">Вопросы: Who saw you? / Who did you see?</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 008–010. Murphy: разд. 46">📖<span class="tip" role="tooltip">Уроки 008–010<br>Murphy: разд. 46</span></button></li>
+<li><span class="nm">Вопросы с предлогом в конце: Who are you talking to?</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 47">📖<span class="tip" role="tooltip">Murphy: разд. 47</span></button></li>
+<li><span class="nm">What / Which / How…? How long does it take?</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 48, 49">📖<span class="tip" role="tooltip">Murphy: разд. 48, 49</span></button></li>
+<li><span class="nm">Глагол + to / -ing: want to do, enjoy doing</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 52, 53">📖<span class="tip" role="tooltip">Murphy: разд. 52, 53</span></button></li>
+<li><span class="nm">I want you to… / He told me to…</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 54">📖<span class="tip" role="tooltip">Murphy: разд. 54</span></button></li>
+<li><span class="nm">to для цели: I went out to buy bread</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 55">📖<span class="tip" role="tooltip">Murphy: разд. 55</span></button></li>
+<li><span class="nm">go, get, do / make, have</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 56–59">📖<span class="tip" role="tooltip">Murphy: разд. 56–59</span></button></li>
+<li class="y"><span class="nm">Артикль the</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 009–012. Murphy: разд. 70, 71">📖<span class="tip" role="tooltip">Уроки 009–012<br>Murphy: разд. 70, 71</span></button></li>
+<li class="y"><span class="nm">Без артикля: by bus, at home, I like music</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 003–007, 009–012. Murphy: разд. 72, 73">📖<span class="tip" role="tooltip">Уроки 003–007, 009–012<br>Murphy: разд. 72, 73</span></button></li>
+<li><span class="nm">the с географическими названиями</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 74">📖<span class="tip" role="tooltip">Murphy: разд. 74</span></button></li>
+<li><span class="nm">Исчисляемые и неисчисляемые</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 68, 69">📖<span class="tip" role="tooltip">Murphy: разд. 68, 69</span></button></li>
+<li><span class="nm">some / any; no / none</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 77, 78">📖<span class="tip" role="tooltip">Murphy: разд. 77, 78</span></button></li>
+<li><span class="nm">somebody / nobody / anything / nowhere</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 79, 80">📖<span class="tip" role="tooltip">Murphy: разд. 79, 80</span></button></li>
+<li><span class="nm">every / all / most; both / either / neither</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 81–83">📖<span class="tip" role="tooltip">Murphy: разд. 81–83</span></button></li>
+<li><span class="nm">much / many / a lot of; a few / a little</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 84, 85">📖<span class="tip" role="tooltip">Murphy: разд. 84, 85</span></button></li>
+<li><span class="nm">one / ones</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 76">📖<span class="tip" role="tooltip">Murphy: разд. 76</span></button></li>
+<li><span class="nm">Прилагательные и наречия: quick / quickly</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 86, 87">📖<span class="tip" role="tooltip">Murphy: разд. 86, 87</span></button></li>
+<li class="g"><span class="nm">Прилагательные на -ed / -ing: interested / interesting</span></li>
+<li><span class="nm">Сравнительная степень: bigger, more expensive than</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 88, 89">📖<span class="tip" role="tooltip">Murphy: разд. 88, 89</span></button></li>
+<li><span class="nm">as … as / not as … as</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 90">📖<span class="tip" role="tooltip">Murphy: разд. 90</span></button></li>
+<li><span class="nm">Превосходная степень: the biggest</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 91">📖<span class="tip" role="tooltip">Murphy: разд. 91</span></button></li>
+<li><span class="nm">too / enough</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 92, 93">📖<span class="tip" role="tooltip">Murphy: разд. 92, 93</span></button></li>
+<li><span class="nm">Порядок слов: I like it very much</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 94">📖<span class="tip" role="tooltip">Murphy: разд. 94</span></button></li>
+<li><span class="nm">Два дополнения: Give it to me</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 97">📖<span class="tip" role="tooltip">Murphy: разд. 97</span></button></li>
+<li><span class="nm">Предлоги: until / since / for; before / during / while</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 104, 105">📖<span class="tip" role="tooltip">Murphy: разд. 104, 105</span></button></li>
+<li><span class="nm">Предлоги места и движения: to / into / through / opposite</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 108–110">📖<span class="tip" role="tooltip">Murphy: разд. 108–110</span></button></li>
+<li><span class="nm">on / at / by / with / about</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 111">📖<span class="tip" role="tooltip">Murphy: разд. 111</span></button></li>
+<li class="y"><span class="nm">Глагол + предлог: listen to, wait for</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Уроки 003–007, 009–012. Murphy: разд. 113">📖<span class="tip" role="tooltip">Уроки 003–007, 009–012<br>Murphy: разд. 113</span></button></li>
+<li><span class="nm">Прилагательное + предлог; предлог + -ing</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 112">📖<span class="tip" role="tooltip">Murphy: разд. 112</span></button></li>
+<li><span class="nm">Фразовые глаголы: get up, put on</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 114, 115">📖<span class="tip" role="tooltip">Murphy: разд. 114, 115</span></button></li>
+<li class="g"><span class="nm">Запятые: основные правила</span></li>
 </ul>
+</section>
 
+<section class="lv">
 <h2>B1</h2>
 <ul class="t">
-<li>when / if + будущее: If it rains, I'll stay <span class="bk">📖<small>99</small></span></li>
-<li>Present Perfect Continuous: I've been doing <span class="bk">📖<small>19</small></span></li>
-<li>Пассив: is done / was done <span class="bk">📖<small>22</small></span></li>
-<li>Пассив: is being done / has been done <span class="bk">📖<small>23</small></span></li>
-<li>Косвенная речь: He said that… <span class="bk">📖<small>51</small></span></li>
-<li>Косвенные вопросы: Do you know where…? <span class="bk">📖<small>50</small></span></li>
-<li>Разделительные вопросы: …, isn't it? <span class="bk">📖<small>42</small></span></li>
-<li>make / let somebody do <span class="bk">📖<small>54</small></span></li>
-<li>Условные 2-го типа: If I had…, I would… <span class="bk">📖<small>100</small></span></li>
-<li>Придаточные: who / which / that <span class="bk">📖<small>101</small></span></li>
-<li>Придаточные без who / that: the people we met <span class="bk">📖<small>102</small></span></li>
-<li>Past Perfect: I had done</li>
-<li>be able to, managed to</li>
-<li>Предположения: must be / can't be</li>
-<li>so / such</li>
-<li>Порядок прилагательных: a nice old house</li>
-<li>although / despite / however</li>
-<li>stop / remember / try + to или -ing</li>
-<li>Future Continuous: I'll be doing</li>
-<li>Пассив с модальными и в будущем: can be done</li>
-<li>Сравнения: much bigger, the more… the better</li>
+<li><span class="nm">when / if + будущее: If it rains, I'll stay</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 99">📖<span class="tip" role="tooltip">Murphy: разд. 99</span></button></li>
+<li><span class="nm">Present Perfect Continuous: I've been doing</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 19">📖<span class="tip" role="tooltip">Murphy: разд. 19</span></button></li>
+<li><span class="nm">Пассив: is done / was done</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 22">📖<span class="tip" role="tooltip">Murphy: разд. 22</span></button></li>
+<li><span class="nm">Пассив: is being done / has been done</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 23">📖<span class="tip" role="tooltip">Murphy: разд. 23</span></button></li>
+<li><span class="nm">Косвенная речь: He said that…</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 51">📖<span class="tip" role="tooltip">Murphy: разд. 51</span></button></li>
+<li><span class="nm">Косвенные вопросы: Do you know where…?</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 50">📖<span class="tip" role="tooltip">Murphy: разд. 50</span></button></li>
+<li><span class="nm">Разделительные вопросы: …, isn't it?</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 42">📖<span class="tip" role="tooltip">Murphy: разд. 42</span></button></li>
+<li><span class="nm">make / let somebody do</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 54">📖<span class="tip" role="tooltip">Murphy: разд. 54</span></button></li>
+<li><span class="nm">Условные 2-го типа: If I had…, I would…</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 100">📖<span class="tip" role="tooltip">Murphy: разд. 100</span></button></li>
+<li><span class="nm">Придаточные: who / which / that</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 101">📖<span class="tip" role="tooltip">Murphy: разд. 101</span></button></li>
+<li><span class="nm">Придаточные без who / that: the people we met</span><button type="button" class="bk" aria-expanded="false" aria-label="Есть в учебнике. Murphy: разд. 102">📖<span class="tip" role="tooltip">Murphy: разд. 102</span></button></li>
+<li><span class="nm">Past Perfect: I had done</span></li>
+<li><span class="nm">be able to, managed to</span></li>
+<li><span class="nm">Предположения: must be / can't be</span></li>
+<li><span class="nm">so / such</span></li>
+<li><span class="nm">Порядок прилагательных: a nice old house</span></li>
+<li><span class="nm">although / despite / however</span></li>
+<li><span class="nm">stop / remember / try + to или -ing</span></li>
+<li><span class="nm">Future Continuous: I'll be doing</span></li>
+<li><span class="nm">Пассив с модальными и в будущем: can be done</span></li>
+<li><span class="nm">Сравнения: much bigger, the more… the better</span></li>
 </ul>
+</section>
 
+<section class="lv">
 <h2>B2</h2>
 <ul class="t">
-<li>Условные 3-го типа: If I had known…</li>
-<li>wish / if only</li>
-<li>Модальные в прошлом: should have done, must have done</li>
-<li>Past Perfect Continuous</li>
-<li>Future Perfect: I'll have done</li>
-<li>Косвенная речь: вопросы и просьбы</li>
-<li>Придаточные с запятыми: My sister, who lives…</li>
-<li>whose / where / when в придаточных</li>
-<li>have something done</li>
-<li>be used to / get used to</li>
-<li>Будущее в прошедшем: was going to, would</li>
-<li>unless / in case / as long as</li>
-<li>I think so / I hope not</li>
-<li>It is said that… / He is said to…</li>
+<li><span class="nm">Условные 3-го типа: If I had known…</span></li>
+<li><span class="nm">wish / if only</span></li>
+<li><span class="nm">Модальные в прошлом: should have done, must have done</span></li>
+<li><span class="nm">Past Perfect Continuous</span></li>
+<li><span class="nm">Future Perfect: I'll have done</span></li>
+<li><span class="nm">Косвенная речь: вопросы и просьбы</span></li>
+<li><span class="nm">Придаточные с запятыми: My sister, who lives…</span></li>
+<li><span class="nm">whose / where / when в придаточных</span></li>
+<li><span class="nm">have something done</span></li>
+<li><span class="nm">be used to / get used to</span></li>
+<li><span class="nm">Будущее в прошедшем: was going to, would</span></li>
+<li><span class="nm">unless / in case / as long as</span></li>
+<li><span class="nm">I think so / I hope not</span></li>
+<li><span class="nm">It is said that… / He is said to…</span></li>
 </ul>
+</section>
 
+<section class="lv">
 <h2>C1</h2>
 <ul class="t">
-<li>Смешанные условные</li>
-<li>Инверсия: Never have I…, Not only…</li>
-<li>Выделение: It was Tom who…, What I need is…</li>
-<li>Причастные обороты: Having finished…, Written in…</li>
-<li>Сослагательное: I suggest he go, It's time we left</li>
-<li>Усилительное do: I do like it</li>
-<li>Эллипсис и замена: so, do so, one</li>
+<li><span class="nm">Смешанные условные</span></li>
+<li><span class="nm">Инверсия: Never have I…, Not only…</span></li>
+<li><span class="nm">Выделение: It was Tom who…, What I need is…</span></li>
+<li><span class="nm">Причастные обороты: Having finished…, Written in…</span></li>
+<li><span class="nm">Сослагательное: I suggest he go, It's time we left</span></li>
+<li><span class="nm">Усилительное do: I do like it</span></li>
+<li><span class="nm">Эллипсис и замена: so, do so, one</span></li>
 </ul>
+</section>
 
 </main>
+<script>
+(function(){
+  function bk(e){ return e.target && e.target.closest ? e.target.closest('.bk') : null; }
+  function set(b, on){ b.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  function closeAll(except){
+    var o = document.querySelectorAll('.bk.open');
+    for (var i = 0; i < o.length; i++) if (o[i] !== except) set(o[i], false);
+  }
+  // тап / клик мимо 📖 закрывает подсказку (pointerdown — на iOS click по обычному тексту не всплывает)
+  document.addEventListener('pointerdown', function(e){ closeAll(bk(e)); });
+  document.addEventListener('click', function(e){
+    var b = bk(e); if (!b) return;
+    closeAll(b); set(b, !b.classList.contains('open'));
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAll(null); });
+})();
+</script>
 </body>
 </html>
