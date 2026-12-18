@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Урок 014 · for, since, ago; present perfect или past simple</title>
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --card:#ffffff; --line:#e3e1dc;
+  --accent:#2457c5; --accent-bg:#e8eefc; --ok:#1f7a3a; --bad:#b3261e; --gap:#a0a0a8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121214; --fg:#ececef; --muted:#a1a1a8; --card:#1c1c20; --line:#33333a;
+    --accent:#8fb0ff; --accent-bg:#1f2a44; --ok:#6fd38c; --bad:#ff8a80; --gap:#77777f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:19px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:1.5em;line-height:1.25;margin:.4em 0 .2em}
+h2{font-size:1.25em;margin:1.8em 0 .5em;padding-top:.6em;border-top:2px solid var(--line)}
+h3{font-size:1.05em;margin:1.3em 0 .4em}
+p,ul{margin:.5em 0}
+ul{padding-left:1.2em}
+li{margin:.25em 0}
+.sub{color:var(--muted);font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.theory{border-left:4px solid var(--accent)}
+.note{background:var(--accent-bg);border-radius:10px;padding:10px 12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95em}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-bg)}
+.en{font-weight:600}
+.x{color:var(--bad)} .v{color:var(--ok)}
+/* блоки теории и тексты для чтения: Tab/Enter останавливаются на них (tabindex ставит JS) */
+.theory:focus,.read:focus{outline:none}
+.theory:focus-visible,.read:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.task{margin-top:1.4em}
+.task-h{font-weight:700}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.n{display:inline-block;min-width:2.6em;font-weight:700;color:var(--accent)}
+.gap{color:var(--gap);letter-spacing:1px}
+.opts{margin:.3em 0 0 2.6em;color:var(--fg)}
+.opts span{display:inline-block;margin-right:.9em}
+.opts b{color:var(--accent)}
+/* поля ввода показываются только при включённом JavaScript */
+.jsonly{display:none}
+.js .jsonly{display:block}
+.js .nojs{display:none}
+.ans{margin:.45em 0 0 2.6em}
+input[type=text],input[type=number],textarea{
+  width:100%;font:inherit;font-size:18px;color:var(--fg);background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{min-height:4.5em;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;min-width:46px;height:44px;padding:0 12px;border-radius:22px;
+  border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;padding:14px;margin:12px 0;border-radius:12px;
+  border:0;background:var(--accent);color:var(--bg)}
+.btn.secondary{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+#out{min-height:10em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+#msg{font-weight:600;color:var(--ok);min-height:1.5em}
+.timer{font-size:.9em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Урок 014 · for, since, ago · Present perfect или past simple?</h1>
+<p class="sub">Разделы 20–21 + разминка · ~45 минут</p>
+
+<div class="card">
+<p><b>Цель урока:</b> говорить, сколько времени что-то длится (<span class="en">for three days, since Monday</span>) и как давно это было (<span class="en">three days ago</span>); главное — выбирать между <span class="en">I've seen</span> и <span class="en">I saw</span>: время не названо, важно сейчас — present perfect; сказано, когда (<span class="en">yesterday, last year, in 2018, ago</span>), — past simple.</p>
+<table>
+<tr><th>Блок</th><th>Что делаем</th><th>Мин.</th></tr>
+<tr><td>1</td><td>Разбор урока 013 и разминка — задание 1</td><td>10</td></tr>
+<tr><td>2</td><td>Раздел 20: for, since, ago — теория, задания 2–4</td><td>11</td></tr>
+<tr><td>3</td><td>Раздел 21: present perfect или past simple — теория, задания 5–7</td><td>14</td></tr>
+<tr><td>4</td><td>Найди ошибку, перевод, о себе — задания 8–10</td><td>8</td></tr>
+<tr><td>5</td><td>Перечитай и отправь ответы</td><td>2</td></tr>
+</table>
+<p class="sub">Если 45 минут закончились, а блок не доделан — ничего страшного: отправь то, что есть.</p>
+</div>
+
+<div class="note">
+<b>Главное сегодня — раздел 21:</b> когда по-русски прошедшее («видел, потерял, был»), по-английски нужно решить — <span class="en">I've seen</span> или <span class="en">I saw</span>. Это ровно то, на чём споткнулся в уроке 013 (<span class="en">I've been there last year</span>), поэтому на него больше всего времени и заданий. Начни с разбора урока 013 (блок 1); задание 1 тренирует те же правила на новых предложениях. Перед отправкой перечитай ответы: автозамена в полях выключена специально.
+</div>
+
+<div class="note nojs">
+<b>Как отвечать (поля для ввода не отображаются).</b> Пиши ответы в Telegram одним сообщением: первая строка <b>Урок 014</b>, дальше по строке на задание — номер и ответ, например:<br>
+<span class="en">1.3 (только то, что в пропуске)<br>2.1 (буква)<br>4.1 (предложение целиком)<br>8.4 OK</span><br>
+В заданиях с выбором — одна буква; сомневаешься — добавь «?». В конце добавь: <b>Время: … мин</b> и <b>Трудно: …</b> (см. последний блок).
+</div>
+<div class="note jsonly">
+Ответы вводи прямо на странице — они сохраняются сами, страницу можно закрыть и вернуться. В конце нажми <b>«Скопировать ответы»</b> и вставь текст в Telegram. С клавиатуры: Tab и Enter ведут дальше по странице — к следующему заданию или блоку теории; в выборе Enter выбирает вариант и переходит дальше, пробел — только отмечает.
+<span class="timer" id="timerTop"></span>
+</div>
+
+<!-- ============ БЛОК 1 ============ -->
+<h2>Блок 1. Разбор урока 013 и разминка (~10 мин)</h2>
+<p>Сначала прочитай разбор: что было не так, как правильно и почему. Потом задание 1 — те же правила на новых предложениях.</p>
+
+<div class="card theory">
+<h3>Разбор урока 013</h3>
+<p>Итог — 62 из 72 (86 %), без опечаток — 90 %, ровно за 45 минут. Обе новые темы усвоены. Главное — «русское настоящее → present perfect»: 6 из 6 (<span class="en">I've lived here for ten years, How long have you known Max, We have been married for twelve years, It has been raining since the morning</span>). <span class="en">gone / been</span> — 8 из 8, <span class="en">never</span> без <span class="en">not</span> — везде. Разминка по грамматике — без ошибок, и <span class="en">wait for</span> — верно впервые после четырёх ошибок. <span class="en">I've been to Toulouse this year</span> — тоже верно: год ещё идёт, поэтому present perfect можно.</p>
+
+<h3>1. Вопрос с How long: сначала has / have, потом — кто</h3>
+<p>Твои ответы: 7.1 <span class="x">How long Max has been ill?</span> → <span class="v">How long has Max been ill?</span>; 7.2 <span class="x">How long your parents have been on holiday?</span> → <span class="v">How long have your parents been on holiday?</span></p>
+<p>В вопросе после <span class="en">How long, where, what, why</span> сначала <span class="en">have / has</span>, потом — кто: <span class="en">How long + has + Max + been…</span> С <span class="en">you</span> у тебя верно (7.3, 7.4, 7.6), с <span class="en">your sister</span> в 7.5 — тоже, а с Max и <span class="en">your parents</span> остался порядок утверждения (<span class="en">Max has been ill</span>). Откуда: по-русски «Как долго Макс болеет?» — порядок слов не меняется. Ещё примеры: <span class="en">How long has your brother lived in Spain? Where have the children gone?</span><br>
+Без перестановки — только внутри другой фразы: <span class="en">Do you know how long Max has been ill?</span> (это будет позже).</p>
+
+<h3>2. Сказано «когда» — только past simple</h3>
+<p>Твои ответы: 9.6 («найди ошибку» в <span class="en">I've been to London in 2018</span>) <span class="x">OK</span> → <span class="v">I went to London in 2018</span> (или <span class="v">I was in London in 2018</span>); 10.10 <span class="x">Yes, I've been there last year</span> → <span class="v">Yes, I went there last year</span>.</p>
+<p>Present perfect — опыт «когда-нибудь в жизни», время он не называет. Как только сказано, когда (<span class="en">in 2018, last year, ago, yesterday</span>), — только past simple. Обычный разговор: вопрос об опыте — present perfect, подробности с «когда» — past simple: <span class="en">Have you ever been to Japan? — Yes, I went there in 2020. It was great.</span><br>
+Ошибка проскакивает, когда вопрос задан в present perfect (<span class="en">Have you been…?</span>) — хочется ответить той же формой. Это третий раз (было ещё в 012), поэтому сегодня это главная тема урока — раздел 21. Проверка: ищи глазами <span class="en">last, ago, in</span> + год, <span class="en">yesterday</span> и меняй <span class="en">have been</span> → <span class="en">was / went</span>.</p>
+
+<h3>3. «Сколько раз» — have + третья форма, без -ing</h3>
+<p>Твой ответ (10.3): <span class="x">How many times have you been watching this series?</span> → <span class="v">How many times have you watched (seen) this series?</span></p>
+<p><span class="en">have been + -ing</span> — процесс, который идёт до сейчас; с ним спрашивают «сколько времени»: <span class="en">How long have you been watching it?</span> — Как давно ты его смотришь? «Сколько раз» считает законченные разы — <span class="en">have</span> + третья форма. Сравни: <span class="en">I've been reading this book for a week</span> (ещё читаю) — <span class="en">I've read this book twice</span> (два раза прочитал целиком).</p>
+
+<h3>4. Искать — look for</h3>
+<p>Твой ответ (10.8, «Где ты был? Я тебя искал»): <span class="en">Where have you been?</span> — верно, но дальше <span class="x">I've waited for you</span> → <span class="v">I was looking for you</span> (или <span class="v">I've been looking for you</span>).</p>
+<p>Искать — <span class="en">look for</span>, ждать — <span class="en">wait for</span>, найти — <span class="en">find</span>: <span class="en">I'm looking for my keys. — Have you found them?</span> «Я тебя искал» (и вот ты здесь) — <span class="en">I was looking for you</span> или <span class="en">I've been looking for you</span> (искал до этой минуты). Если имел в виду «я тебя ждал» — тоже лучше <span class="en">I've been waiting for you</span>: ждал до сейчас, процесс.</p>
+
+<h3>5. Год — просто число, без year</h3>
+<p>Твой ответ (10.5): <span class="en">I've been living in this flat</span> — верно, а дальше <span class="x">since two thousand nineteen year</span> → <span class="v">since 2019</span>.</p>
+<p>«С 2019 года», «в 1995 году» — калька: по-английски год — просто число, без <span class="en">year</span>, и пишут его цифрами: <span class="en">in 2019, since 2019, in 1995</span>. Читают парами: 2019 — <span class="en">twenty nineteen</span>, 1995 — <span class="en">nineteen ninety-five</span>, 2005 — <span class="en">two thousand and five</span>.</p>
+
+<h3>Мелочи</h3>
+<ul>
+<li>Опечатки: 1.7 <span class="x">Cristmas</span> → <span class="v">Christmas</span>, <span class="x">spleeping</span> → <span class="v">sleeping</span>; 3.4 <span class="x">you passport</span> → <span class="v">your passport</span>; 9.2 <span class="x">footbal</span> → <span class="v">football</span>. Их четыре (в 012 была одна) — перед отправкой перечитай.</li>
+<li>Подсмотренные формы (2.2–2.6) — верные: <span class="en">know – knew – known, ride – rode – ridden, fly – flew – flown, lose – lost – lost</span>. Сегодня они встретятся снова — попробуй по памяти.</li>
+<li>3.1, 4.1 <span class="en">been in India / Australia</span> → обычно <span class="v">been to</span>: «побывал, съездил» — <span class="en">been to</span> (у тебя так в 9.2, 10.1, 11.1). <span class="en">been in</span> — «нахожусь там до сейчас»: <span class="en">She's been in Paris for a week</span> (и сейчас там).</li>
+<li>9.3 <span class="en">She's in the shop</span> — ошибку ты убрал, засчитано; задумано было <span class="v">She's gone to the shop</span> (ушла и сейчас там) — так ты и написал в 10.9.</li>
+<li>10.9 <span class="en">gone to a shop</span> → обычно <span class="v">the shop</span>: привычный магазин рядом, как <span class="en">go to the bank, to the doctor</span>. И две отдельные фразы — через точку: <span class="en">Max isn't at home. He's gone to the shop.</span></li>
+<li>7.3 <span class="en">How long have you had a cat?</span> → естественнее <span class="v">your cat</span>: кошка уже названа (<span class="en">I have a cat</span>), дальше — <span class="en">your cat</span> или <span class="en">it</span>.</li>
+<li>1.6 <span class="en">waited for a bus twenty minutes</span> → <span class="v">…for twenty minutes</span>: перед сроком — <span class="en">for</span>; два <span class="en">for</span> в одной фразе — нормально. 11.2 <span class="en">for one year</span> → обычно <span class="v">for a year</span>.</li>
+</ul>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 1. У каждого пункта своя пометка — читай её. Переводы пиши целым предложением. Формы глаголов — по памяти; если подсмотрел(а) в таблицу (блок 3), добавь «?».</div>
+<div class="q" data-id="1.1" data-t="t"><span class="n">1.1</span> Переведи вопрос, не отвечай на него: Как давно Олег работает в этом банке?</div>
+<div class="q" data-id="1.2" data-t="t"><span class="n">1.2</span> Найди ошибку и напиши верно (если ошибки нет — OK): How long your parents have had this dog?</div>
+<div class="q" data-id="1.3" data-t="t"><span class="n">1.3</span> Раскрой скобки, пиши только пропуск: 'Have you ever ridden a camel?' 'Yes, I <span class="gap">_____</span> (ride) one in Egypt two years ago.'</div>
+<div class="q" data-id="1.4" data-t="t"><span class="n">1.4</span> Найди ошибку и напиши верно (если ошибки нет — OK): My brother has bought his car in 2021.</div>
+<div class="q" data-id="1.5" data-t="t"><span class="n">1.5</span> Переведи оба вопроса, не отвечай на них: Как давно ты играешь в теннис? Сколько раз ты играл с Максом?</div>
+<div class="q" data-id="1.6" data-t="t"><span class="n">1.6</span> Раскрой скобки, пиши только пропуски (обе части через «…»): My grandfather <span class="gap">_____</span> (never / fly) on a plane, but he <span class="gap">_____</span> (ride) a motorbike all his life.</div>
+<div class="q" data-id="1.7" data-t="t"><span class="n">1.7</span> Переведи: Я знаю Анну с 2015 года, но я потерял её номер.</div>
+<div class="q" data-id="1.8" data-t="t"><span class="n">1.8</span> Переведи: Ты когда-нибудь был в Венеции? Я ищу там хороший отель. <span class="sub">(вопрос переводи, не отвечай на него)</span></div>
+</div>
+
+<!-- ============ БЛОК 2 ============ -->
+<h2>Блок 2. Раздел 20: for, since, ago (~11 мин)</h2>
+<div class="card theory">
+<h3>for и since — сколько времени до сейчас</h3>
+<p>В уроке 013 они уже были: оба — с present perfect, когда говорим, сколько времени что-то длится до сейчас. Разница — что стоит после них.</p>
+<table>
+<tr><th><span class="en">for</span> + сколько времени (срок)</th><th><span class="en">since</span> + с какого момента</th></tr>
+<tr><td class="en">for ten minutes<br>for three days<br>for two years<br>for a long time</td><td class="en">since nine o'clock<br>since Monday<br>since May, since 2019<br>since Christmas</td></tr>
+<tr><td><span class="en">Oleg has been in Spain for two weeks.</span><br>Олег в Испании (уже) две недели.</td><td><span class="en">Oleg has been in Spain since 1 May.</span><br>Олег в Испании с 1 мая.</td></tr>
+</table>
+<p>Проверка: можно сказать «в течение …» — <span class="en">for</span>; «с …» — <span class="en">since</span>.<br>
+После <span class="en">since</span> может стоять целая фраза в past simple: <span class="en">I've known Pavel since we were at school</span> — Я знаю Павла со школы; <span class="en">She's lived in Riga since she was a child</span> — Она живёт в Риге с детства.</p>
+
+<h3>ago — «назад»</h3>
+<p><span class="en">ago</span> стоит после срока, как и русское «назад»: <span class="en">two days ago, an hour ago, ten years ago</span>. С <span class="en">ago</span> всегда сказано «когда», а время закончилось — поэтому только <b>past simple</b>:</p>
+<ul>
+<li><span class="en">Sveta started her new job three weeks ago.</span> — Света вышла на новую работу три недели назад.</li>
+<li><span class="en">'When did the film start?' 'Twenty minutes ago.'</span> — Когда начался фильм? — Двадцать минут назад.</li>
+<li><span class="en">Life was very different a hundred years ago.</span> — Сто лет назад жизнь была совсем другой.</li>
+</ul>
+
+<h3>Сравни: ago — for — since</h3>
+<p>Ира приехала в Рим в понедельник. Сегодня четверг, она всё ещё там.</p>
+<table>
+<tr><th>когда? — past simple + ago</th><th>сколько времени до сейчас? — present perfect + for / since</th></tr>
+<tr><td><span class="en">When did Ira arrive in Rome?</span><br><span class="en">She arrived three days ago.</span><br>Она приехала три дня назад.</td><td><span class="en">How long has Ira been in Rome?</span><br><span class="en">She's been there for three days / since Monday.</span><br>Она там три дня / с понедельника.</td></tr>
+</table>
+
+<h3>Частые ошибки</h3>
+<ul>
+<li><span class="x">since three days</span> → <span class="v">for three days</span>: «уже три дня» — это срок, значит <span class="en">for</span>.</li>
+<li><span class="x">I've arrived three days ago</span> → <span class="v">I arrived three days ago</span>: <span class="en">ago</span> — только с past simple.</li>
+<li><span class="x">I live here from 2019</span> → <span class="v">I've lived here since 2019</span>: «с 2019 года и до сейчас» — <span class="en">since</span> и present perfect, а не <span class="en">from</span> и не настоящее время.</li>
+</ul>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 2. for или since? Выбери одну букву: <b>A</b> — for, <b>B</b> — since.</div>
+<div class="q" data-id="2.1" data-t="c" data-o="AB"><span class="n">2.1</span> Tina has worked in this café <span class="gap">_____</span> March.
+<div class="opts"><span><b>A</b> for</span><span><b>B</b> since</span></div></div>
+<div class="q" data-id="2.2" data-t="c" data-o="AB"><span class="n">2.2</span> We've been waiting <span class="gap">_____</span> forty minutes.
+<div class="opts"><span><b>A</b> for</span><span><b>B</b> since</span></div></div>
+<div class="q" data-id="2.3" data-t="c" data-o="AB"><span class="n">2.3</span> I've had this watch <span class="gap">_____</span> I was eighteen.
+<div class="opts"><span><b>A</b> for</span><span><b>B</b> since</span></div></div>
+<div class="q" data-id="2.4" data-t="c" data-o="AB"><span class="n">2.4</span> It's been very cold <span class="gap">_____</span> a week.
+<div class="opts"><span><b>A</b> for</span><span><b>B</b> since</span></div></div>
+<div class="q" data-id="2.5" data-t="c" data-o="AB"><span class="n">2.5</span> Nobody has lived in this house <span class="gap">_____</span> 2015.
+<div class="opts"><span><b>A</b> for</span><span><b>B</b> since</span></div></div>
+<div class="q" data-id="2.6" data-t="c" data-o="AB"><span class="n">2.6</span> My grandfather has been in hospital <span class="gap">_____</span> ten days.
+<div class="opts"><span><b>A</b> for</span><span><b>B</b> since</span></div></div>
+<div class="q" data-id="2.7" data-t="c" data-o="AB"><span class="n">2.7</span> I'm so hungry! I haven't eaten anything <span class="gap">_____</span> breakfast.
+<div class="opts"><span><b>A</b> for</span><span><b>B</b> since</span></div></div>
+<div class="q" data-id="2.8" data-t="c" data-o="AB"><span class="n">2.8</span> Kate and Paul have known each other <span class="gap">_____</span> a long time.
+<div class="opts"><span><b>A</b> for</span><span><b>B</b> since</span></div></div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 3. Закончи предложение: <span class="en">for</span> или <span class="en">ago</span> + слова в скобках. Пиши только окончание. Пример: (two hours) <span class="en">The film started …</span> → <span class="en">two hours ago</span>.</div>
+<div class="q" data-id="3.1" data-t="t"><span class="n">3.1</span> (three days) Lena arrived in Moscow <span class="gap">_____</span>.</div>
+<div class="q" data-id="3.2" data-t="t"><span class="n">3.2</span> (three days) Lena has been in Moscow <span class="gap">_____</span>.</div>
+<div class="q" data-id="3.3" data-t="t"><span class="n">3.3</span> (ten years) Oleg and Masha got married <span class="gap">_____</span>.</div>
+<div class="q" data-id="3.4" data-t="t"><span class="n">3.4</span> (ten years) Oleg and Masha have been married <span class="gap">_____</span>.</div>
+<div class="q" data-id="3.5" data-t="t"><span class="n">3.5</span> (a month) I bought these boots <span class="gap">_____</span>.</div>
+<div class="q" data-id="3.6" data-t="t"><span class="n">3.6</span> (a long time) Have you known Igor <span class="gap">_____</span>?</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 4. Прочитай ситуацию в скобках и напиши предложение целиком — с <span class="en">for</span> или <span class="en">since</span>. Начало дано. Пример: (Ira is in Rome. She arrived there on Monday.) <span class="en">Ira has …</span> → <span class="en">Ira has been in Rome since Monday.</span></div>
+<div class="q" data-id="4.1" data-t="t"><span class="n">4.1</span> (Max is in Spain. He arrived there on Friday.) <span class="en">Max has …</span></div>
+<div class="q" data-id="4.2" data-t="t"><span class="n">4.2</span> (It's snowing. It started two hours ago.) <span class="en">It's been …</span></div>
+<div class="q" data-id="4.3" data-t="t"><span class="n">4.3</span> (I know Lena. I first met her in 2012.) <span class="en">I've …</span></div>
+<div class="q" data-id="4.4" data-t="t"><span class="n">4.4</span> (Anna is learning to drive. She started three months ago.) <span class="en">Anna has …</span></div>
+<div class="q" data-id="4.5" data-t="t"><span class="n">4.5</span> (My parents have a country house. They bought it when I was a child.) <span class="en">My parents have …</span></div>
+<div class="q" data-id="4.6" data-t="t"><span class="n">4.6</span> (Tom plays the guitar. He started when he was twelve.) <span class="en">Tom has …</span></div>
+</div>
+
+<!-- ============ БЛОК 3 ============ -->
+<h2>Блок 3. Раздел 21: present perfect или past simple? (~14 мин)</h2>
+<div class="card theory">
+<h3>Главный вопрос: сказано ли «когда»</h3>
+<p>Русское прошедшее («потерял, видел, был, написал») по-английски бывает двух видов. Решает одно: связано ли это с <b>сейчас</b> — или это закончившееся время, о котором сказано, <b>когда</b>.</p>
+<table>
+<tr><th>present perfect — время не названо, важно сейчас</th><th>past simple — сказано когда, время закончилось</th></tr>
+<tr><td><span class="en">I've lost my keys.</span><br>(ключей у меня до сих пор нет)</td><td><span class="en">I lost my keys last week.</span><br>Я потерял ключи на прошлой неделе.</td></tr>
+<tr><td><span class="en">Ben has gone home.</span><br>(сейчас его здесь нет)</td><td><span class="en">Ben went home ten minutes ago.</span><br>Бен ушёл домой десять минут назад.</td></tr>
+<tr><td><span class="en">Have you seen Masha?</span><br>(где она сейчас?)</td><td><span class="en">Did you see Masha on Saturday?</span><br>Ты видел Машу в субботу?</td></tr>
+<tr><td><span class="en">Have you ever been to Spain?</span><br>(когда-нибудь в жизни)</td><td><span class="en">Did you go to Spain last summer?</span><br>Ты ездил в Испанию прошлым летом?</td></tr>
+<tr><td><span class="en">My friend is a musician. He's written a lot of songs.</span><br>(он жив и пишет дальше)</td><td><span class="en">Pushkin wrote a lot of poems.</span><br>(жизнь Пушкина закончилась)</td></tr>
+<tr><td><span class="en">We've lived in Riga for six years.</span><br>(и живём там сейчас)</td><td><span class="en">We lived in Tver for six years, but now we live in Riga.</span><br>Мы жили в Твери шесть лет (это закончилось).</td></tr>
+</table>
+
+<h3>Слова-подсказки</h3>
+<ul>
+<li><b>past simple:</b> <span class="en">yesterday, last week, last year, … ago, in 2018, on Monday, at five o'clock, when I was a child</span>; вопросы <span class="en">When …?</span> и <span class="en">What time …?</span> — тоже: <span class="en">When did you buy your car?</span> (<span class="x">When have you bought</span>) <span class="en">What time did the train leave?</span></li>
+<li><b>present perfect:</b> <span class="en">ever, never, just, already, yet</span>, <span class="en">for / since</span> и <span class="en">How long …?</span> (до сейчас), <span class="en">today, this week, this year</span> — пока этот период не закончился: <span class="en">I've drunk three cups of coffee today.</span></li>
+</ul>
+
+<h3>Как обычно идёт разговор</h3>
+<p>Новость или опыт — present perfect; подробности (когда, где, как) — уже past simple:</p>
+<ul>
+<li><span class="en">I've lost my phone! — Oh no! Where did you lose it? — I think I left it in a taxi.</span></li>
+<li><span class="en">Have you ever met a famous person? — Yes, I met a famous footballer at the airport two years ago.</span></li>
+</ul>
+
+<h3>Частые ошибки</h3>
+<ul>
+<li><span class="x">I've seen him yesterday</span> → <span class="v">I saw him yesterday</span>.</li>
+<li><span class="x">When have you arrived?</span> → <span class="v">When did you arrive?</span></li>
+<li><span class="x">Where have you been last night?</span> → <span class="v">Where were you last night?</span> А без «когда» <span class="en">Where have you been?</span> — «Где ты пропадал?» (ты уже здесь) — верно.</li>
+</ul>
+
+<h3>Глаголы урока: три формы</h3>
+<table class="en">
+<tr><th>глагол</th><th>прошедшее</th><th>третья форма</th></tr>
+<tr><td>be</td><td>was / were</td><td>been</td></tr>
+<tr><td>buy</td><td>bought</td><td>bought</td></tr>
+<tr><td>eat</td><td>ate</td><td>eaten</td></tr>
+<tr><td>fly</td><td>flew</td><td>flown</td></tr>
+<tr><td>go</td><td>went</td><td>gone</td></tr>
+<tr><td>have</td><td>had</td><td>had</td></tr>
+<tr><td>know</td><td>knew</td><td>known</td></tr>
+<tr><td>leave</td><td>left</td><td>left</td></tr>
+<tr><td>lose</td><td>lost</td><td>lost</td></tr>
+<tr><td>meet</td><td>met</td><td>met</td></tr>
+<tr><td>pay</td><td>paid</td><td>paid</td></tr>
+<tr><td>read</td><td>read</td><td>read</td></tr>
+<tr><td>ride</td><td>rode</td><td>ridden</td></tr>
+<tr><td>see</td><td>saw</td><td>seen</td></tr>
+<tr><td>teach</td><td>taught</td><td>taught</td></tr>
+<tr><td>write</td><td>wrote</td><td>written</td></tr>
+</table>
+<p class="sub">Правильные — <span class="en">start, finish, move, work, enjoy</span> — с <span class="en">-ed</span> в обеих формах.</p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 5. Друг спрашивает в present perfect. Ты отвечаешь «да» и говоришь, когда это было (слова в скобках). Ответ целиком; сказано «когда» — past simple. Пример: 'Have you washed the car?' (yesterday) → <span class="en">Yes, I washed it yesterday.</span></div>
+<div class="q" data-id="5.1" data-t="t"><span class="n">5.1</span> 'Have you seen Max?' (ten minutes ago) → <span class="en">Yes, I …</span></div>
+<div class="q" data-id="5.2" data-t="t"><span class="n">5.2</span> 'Have you paid for the tickets?' (yesterday) → <span class="en">Yes, I …</span></div>
+<div class="q" data-id="5.3" data-t="t"><span class="n">5.3</span> 'Have your guests left?' (at midnight) → <span class="en">Yes, they …</span></div>
+<div class="q" data-id="5.4" data-t="t"><span class="n">5.4</span> 'Has Anna finished her report?' (on Monday) → <span class="en">Yes, she …</span></div>
+<div class="q" data-id="5.5" data-t="t"><span class="n">5.5</span> 'Have you read this book?' (when I was at school) → <span class="en">Yes, I …</span></div>
+<div class="q" data-id="5.6" data-t="t"><span class="n">5.6</span> 'Have you had lunch?' (at one o'clock) → <span class="en">Yes, I …</span></div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 6. Выбери одну букву. Сказано «когда» (<span class="en">yesterday, ago, last…, When…?</span>) или время закончилось — past simple; нет — present perfect.</div>
+<div class="q" data-id="6.1" data-t="c" data-o="AB"><span class="n">6.1</span> I <span class="gap">_____</span> Tom yesterday.
+<div class="opts"><span><b>A</b> have seen</span><span><b>B</b> saw</span></div></div>
+<div class="q" data-id="6.2" data-t="c" data-o="AB"><span class="n">6.2</span> My aunt is a writer. She <span class="gap">_____</span> ten books.
+<div class="opts"><span><b>A</b> has written</span><span><b>B</b> wrote</span></div></div>
+<div class="q" data-id="6.3" data-t="c" data-o="AB"><span class="n">6.3</span> Chekhov <span class="gap">_____</span> many short stories.
+<div class="opts"><span><b>A</b> has written</span><span><b>B</b> wrote</span></div></div>
+<div class="q" data-id="6.4" data-t="c" data-o="AB"><span class="n">6.4</span> 'When <span class="gap">_____</span> your new job?' 'Last month.'
+<div class="opts"><span><b>A</b> have you started</span><span><b>B</b> did you start</span></div></div>
+<div class="q" data-id="6.5" data-t="c" data-o="AB"><span class="n">6.5</span> We <span class="gap">_____</span> in Omsk for five years, but now we live in Kazan.
+<div class="opts"><span><b>A</b> have lived</span><span><b>B</b> lived</span></div></div>
+<div class="q" data-id="6.6" data-t="c" data-o="AB"><span class="n">6.6</span> We <span class="gap">_____</span> in Kazan since 2020. We like it here.
+<div class="opts"><span><b>A</b> have lived</span><span><b>B</b> lived</span></div></div>
+<div class="q" data-id="6.7" data-t="c" data-o="AB"><span class="n">6.7</span> 'Where <span class="gap">_____</span> last night?' 'At home. I was tired.'
+<div class="opts"><span><b>A</b> have you been</span><span><b>B</b> were you</span></div></div>
+<div class="q" data-id="6.8" data-t="c" data-o="AB"><span class="n">6.8</span> 'Is Max here?' 'No, he <span class="gap">_____</span> home an hour ago.'
+<div class="opts"><span><b>A</b> has gone</span><span><b>B</b> went</span></div></div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 7. Раскрой скобки: present perfect или past simple. Пиши только то, что в пропуске. Читай по порядку — это два диалога и рассказ.</div>
+<div class="q" data-id="7.1" data-t="t"><span class="n">7.1</span> A: <span class="gap">_____</span> (you / ever / be) to Georgia?</div>
+<div class="q" data-id="7.2" data-t="t"><span class="n">7.2</span> B: Yes, we <span class="gap">_____</span> (go) there on holiday two years ago.</div>
+<div class="q" data-id="7.3" data-t="t"><span class="n">7.3</span> A: <span class="gap">_____</span> (you / like) it?</div>
+<div class="q" data-id="7.4" data-t="t"><span class="n">7.4</span> B: Yes, it <span class="gap">_____</span> (be) wonderful. The food was great.</div>
+<div class="q" data-id="7.5" data-t="t"><span class="n">7.5</span> A: Where's Olga? <span class="gap">_____</span> (you / see) her?</div>
+<div class="q" data-id="7.6" data-t="t"><span class="n">7.6</span> B: Yes, she <span class="gap">_____</span> (leave) half an hour ago.</div>
+<div class="q" data-id="7.7" data-t="t"><span class="n">7.7</span> A: And Igor? — B: I don't know. I <span class="gap">_____</span> (not / see) him today.</div>
+<div class="q" data-id="7.8" data-t="t"><span class="n">7.8</span> Nina works in a bank. She <span class="gap">_____</span> (work) there since 2021.</div>
+<div class="q" data-id="7.9" data-t="t"><span class="n">7.9</span> Before that, she <span class="gap">_____</span> (be) a teacher.</div>
+<div class="q" data-id="7.10" data-t="t"><span class="n">7.10</span> She <span class="gap">_____</span> (teach) English at a school for five years.</div>
+<div class="q" data-id="7.11" data-t="t"><span class="n">7.11</span> She <span class="gap">_____</span> (not / enjoy) it very much, so she changed her job.</div>
+</div>
+
+<!-- ============ БЛОК 4 ============ -->
+<h2>Блок 4. Найди ошибку, перевод, о себе (~8 мин)</h2>
+
+<div class="task card">
+<div class="task-h">Задание 8. Найди ошибку и напиши предложение верно. Если ошибки нет — напиши OK.</div>
+<div class="q" data-id="8.1" data-t="t"><span class="n">8.1</span> I've seen this film last week.</div>
+<div class="q" data-id="8.2" data-t="t"><span class="n">8.2</span> When have you bought your laptop?</div>
+<div class="q" data-id="8.3" data-t="t"><span class="n">8.3</span> My parents have been married since thirty years.</div>
+<div class="q" data-id="8.4" data-t="t"><span class="n">8.4</span> I met Olga three years ago.</div>
+<div class="q" data-id="8.5" data-t="t"><span class="n">8.5</span> 'Have you ever been to Minsk?' 'Yes, I've been there in 2017.'</div>
+<div class="q" data-id="8.6" data-t="t"><span class="n">8.6</span> Anna has lost her phone, so she can't call you.</div>
+<div class="q" data-id="8.7" data-t="t"><span class="n">8.7</span> How long Tom has lived in Berlin?</div>
+<div class="q" data-id="8.8" data-t="t"><span class="n">8.8</span> Where have you been on Saturday evening?</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 9. Переведи на английский. Вопрос переводи, не отвечай на него. Подумай: сказано «когда» или время закончилось (past simple) — или важно сейчас, опыт, «сколько до сейчас» (present perfect)?</div>
+<div class="q" data-id="9.1" data-t="t"><span class="n">9.1</span> Я видел Анну вчера в супермаркете.</div>
+<div class="q" data-id="9.2" data-t="t"><span class="n">9.2</span> Ты не видел мои очки? Я не могу их найти.</div>
+<div class="q" data-id="9.3" data-t="t"><span class="n">9.3</span> Когда вы переехали в этот город? <span class="sub">(переехать — move)</span></div>
+<div class="q" data-id="9.4" data-t="t"><span class="n">9.4</span> Мы живём здесь с 2016 года.</div>
+<div class="q" data-id="9.5" data-t="t"><span class="n">9.5</span> Мой брат уехал в Москву три года назад.</div>
+<div class="q" data-id="9.6" data-t="t"><span class="n">9.6</span> Я никогда не был в Китае, а мой друг ездил туда в прошлом году.</div>
+<div class="q" data-id="9.7" data-t="t"><span class="n">9.7</span> Я жду тебя уже целый час!</div>
+<div class="q" data-id="9.8" data-t="t"><span class="n">9.8</span> — Ты уже поужинал? — Да, я поел полчаса назад.</div>
+<div class="q" data-id="9.9" data-t="t"><span class="n">9.9</span> Толстой написал много романов. <span class="sub">(роман — novel)</span></div>
+<div class="q" data-id="9.10" data-t="t"><span class="n">9.10</span> Как давно ты знаешь своего лучшего друга? Где вы познакомились? <span class="sub">(познакомиться — meet)</span></div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 10. О себе.</div>
+<div class="q" data-id="10.1" data-t="t"><span class="n">10.1</span> Когда ты последний раз ходил(а) в кино или ездил(а) в отпуск? Одно предложение с <span class="en">ago</span>.</div>
+<div class="q" data-id="10.2" data-t="t"><span class="n">10.2</span> Где ты побывал(а)? 2 предложения: опыт — <span class="en">I've been to …</span>, потом — когда это было (past simple).</div>
+</div>
+
+<!-- ============ БЛОК 5 ============ -->
+<h2 id="send">Блок 5. Перечитай и отправь ответы (~2 мин)</h2>
+
+<div class="note">Сначала пробеги глазами все ответы: есть «когда» (<span class="en">yesterday, ago, last…, in 2017, on Monday, when I was…</span>) или вопрос <span class="en">When…?</span> — past simple (<span class="en">saw, went, was</span>), без <span class="en">have</span>; нет «когда», важно сейчас, опыт или «сколько до сейчас» — <span class="en">have / has</span> + третья форма; <span class="en">for</span> + срок, <span class="en">since</span> + момент, <span class="en">ago</span> — после срока; в вопросе <span class="en">How long has Tom…, have your parents…</span>; год — без <span class="en">year</span>; искать — <span class="en">look for</span>, ждать — <span class="en">wait for</span>; и опечатки.</div>
+
+<div class="card nojs">
+<p>Напиши в Telegram одним сообщением:</p>
+<p class="en">Урок 014<br>1.1 …<br>1.2 …<br>…<br>N.M …<br>Время: … мин<br>Трудно: …</p>
+<p>Пропущенные задания можно не писать. Сомневаешься — добавь «?» к ответу. «Трудно» — что было непонятно или долго.</p>
+</div>
+
+<div class="card jsonly">
+<p id="count" class="sub"></p>
+<p><b>Сколько минут занял урок?</b> <span class="sub">(посчитано автоматически, можно исправить)</span></p>
+<input type="number" id="min" inputmode="numeric" min="0" max="300">
+<p><b>Что было трудно?</b> <span class="sub">(непонятное правило, слово, долго думал(а)…)</span></p>
+<textarea id="hard"></textarea>
+<button type="button" class="btn" id="copy">Скопировать ответы</button>
+<p id="msg"></p>
+<textarea id="out" readonly hidden></textarea>
+<p class="sub">Дальше открой чат в Telegram и вставь текст одним сообщением.</p>
+<button type="button" class="btn secondary" id="reset">Очистить все ответы</button>
+</div>
+
+</main>
+<script>
+(function () {
+  var LESSON = '014';
+  var KEY = 'egu-lesson-' + LESSON;
+  var st = { a: {}, sec: 0, min: '', hard: '' };
+  var store = null;
+  try {
+    store = window.localStorage;
+    var raw = store.getItem(KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      for (var k in saved) if (saved.hasOwnProperty(k)) st[k] = saved[k];
+    }
+  } catch (e) { store = null; }
+
+  function save() {
+    if (!store) return;
+    try { store.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  var lastActive = Date.now();
+  function touch() { lastActive = Date.now(); }
+  ['input', 'click', 'scroll', 'touchstart', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, touch, { passive: true });
+  });
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.q'));
+
+  // Порядок перехода по Tab и Enter — как на странице: блоки теории (.theory), тексты для чтения (.read)
+  // и задания. Теорию между заданиями не перепрыгиваем — фокус останавливается на ней.
+  var flow = Array.prototype.slice.call(document.querySelectorAll('.theory, .read, .q'));
+  function target(el) {
+    if (!el.classList.contains('q')) return el;
+    return el.querySelector('input[type=text]') || el.querySelector('button[tabindex="0"]');
+  }
+  function focusNext(el) {
+    var nx = flow[flow.indexOf(el) + 1];
+    var t = nx && target(nx);
+    if (t) { t.focus(); }
+    else if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); }
+  }
+  // прокручивать к началу блока теории — только при переходе с клавиатуры, не при касании
+  var viaKeys = false;
+  document.addEventListener('keydown', function () { viaKeys = true; }, true);
+  document.addEventListener('mousedown', function () { viaKeys = false; }, true);
+  document.addEventListener('touchstart', function () { viaKeys = false; }, { capture: true, passive: true });
+  flow.forEach(function (el) {
+    if (el.classList.contains('q')) return;
+    el.tabIndex = 0;
+    el.setAttribute('role', 'region');
+    var h = el.querySelector('h3');
+    el.setAttribute('aria-label', h ? h.textContent : 'Текст для чтения');
+    el.addEventListener('focus', function () {
+      if (!viaKeys) return;
+      setTimeout(function () {
+        var top = el.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ block: 'start' });
+      }, 0);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.target !== el || (e.key !== 'Enter' && e.keyCode !== 13)) return;
+      e.preventDefault();
+      focusNext(el);
+    });
+  });
+
+  function chipValue(letters, unsure) {
+    return letters.join(',') + (unsure ? '?' : '');
+  }
+
+  items.forEach(function (q) {
+    var id = q.getAttribute('data-id');
+    var type = q.getAttribute('data-t');
+    var box = document.createElement('div');
+    box.className = 'ans';
+    if (type === 'c') {
+      box.className += ' chips';
+      var opts = q.getAttribute('data-o').split('').concat(['?']);
+      var cur = st.a[id] || '';
+      var letters = cur.replace('?', '').split(',').filter(Boolean);
+      var unsure = cur.indexOf('?') !== -1;
+      var buttons = [];
+      var setTab = function (x) {
+        buttons.forEach(function (bb) { bb.tabIndex = (bb === x) ? 0 : -1; });
+      };
+      var apply = function () {
+        buttons.forEach(function (bb) {
+          var t = bb.textContent;
+          bb.setAttribute('aria-pressed', (t === '?' ? unsure : letters.indexOf(t) !== -1) ? 'true' : 'false');
+        });
+        var v = chipValue(letters, unsure);
+        if (v) st.a[id] = v; else delete st.a[id];
+        save(); updCount();
+      };
+      opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = o;
+        b.setAttribute('aria-label', o === '?' ? 'не знаю или не уверен(а)' : 'вариант ' + o);
+        b.setAttribute('aria-pressed', (o === '?' ? unsure : letters.indexOf(o) !== -1) ? 'true' : 'false');
+        // касание / пробел — переключить вариант
+        b.addEventListener('click', function () {
+          if (o === '?') {
+            unsure = !unsure;
+          } else {
+            var i = letters.indexOf(o);
+            if (i === -1) letters.push(o); else letters.splice(i, 1);
+            letters.sort();
+          }
+          apply();
+        });
+        b.tabIndex = -1;
+        b.addEventListener('focus', function () { setTab(b); });
+        b.addEventListener('keydown', function (e) {
+          // Enter — выбрать этот вариант (только его; «?» — пометить) и перейти к следующему элементу
+          if (e.key === 'Enter' || e.keyCode === 13) {
+            e.preventDefault();
+            if (o === '?') unsure = true; else letters = [o];
+            apply();
+            focusNext(q);
+            return;
+          }
+          var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1
+                : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          var nb = buttons[(buttons.indexOf(b) + d + buttons.length) % buttons.length];
+          setTab(nb); nb.focus();
+        });
+        buttons.push(b);
+        box.appendChild(b);
+      });
+      setTab(buttons.filter(function (bb) { return bb.getAttribute('aria-pressed') === 'true'; })[0] || buttons[0]);
+    } else {
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.setAttribute('autocapitalize', 'sentences');
+      inp.setAttribute('enterkeyhint', 'next');
+      inp.setAttribute('autocorrect', 'off');
+      inp.setAttribute('autocomplete', 'off');
+      inp.spellcheck = false;
+      inp.setAttribute('aria-label', 'ответ ' + id);
+      inp.value = st.a[id] || '';
+      inp.addEventListener('input', function () {
+        var v = inp.value.trim();
+        if (v) st.a[id] = inp.value; else delete st.a[id];
+        save(); updCount();
+      });
+      inp.addEventListener('keydown', function (e) {
+        if ((e.key !== 'Enter' && e.keyCode !== 13) || e.isComposing) return;
+        e.preventDefault();
+        focusNext(q);
+      });
+      box.appendChild(inp);
+    }
+    q.appendChild(box);
+  });
+
+  var minEl = document.getElementById('min');
+  var hardEl = document.getElementById('hard');
+  var outEl = document.getElementById('out');
+  var msgEl = document.getElementById('msg');
+  var countEl = document.getElementById('count');
+  var timerTop = document.getElementById('timerTop');
+
+  function autoMin() { return Math.max(1, Math.round(st.sec / 60)); }
+  function updTime() {
+    if (!st.min) minEl.value = st.sec > 0 ? autoMin() : '';
+    timerTop.textContent = st.sec > 0 ? ' Время на уроке: ' + autoMin() + ' мин.' : '';
+  }
+  function updCount() {
+    var done = items.filter(function (q) { return st.a[q.getAttribute('data-id')]; }).length;
+    countEl.textContent = 'Отвечено: ' + done + ' из ' + items.length + '.';
+  }
+
+  minEl.value = st.min || '';
+  hardEl.value = st.hard || '';
+  minEl.addEventListener('input', function () { st.min = minEl.value; save(); });
+  hardEl.addEventListener('input', function () { st.hard = hardEl.value; save(); });
+
+  // активное время: считаем, только пока страница видна и были действия за последние 3 минуты
+  setInterval(function () {
+    if (document.visibilityState !== 'hidden' && Date.now() - lastActive < 180000) {
+      st.sec += 10; save(); updTime();
+    }
+  }, 10000);
+
+  function oneLine(s) { return String(s).replace(/\s*\n+\s*/g, ' / ').trim(); }
+
+  function build() {
+    var lines = ['Урок ' + LESSON];
+    items.forEach(function (q) {
+      var id = q.getAttribute('data-id');
+      lines.push(id + ' ' + (st.a[id] ? oneLine(st.a[id]) : '—'));
+    });
+    lines.push('Время: ' + (st.min || autoMin()) + ' мин');
+    lines.push('Трудно: ' + (st.hard.trim() ? oneLine(st.hard) : '—'));
+    return lines.join('\n');
+  }
+
+  function fallbackCopy() {
+    outEl.hidden = false;
+    outEl.focus();
+    outEl.select();
+    try { outEl.setSelectionRange(0, outEl.value.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    msgEl.textContent = ok ? 'Скопировано ✓ Вставь в Telegram.'
+      : 'Не получилось скопировать автоматически: выдели текст ниже и скопируй вручную.';
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = build();
+    outEl.value = text;
+    outEl.hidden = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        msgEl.textContent = 'Скопировано ✓ Вставь в Telegram.';
+      }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!window.confirm('Стереть все ответы этого урока?')) return;
+    try { if (store) store.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+
+  updTime();
+  updCount();
+})();
+</script>
+</body>
+</html>
