@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Урок 015 · Пассив: is done, was done, is being done, has been done</title>
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --card:#ffffff; --line:#e3e1dc;
+  --accent:#2457c5; --accent-bg:#e8eefc; --ok:#1f7a3a; --bad:#b3261e; --gap:#a0a0a8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121214; --fg:#ececef; --muted:#a1a1a8; --card:#1c1c20; --line:#33333a;
+    --accent:#8fb0ff; --accent-bg:#1f2a44; --ok:#6fd38c; --bad:#ff8a80; --gap:#77777f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:19px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:1.5em;line-height:1.25;margin:.4em 0 .2em}
+h2{font-size:1.25em;margin:1.8em 0 .5em;padding-top:.6em;border-top:2px solid var(--line)}
+h3{font-size:1.05em;margin:1.3em 0 .4em}
+p,ul{margin:.5em 0}
+ul{padding-left:1.2em}
+li{margin:.25em 0}
+.sub{color:var(--muted);font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.theory{border-left:4px solid var(--accent)}
+.note{background:var(--accent-bg);border-radius:10px;padding:10px 12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95em}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-bg)}
+.en{font-weight:600}
+.x{color:var(--bad)} .v{color:var(--ok)}
+/* блоки теории и тексты для чтения: Tab/Enter останавливаются на них (tabindex ставит JS) */
+.theory:focus,.read:focus{outline:none}
+.theory:focus-visible,.read:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.task{margin-top:1.4em}
+.task-h{font-weight:700}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.n{display:inline-block;min-width:2.6em;font-weight:700;color:var(--accent)}
+.gap{color:var(--gap);letter-spacing:1px}
+.opts{margin:.3em 0 0 2.6em;color:var(--fg)}
+.opts span{display:inline-block;margin-right:.9em}
+.opts b{color:var(--accent)}
+/* поля ввода показываются только при включённом JavaScript */
+.jsonly{display:none}
+.js .jsonly{display:block}
+.js .nojs{display:none}
+.ans{margin:.45em 0 0 2.6em}
+input[type=text],input[type=number],textarea{
+  width:100%;font:inherit;font-size:18px;color:var(--fg);background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{min-height:4.5em;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;min-width:46px;height:44px;padding:0 12px;border-radius:22px;
+  border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;padding:14px;margin:12px 0;border-radius:12px;
+  border:0;background:var(--accent);color:var(--bg)}
+.btn.secondary{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+#out{min-height:10em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+#msg{font-weight:600;color:var(--ok);min-height:1.5em}
+.timer{font-size:.9em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Урок 015 · Пассив: is done, was done, is being done, has been done</h1>
+<p class="sub">Разделы 22–23 + разминка · ~45 минут</p>
+
+<div class="card">
+<p><b>Цель урока:</b> говорить о том, что делают с предметом, когда неважно или неизвестно, кто это делает: «офис убирают каждый день» — <span class="en">The office is cleaned every day</span>, «мост построили в 1990 году» — <span class="en">The bridge was built in 1990</span>, «машину ремонтируют» — <span class="en">The car is being repaired</span>, «у меня украли телефон» — <span class="en">My phone has been stolen</span>; и рассказывать, где и когда ты родился: <span class="en">I was born in…</span></p>
+<table>
+<tr><th>Блок</th><th>Что делаем</th><th>Мин.</th></tr>
+<tr><td>1</td><td>Разбор урока 014 и разминка — задание 1</td><td>10</td></tr>
+<tr><td>2</td><td>Раздел 22: пассив — is done, was done — теория, задания 2–4</td><td>14</td></tr>
+<tr><td>3</td><td>Раздел 23: is being done, has been done — теория, задания 5–7</td><td>11</td></tr>
+<tr><td>4</td><td>Найди ошибку, перевод, о себе — задания 8–10</td><td>8</td></tr>
+<tr><td>5</td><td>Перечитай и отправь ответы</td><td>2</td></tr>
+</table>
+<p class="sub">Если 45 минут закончились, а блок не доделан — ничего страшного: отправь то, что есть.</p>
+</div>
+
+<div class="note">
+<b>Сегодня суббота — два урока, это первый.</b> Второй — после твоих ответов на этот.<br>
+Главное сегодня — пассив. По-русски часто не говорят, кто сделал: «дом построили», «у меня украли телефон», «меня не пригласили». По-английски в таких фразах подлежащее — то, с чем это сделали, а глагол — <span class="en">be</span> + третья форма: <span class="en">The house was built. My phone has been stolen. I wasn't invited.</span> Начни с разбора урока 014 (блок 1); задание 1 тренирует те же правила на новых предложениях. Перед отправкой перечитай ответы: автозамена в полях выключена специально.
+</div>
+
+<div class="note nojs">
+<b>Как отвечать (поля для ввода не отображаются).</b> Пиши ответы в Telegram одним сообщением: первая строка <b>Урок 015</b>, дальше по строке на задание — номер и ответ, например:<br>
+<span class="en">1.3 (буква)<br>3.1 (предложение целиком)<br>7.1 (только то, что в пропуске)<br>8.3 OK</span><br>
+В заданиях с выбором — одна буква; сомневаешься — добавь «?». В конце добавь: <b>Время: … мин</b> и <b>Трудно: …</b> (см. последний блок).
+</div>
+<div class="note jsonly">
+Ответы вводи прямо на странице — они сохраняются сами, страницу можно закрыть и вернуться. В конце нажми <b>«Скопировать ответы»</b> и вставь текст в Telegram. С клавиатуры: Tab и Enter ведут дальше по странице — к следующему заданию или блоку теории; в выборе Enter выбирает вариант и переходит дальше, пробел — только отмечает.
+<span class="timer" id="timerTop"></span>
+</div>
+
+<!-- ============ БЛОК 1 ============ -->
+<h2>Блок 1. Разбор урока 014 и разминка (~10 мин)</h2>
+<p>Сначала прочитай разбор: что было не так, как правильно и почему. Потом задание 1 — те же правила на новых предложениях.</p>
+
+<div class="card theory">
+<h3>Разбор урока 014</h3>
+<p>Итог — 62 из 73 (85 %), без опечаток — 86 %; 50 минут — чуть дольше плана, поэтому сегодня заданий немного меньше. Главное — раздел 21: <b>25 из 25</b>. «Сказано когда → past simple» — 10 из 10 (<span class="en">I saw this film last week, When did you buy your laptop?, Tolstoy wrote a lot of novels</span>), ошибка уроков 012–013 (<span class="en">I've been there last year</span>) не повторилась ни разу. И перекоса в другую сторону нет: где «когда» не сказано — present perfect (<span class="en">Have you seen my glasses?, We have been living here since 2016</span>) — 6 из 6. <span class="en">for / since / ago</span> — без ошибок, порядок в вопросе с <span class="en">How long</span> — 3 из 3.</p>
+
+<h3>1. know, have (= иметь) — без -ing</h3>
+<p>Твои ответы: 1.7 <span class="x">I've been knowing Anna since 2015</span> → <span class="v">I've known Anna since 2015</span>; 4.3 <span class="x">I've been knowing Lena since 2012</span> → <span class="v">I've known Lena since 2012</span>.</p>
+<p><span class="en">know</span> (знать), <span class="en">have</span> (= иметь), <span class="en">like, love, want, understand, believe</span> — глаголы-состояния: формы с <span class="en">-ing</span> у них не бывает ни в настоящем (<span class="en">I know</span>, не <span class="x">I'm knowing</span>), ни в present perfect. «Сколько времени до сейчас» с ними — только <span class="en">have</span> + третья форма: <span class="en">I've known Pavel for years. How long have you had your car?</span> А <span class="en">have been + -ing</span> — для действий, которые идут: <span class="en">I've been waiting, she's been learning</span>.<br>
+В 9.10 у тебя верно (<span class="en">How long have you known your best friend?</span>), а в 1.7 и 4.3, похоже, сработало «since → have been + -ing». Проверка: глагол-состояние — значит, без <span class="en">-ing</span>.</p>
+
+<h3>2. Лишнее been</h3>
+<p>Твои ответы: 4.5 <span class="x">My parents have been had a country house…</span> → <span class="v">My parents have had a country house…</span>; 1.6 <span class="x">…he has been ridden a motorbike all his life</span> → <span class="v">…he has ridden</span> (или <span class="v">has been riding</span>) <span class="v">a motorbike all his life</span>.</p>
+<p>Три похожие конструкции — и у каждой свой смысл:</p>
+<ul>
+<li><span class="en">have</span> + третья форма — present perfect: <span class="en">I've had, he has ridden</span> (сделал, опыт, состояние до сейчас);</li>
+<li><span class="en">have been + -ing</span> — длительный: <span class="en">he has been riding</span> (делает до сейчас);</li>
+<li><span class="en">have been</span> + третья форма — уже пассив, «с ним это сделали»: <span class="en">This horse has been ridden by hundreds of children</span> — На этой лошади катались сотни детей. А <span class="en">he has been ridden</span> — «на нём ездили» (на дедушке!).</li>
+</ul>
+<p>Пассив — тема сегодняшнего урока (блоки 2–3): там <span class="en">been</span> + третья форма понадобится всерьёз, поэтому важно видеть, где оно лишнее.</p>
+
+<h3>3. a — перед одним предметом и сроком</h3>
+<p>Твои ответы: 1.8 <span class="x">I'm looking for good hotel there</span> → <span class="v">I'm looking for a good hotel there</span>; 3.5 <span class="x">month ago</span> → <span class="v">a month ago</span>.</p>
+<p>Один исчисляемый предмет, «какой-то» — перед ним <span class="en">a</span>, даже если есть прилагательное: <span class="en">a cheap flat, a long day, an old car</span>. Срок — <span class="en">a year, a month, an hour</span> (<span class="en">a</span> = «один»): <span class="en">a year ago, for a minute</span>. По-русски такого слова нет, поэтому оно и выпадает.</p>
+
+<h3>4. a few — «несколько»; the cinema</h3>
+<p>Твои ответы: 10.1 <span class="x">I was in cinema few years ago</span> → <span class="v">I went to the cinema a few years ago</span> (или <span class="v">I was at the cinema…</span>); 10.2 <span class="x">It was few monthes ago</span> → <span class="v">It was a few months ago</span>.</p>
+<p><span class="en">a few</span> — «несколько»; <span class="en">few</span> без <span class="en">a</span> — «мало, почти нет»: <span class="en">I've got a few questions</span> — У меня есть несколько вопросов; <span class="en">Few people know this</span> — Мало кто это знает. «В кино» — <span class="en">the cinema</span>, как <span class="en">the shop, the bank, the doctor</span>: <span class="en">go to the cinema</span> — пойти в кино, <span class="en">at the cinema</span> — в кино (там).<br>
+Грамматика урока в 10.1–10.2 — верна: <span class="en">ago</span> + past simple; <span class="en">I've been to Toulouse</span> (опыт), потом <span class="en">It was … ago</span> (когда).</p>
+
+<h3>5. Очки, джинсы — множественное число</h3>
+<p>Твой ответ (9.2): <span class="x">I can not find it</span> → <span class="v">I can't find them</span>.</p>
+<p>Очки по-английски — <span class="en">glasses</span>, мн. ч., как <span class="en">jeans, trousers, scissors</span>: <span class="en">My glasses are on the table.</span> <span class="en">Where are the scissors? — They're in the drawer.</span> «Одни очки» — <span class="en">a pair of glasses</span>. Похоже на <span class="en">a jeans</span> из урока 008: там <span class="en">a</span> с мн. ч., здесь <span class="en">it</span> вместо <span class="en">them</span>.</p>
+
+<h3>6. После did — начальная форма</h3>
+<p>Твой ответ (9.10): <span class="x">Where did you met?</span> → <span class="v">Where did you meet?</span></p>
+<p><span class="en">did</span> уже показывает прошлое, второй раз его не ставят: <span class="en">Did you see Max? What did she say?</span> В уроке 008 было 30 из 30 — похоже на спешку в конце; такое ловится при перечитывании.</p>
+
+<h3>Мелочи</h3>
+<ul>
+<li>Опечатки: 8.1 <span class="x">weeek</span> → <span class="v">week</span>; 10.2 <span class="x">monthes</span> → <span class="v">months</span> (<span class="en">-es</span> — только после <span class="en">s, sh, ch, x</span>: <span class="en">buses, watches</span>); 9.2 <span class="x">can not</span> → <span class="v">can't</span> или <span class="v">cannot</span> (слитно).</li>
+<li>1.8 <span class="en">been in Venice</span> → <span class="v">been to Venice</span>: «побывал, съездил» — <span class="en">been to</span>; <span class="en">been in</span> — «нахожусь там до сейчас». Это третий раз, хотя в 8.5, 9.6, 10.2 у тебя верно.</li>
+<li>9.7 <span class="en">I've been waiting for you one hour!</span> → <span class="v">…for you for an hour!</span> Перед сроком — <span class="en">for</span>, даже если уже есть <span class="en">wait for</span> (два <span class="en">for</span> — нормально); «час» — <span class="en">an hour</span>, а не <span class="en">one hour</span> (<span class="en">one</span> — когда важно «один, а не два»).</li>
+<li>9.1 <span class="en">I saw Anna yesterday in the supermarket</span> → обычно сначала где, потом когда: <span class="v">…in the supermarket yesterday</span>.</li>
+<li>1.1 <span class="en">in that bank</span>, 9.3 <span class="en">to that city</span> → «этот» — обычно <span class="v">this</span>; <span class="en">that</span> — «тот, там»: если далеко или о нём уже говорили.</li>
+<li>9.8 <span class="en">Have you had dinner?</span> — верно; «уже» можно подчеркнуть: <span class="v">Have you had dinner yet?</span></li>
+<li>5.1, 5.6 <span class="en">Yes I…</span> → <span class="v">Yes, I…</span> — после <span class="en">Yes / No</span> запятая.</li>
+</ul>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 1. У каждого пункта своя пометка — читай её. Переводы пиши целым предложением.</div>
+<div class="q" data-id="1.1" data-t="t"><span class="n">1.1</span> Переведи: Мы знаем нашего соседа уже пять лет. <span class="sub">(сосед — neighbour)</span></div>
+<div class="q" data-id="1.2" data-t="t"><span class="n">1.2</span> Найди ошибку и напиши верно (если ошибки нет — OK): My sister has been having her own flat since last year.</div>
+<div class="q" data-id="1.3" data-t="c" data-o="ABC"><span class="n">1.3</span> Выбери одну букву: Kate is a writer. She <span class="gap">_____</span> five books.
+<div class="opts"><span><b>A</b> has written</span><span><b>B</b> has been writing</span><span><b>C</b> has been written</span></div></div>
+<div class="q" data-id="1.4" data-t="t"><span class="n">1.4</span> Переведи: Мы ходили в кино несколько дней назад.</div>
+<div class="q" data-id="1.5" data-t="t"><span class="n">1.5</span> Найди ошибки (их две) и напиши верно: We stayed in nice small hotel for week.</div>
+<div class="q" data-id="1.6" data-t="t"><span class="n">1.6</span> Переведи оба вопроса, не отвечай на них: Твои джинсы новые? Где ты их купил?</div>
+<div class="q" data-id="1.7" data-t="t"><span class="n">1.7</span> Переведи: Ты когда-нибудь был в Праге? Я хочу поехать туда весной. <span class="sub">(вопрос переводи, не отвечай на него)</span></div>
+<div class="q" data-id="1.8" data-t="t"><span class="n">1.8</span> Переведи: Вчера я ждал Макса целый час. Почему он не позвонил?</div>
+</div>
+
+<!-- ============ БЛОК 2 ============ -->
+<h2>Блок 2. Раздел 22: пассив — is done, was done (~14 мин)</h2>
+<div class="card theory">
+<h3>Что такое пассив</h3>
+<p>По-русски часто говорят, не называя, кто делает: «офис убирают каждый день», «этот дом построили в 1990 году». Кто — неизвестно или неважно; важно, что происходит с предметом. По-английски этот предмет становится подлежащим, а глагол — пассивом (страдательный залог: «дом был построен»).</p>
+<table>
+<tr><th>актив — кто делает</th><th>пассив — что делают с предметом</th></tr>
+<tr><td><span class="en">Somebody cleans the office every day.</span><br>Кто-то убирает офис каждый день.</td><td><span class="en">The office is cleaned every day.</span><br>Офис убирают каждый день.</td></tr>
+<tr><td><span class="en">Somebody built this house in 1990.</span><br>Кто-то построил этот дом в 1990 году.</td><td><span class="en">This house was built in 1990.</span><br>Этот дом построили (был построен) в 1990 году.</td></tr>
+</table>
+
+<h3>Как строится: be + третья форма</h3>
+<table>
+<tr><th>время</th><th>форма</th><th>пример</th></tr>
+<tr><td>настоящее: обычно, всегда</td><td><span class="en">am / is / are</span> + третья форма</td><td><span class="en">Wine is made from grapes.</span> — Вино делают из винограда.<br><span class="en">Many cars are sold online now.</span> — Сейчас многие машины продают через интернет.</td></tr>
+<tr><td>прошедшее: когда-то, закончилось</td><td><span class="en">was / were</span> + третья форма</td><td><span class="en">The tower was built in 1889.</span> — Башню построили в 1889 году.<br><span class="en">Two windows were broken last night.</span> — Ночью разбили два окна.</td></tr>
+</table>
+<p>Третья форма — та же, что в present perfect: у правильных глаголов — <span class="en">-ed</span> (<span class="en">cleaned, invited, painted</span>), у неправильных — третья колонка таблицы ниже (<span class="en">built, made, taken, stolen</span>). Вторая форма (<span class="en">stole, wrote</span>) после <span class="en">be</span> не ставится.</p>
+
+<h3>Отрицание и вопрос</h3>
+<ul>
+<li>Отрицание — <span class="en">not</span> после <span class="en">be</span>: <span class="en">Cards aren't accepted here.</span> — Карты здесь не принимают. <span class="en">We weren't told about it.</span> — Нам об этом не сказали.</li>
+<li>Вопрос — <span class="en">be</span> перед подлежащим, третья форма — после него: <span class="en">Is breakfast included?</span> — Завтрак включён? <span class="en">When was the telephone invented?</span> — Когда изобрели телефон? <span class="en">How often are the trains cleaned?</span><br>
+Порядок — как в <span class="en">How long has Max…?</span>: <span class="en">When + was + the telephone + invented?</span> (не <span class="x">When was invented the telephone?</span>)</li>
+</ul>
+
+<h3>by — кто сделал</h3>
+<p>Обычно в пассиве не говорят, кто сделал: это неизвестно или неважно. Если важно — <span class="en">by</span>: <span class="en">The telephone was invented by Alexander Bell.</span> — Телефон изобрёл Александр Белл. <span class="en">These cakes were made by my mum.</span> — Эти торты испекла мама. По-русски здесь творительный падеж без предлога («изобретён Беллом»), по-английски — <span class="en">by</span>.</p>
+
+<h3>Родился — was born</h3>
+<p>По-русски «родился» звучит так, будто человек что-то сделал сам; по-английски это пассив, и о себе — почти всегда в прошедшем: <span class="en">I was born in 1988.</span> — Я родился в 1988 году. <span class="en">My sister was born in July.</span> <span class="en">Where was Mozart born?</span> — Где родился Моцарт? Год — без <span class="en">year</span>; обычно сначала где, потом когда: <span class="en">I was born in Omsk in 1988.</span></p>
+
+<h3>Частые ошибки</h3>
+<ul>
+<li><span class="x">The bridge built in 1990</span> → <span class="v">The bridge was built in 1990</span>: без <span class="en">was</span> получается, что мост «построил» сам.</li>
+<li><span class="x">I born in Moscow</span>, <span class="x">I am born in Moscow</span> → <span class="v">I was born in Moscow</span>.</li>
+<li><span class="x">English speaks here</span> → <span class="v">English is spoken here</span>: по-русски «говорят» — без «кто», по-английски нужен пассив.</li>
+<li>«Как это называется?» — <span class="x">How is it called?</span> → <span class="v">What is it called?</span> (или <span class="v">What's the name of…?</span>)</li>
+</ul>
+
+<h3>Глаголы урока: три формы</h3>
+<table class="en">
+<tr><th>глагол</th><th>прошедшее</th><th>третья форма</th></tr>
+<tr><td>be</td><td>was / were</td><td>been</td></tr>
+<tr><td>bite</td><td>bit</td><td>bitten</td></tr>
+<tr><td>break</td><td>broke</td><td>broken</td></tr>
+<tr><td>build</td><td>built</td><td>built</td></tr>
+<tr><td>cut</td><td>cut</td><td>cut</td></tr>
+<tr><td>find</td><td>found</td><td>found</td></tr>
+<tr><td>make</td><td>made</td><td>made</td></tr>
+<tr><td>pay</td><td>paid</td><td>paid</td></tr>
+<tr><td>sell</td><td>sold</td><td>sold</td></tr>
+<tr><td>send</td><td>sent</td><td>sent</td></tr>
+<tr><td>show</td><td>showed</td><td>shown</td></tr>
+<tr><td>speak</td><td>spoke</td><td>spoken</td></tr>
+<tr><td>steal</td><td>stole</td><td>stolen</td></tr>
+<tr><td>take</td><td>took</td><td>taken</td></tr>
+<tr><td>tell</td><td>told</td><td>told</td></tr>
+<tr><td>write</td><td>wrote</td><td>written</td></tr>
+</table>
+<p class="sub">Правильные — <span class="en">clean, wash, invite, repair, paint, use, open, plant, damage, watch, serve, call, invent, accept</span> — с <span class="en">-ed</span> (<span class="en">use → used, damage → damaged</span>). Сначала попробуй по памяти; если подсмотрел(а) третью форму — добавь к ответу «?».</p>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 2. Выбери одну букву. Подумай: с предметом что-то делают (пассив: <span class="en">is / was</span> + третья форма) — или он сам делает (актив)? Сейчас обычно или в прошлом?</div>
+<div class="q" data-id="2.1" data-t="c" data-o="ABC"><span class="n">2.1</span> This bridge <span class="gap">_____</span> in 1932.
+<div class="opts"><span><b>A</b> built</span><span><b>B</b> is built</span><span><b>C</b> was built</span></div></div>
+<div class="q" data-id="2.2" data-t="c" data-o="ABC"><span class="n">2.2</span> Cheese <span class="gap">_____</span> from milk.
+<div class="opts"><span><b>A</b> is made</span><span><b>B</b> was made</span><span><b>C</b> makes</span></div></div>
+<div class="q" data-id="2.3" data-t="c" data-o="ABC"><span class="n">2.3</span> 'Where <span class="gap">_____</span>?' 'In Kazan.'
+<div class="opts"><span><b>A</b> were you born</span><span><b>B</b> are you born</span><span><b>C</b> did you born</span></div></div>
+<div class="q" data-id="2.4" data-t="c" data-o="ABC"><span class="n">2.4</span> My grandfather <span class="gap">_____</span> this table himself.
+<div class="opts"><span><b>A</b> made</span><span><b>B</b> was made</span><span><b>C</b> is made</span></div></div>
+<div class="q" data-id="2.5" data-t="c" data-o="ABC"><span class="n">2.5</span> In our hotel, the rooms <span class="gap">_____</span> every day.
+<div class="opts"><span><b>A</b> clean</span><span><b>B</b> are cleaned</span><span><b>C</b> is cleaned</span></div></div>
+<div class="q" data-id="2.6" data-t="c" data-o="ABC"><span class="n">2.6</span> There was an accident on our street yesterday. Two people <span class="gap">_____</span> to hospital.
+<div class="opts"><span><b>A</b> took</span><span><b>B</b> were taken</span><span><b>C</b> was taken</span></div></div>
+<div class="q" data-id="2.7" data-t="c" data-o="ABC"><span class="n">2.7</span> 'Is this a new film?' 'No, it <span class="gap">_____</span> in 1999.'
+<div class="opts"><span><b>A</b> is made</span><span><b>B</b> was made</span><span><b>C</b> made</span></div></div>
+<div class="q" data-id="2.8" data-t="c" data-o="ABC"><span class="n">2.8</span> Spanish <span class="gap">_____</span> in Mexico.
+<div class="opts"><span><b>A</b> speaks</span><span><b>B</b> is speaking</span><span><b>C</b> is spoken</span></div></div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 3. Составь предложение из слов в скобках — в пассиве. <b>3.1–3.4 — настоящее</b> (<span class="en">am / is / are</span> + третья форма), <b>3.5–3.8 — прошедшее</b> (<span class="en">was / were</span> + третья форма). Со знаком «?» — вопрос. Пример: (the office / clean / every day) → <span class="en">The office is cleaned every day.</span></div>
+<div class="q" data-id="3.1" data-t="t"><span class="n">3.1</span> (these cars / make / in Korea)</div>
+<div class="q" data-id="3.2" data-t="t"><span class="n">3.2</span> (how often / the grass / cut?)</div>
+<div class="q" data-id="3.3" data-t="t"><span class="n">3.3</span> (this room / not / use / very often)</div>
+<div class="q" data-id="3.4" data-t="t"><span class="n">3.4</span> (what / this fish / call / in English?)</div>
+<div class="q" data-id="3.5" data-t="t"><span class="n">3.5</span> (my bike / steal / last night)</div>
+<div class="q" data-id="3.6" data-t="t"><span class="n">3.6</span> (when / this church / build?)</div>
+<div class="q" data-id="3.7" data-t="t"><span class="n">3.7</span> (we / not / invite / to Lena's wedding)</div>
+<div class="q" data-id="3.8" data-t="t"><span class="n">3.8</span> (these photos / take / by my brother)</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 4. was born и by. У каждого пункта своя пометка. В 4.3–4.6 перепиши предложение так, чтобы оно начиналось со слов после стрелки: пассив + <span class="en">by</span> (кто сделал); время — то же, что в исходном.</div>
+<div class="q" data-id="4.1" data-t="t"><span class="n">4.1</span> Напиши, где и когда родился Пушкин: (Pushkin / Moscow / 1799)</div>
+<div class="q" data-id="4.2" data-t="t"><span class="n">4.2</span> Переведи вопрос, не отвечай на него: Где родились твои родители?</div>
+<div class="q" data-id="4.3" data-t="t"><span class="n">4.3</span> Tolstoy wrote <i>War and Peace</i>. → <span class="en"><i>War and Peace</i> …</span></div>
+<div class="q" data-id="4.4" data-t="t"><span class="n">4.4</span> A dog bit my son yesterday. → <span class="en">My son …</span></div>
+<div class="q" data-id="4.5" data-t="t"><span class="n">4.5</span> Millions of people watch this show. → <span class="en">This show …</span></div>
+<div class="q" data-id="4.6" data-t="t"><span class="n">4.6</span> The police found our car two days later. → <span class="en">Our car …</span></div>
+</div>
+
+<!-- ============ БЛОК 3 ============ -->
+<h2>Блок 3. Раздел 23: is being done, has been done (~11 мин)</h2>
+<div class="card theory">
+<h3>Сейчас, в процессе — is / are being + третья форма</h3>
+<p>Это present continuous (<span class="en">is doing</span>) в пассиве: с предметом что-то делают прямо сейчас или в эти дни.</p>
+<ul>
+<li><span class="en">The bridge is closed. It's being painted.</span> — Мост закрыт: его красят.</li>
+<li><span class="en">New flats are being built near the station.</span> — Возле вокзала строят новые дома (стройка идёт).</li>
+</ul>
+<p>Сравни: <span class="en">The office is cleaned every evening</span> (обычно) — <span class="en">The office is being cleaned now — come back in ten minutes</span> (прямо сейчас).</p>
+
+<h3>Уже сделано, важно сейчас — has / have been + третья форма</h3>
+<p>Это present perfect (<span class="en">has done</span>) в пассиве: сделано, и результат виден сейчас.</p>
+<ul>
+<li><span class="en">The kitchen has been painted.</span> — Кухню покрасили (и это видно: она светлая, пахнет краской).</li>
+<li><span class="en">Look! The window has been broken!</span> — Смотри, окно разбили!</li>
+<li><span class="en">I haven't been paid yet.</span> — Мне ещё не заплатили.</li>
+<li><span class="en">Has the email been sent?</span> — Письмо отправили?</li>
+</ul>
+
+<h3>Сказано «когда» — was / were, как в уроке 014</h3>
+<p>Правило урока 014 работает и в пассиве: результат сейчас, время не названо — <span class="en">has / have been</span>; сказано, когда (<span class="en">yesterday, last week, ago, in 2019</span>), — <span class="en">was / were</span>.</p>
+<table>
+<tr><th>результат сейчас — has / have been</th><th>сказано «когда» — was / were</th></tr>
+<tr><td><span class="en">The room has been cleaned.</span><br>Комната убрана (чистая).</td><td><span class="en">The room was cleaned yesterday.</span><br>Комнату убрали вчера.</td></tr>
+<tr><td><span class="en">The letter has been sent.</span><br>Письмо отправлено.</td><td><span class="en">The letter was sent on Monday.</span><br>Письмо отправили в понедельник.</td></tr>
+</table>
+
+<h3>Сводка: четыре формы пассива</h3>
+<table>
+<tr><th>форма</th><th>когда</th><th>пример</th></tr>
+<tr><td class="en">is / are cleaned</td><td>обычно, всегда</td><td><span class="en">The office is cleaned every day.</span></td></tr>
+<tr><td class="en">is / are being cleaned</td><td>сейчас, в процессе</td><td><span class="en">The office is being cleaned at the moment.</span></td></tr>
+<tr><td class="en">has / have been cleaned</td><td>уже сделано, результат сейчас</td><td><span class="en">The office has been cleaned — it looks great.</span></td></tr>
+<tr><td class="en">was / were cleaned</td><td>сказано «когда», закончилось</td><td><span class="en">The office was cleaned yesterday.</span></td></tr>
+</table>
+
+<h3>being или been?</h3>
+<p><span class="en">being</span> — после <span class="en">am / is / are</span>: <span class="en">is being painted</span> (сейчас). <span class="en">been</span> — после <span class="en">have / has</span>: <span class="en">has been painted</span> (уже). <span class="x">is been painted</span>, <span class="x">has being painted</span> — ошибка.<br>
+И вспомни разбор урока 014: <span class="en">has been</span> + третья форма — всегда пассив («с ним это сделали»), поэтому <span class="en">he has ridden</span> (он ездил) и <span class="en">it has been ridden</span> (на нём ездили) — не одно и то же.</p>
+
+<h3>Частые ошибки</h3>
+<ul>
+<li><span class="x">The house is painting now</span> → <span class="v">The house is being painted now</span>: «дом красят», а не «дом красит».</li>
+<li><span class="x">My car has repaired</span> → <span class="v">My car has been repaired</span>: без <span class="en">been</span> машина будто «сама починила» что-то.</li>
+</ul>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 5. Что с этим делают прямо сейчас? Напиши предложение целиком: <span class="en">is / are being</span> + третья форма. Пример: (the car / wash) → <span class="en">The car is being washed.</span></div>
+<div class="q" data-id="5.1" data-t="t"><span class="n">5.1</span> (a new school / build / in our street)</div>
+<div class="q" data-id="5.2" data-t="t"><span class="n">5.2</span> (the windows / clean)</div>
+<div class="q" data-id="5.3" data-t="t"><span class="n">5.3</span> (my laptop / repair)</div>
+<div class="q" data-id="5.4" data-t="t"><span class="n">5.4</span> (the floor / wash)</div>
+<div class="q" data-id="5.5" data-t="t"><span class="n">5.5</span> (the film / show / on TV / right now)</div>
+<div class="q" data-id="5.6" data-t="t"><span class="n">5.6</span> Вопрос: (the meeting room / use / at the moment?)</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 6. Выбери одну букву: обычно (<span class="en">is cleaned</span>), сейчас (<span class="en">is being cleaned</span>), уже сделано (<span class="en">has been cleaned</span>) или сказано «когда» (<span class="en">was cleaned</span>)?</div>
+<div class="q" data-id="6.1" data-t="c" data-o="ABCD"><span class="n">6.1</span> You can't use the lift at the moment. It <span class="gap">_____</span>.
+<div class="opts"><span><b>A</b> is being repaired</span><span><b>B</b> is repaired</span><span><b>C</b> has been repaired</span><span><b>D</b> was repaired</span></div></div>
+<div class="q" data-id="6.2" data-t="c" data-o="ABCD"><span class="n">6.2</span> The lift is working again. It <span class="gap">_____</span>.
+<div class="opts"><span><b>A</b> is being repaired</span><span><b>B</b> has repaired</span><span><b>C</b> has been repaired</span><span><b>D</b> is repairing</span></div></div>
+<div class="q" data-id="6.3" data-t="c" data-o="ABCD"><span class="n">6.3</span> My bike <span class="gap">_____</span> last week, but the police found it.
+<div class="opts"><span><b>A</b> has been stolen</span><span><b>B</b> is stolen</span><span><b>C</b> stole</span><span><b>D</b> was stolen</span></div></div>
+<div class="q" data-id="6.4" data-t="c" data-o="ABCD"><span class="n">6.4</span> Oh no! My wallet <span class="gap">_____</span>! I can't pay for the taxi.
+<div class="opts"><span><b>A</b> has been stolen</span><span><b>B</b> was stealing</span><span><b>C</b> has stolen</span><span><b>D</b> is stealing</span></div></div>
+<div class="q" data-id="6.5" data-t="c" data-o="ABC"><span class="n">6.5</span> In this hotel, breakfast <span class="gap">_____</span> from 7 to 10 every morning.
+<div class="opts"><span><b>A</b> has been served</span><span><b>B</b> is being served</span><span><b>C</b> is served</span></div></div>
+<div class="q" data-id="6.6" data-t="c" data-o="ABC"><span class="n">6.6</span> 'Has this shirt been washed?' 'No, it <span class="gap">_____</span> yet.'
+<div class="opts"><span><b>A</b> wasn't washed</span><span><b>B</b> hasn't been washed</span><span><b>C</b> hasn't washed</span></div></div>
+<div class="q" data-id="6.7" data-t="c" data-o="ABC"><span class="n">6.7</span> We <span class="gap">_____</span> to Anna's birthday party, so we're not going.
+<div class="opts"><span><b>A</b> haven't invited</span><span><b>B</b> aren't inviting</span><span><b>C</b> haven't been invited</span></div></div>
+<div class="q" data-id="6.8" data-t="c" data-o="ABC"><span class="n">6.8</span> This castle <span class="gap">_____</span> in the 15th century.
+<div class="opts"><span><b>A</b> has been built</span><span><b>B</b> was built</span><span><b>C</b> is being built</span></div></div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 7. Прочитай про новый парк и раскрой скобки: пассив в нужной форме (<span class="en">is done, was done, is being done, has been done</span>). Пиши только то, что в пропуске; в 7.6 — оба пропуска через «…».</div>
+<div class="card read" lang="en"><p>Our town has a new park. People love it: there is a lake, a café and a lot of trees.</p></div>
+<div class="q" data-id="7.1" data-t="t"><span class="n">7.1</span> The park <span class="gap">_____</span> (open) last month.</div>
+<div class="q" data-id="7.2" data-t="t"><span class="n">7.2</span> Before that, the land <span class="gap">_____</span> (use) as a car park for many years.</div>
+<div class="q" data-id="7.3" data-t="t"><span class="n">7.3</span> Since then, more than two hundred new trees <span class="gap">_____</span> (plant).</div>
+<div class="q" data-id="7.4" data-t="t"><span class="n">7.4</span> A big playground <span class="gap">_____</span> (build) at the moment.</div>
+<div class="q" data-id="7.5" data-t="t"><span class="n">7.5</span> The paths <span class="gap">_____</span> (clean) every morning, so the park always looks nice.</div>
+<div class="q" data-id="7.6" data-t="t"><span class="n">7.6</span> Last week some benches <span class="gap">_____</span> (damage), but they <span class="gap">_____</span> (not / repair) yet.</div>
+</div>
+
+<!-- ============ БЛОК 4 ============ -->
+<h2>Блок 4. Найди ошибку, перевод, о себе (~8 мин)</h2>
+
+<div class="task card">
+<div class="task-h">Задание 8. Найди ошибку и напиши предложение верно. Если ошибки нет — напиши OK.</div>
+<div class="q" data-id="8.1" data-t="t"><span class="n">8.1</span> This house built in 1960.</div>
+<div class="q" data-id="8.2" data-t="t"><span class="n">8.2</span> Where are you born?</div>
+<div class="q" data-id="8.3" data-t="t"><span class="n">8.3</span> My car was repaired last week, and now it works well.</div>
+<div class="q" data-id="8.4" data-t="t"><span class="n">8.4</span> When was invented the radio?</div>
+<div class="q" data-id="8.5" data-t="t"><span class="n">8.5</span> The road is repairing, so we have to go another way.</div>
+<div class="q" data-id="8.6" data-t="t"><span class="n">8.6</span> My phone has been stolen yesterday.</div>
+<div class="q" data-id="8.7" data-t="t"><span class="n">8.7</span> Good news! Our old flat has been sold.</div>
+<div class="q" data-id="8.8" data-t="t"><span class="n">8.8</span> French speaks in many African countries.</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 9. Переведи на английский — используй пассив. Вопрос переводи, не отвечай на него. Подумай, какая форма: обычно (<span class="en">is done</span>), сказано «когда» или закончилось (<span class="en">was done</span>), сейчас (<span class="en">is being done</span>), уже сделано, важно сейчас (<span class="en">has been done</span>).</div>
+<div class="q" data-id="9.1" data-t="t"><span class="n">9.1</span> Этот мост построили сто лет назад.</div>
+<div class="q" data-id="9.2" data-t="t"><span class="n">9.2</span> Здесь говорят по-английски?</div>
+<div class="q" data-id="9.3" data-t="t"><span class="n">9.3</span> Мою машину сейчас ремонтируют.</div>
+<div class="q" data-id="9.4" data-t="t"><span class="n">9.4</span> У меня украли велосипед! <span class="sub">(только что обнаружил — его нет)</span></div>
+<div class="q" data-id="9.5" data-t="t"><span class="n">9.5</span> Меня не пригласили на свадьбу.</div>
+<div class="q" data-id="9.6" data-t="t"><span class="n">9.6</span> Моя бабушка родилась в деревне. <span class="sub">(деревня — village)</span></div>
+<div class="q" data-id="9.7" data-t="t"><span class="n">9.7</span> Эту картину нарисовал мой друг.</div>
+<div class="q" data-id="9.8" data-t="t"><span class="n">9.8</span> Как называется твоя улица?</div>
+<div class="q" data-id="9.9" data-t="t"><span class="n">9.9</span> Ключи уже нашли?</div>
+</div>
+
+<div class="task card">
+<div class="task-h">Задание 10. О себе.</div>
+<div class="q" data-id="10.1" data-t="t"><span class="n">10.1</span> Где и когда ты родился(-ась)? Одно предложение.</div>
+<div class="q" data-id="10.2" data-t="t"><span class="n">10.2</span> Что в твоём городе, на твоей улице или дома сейчас строят или ремонтируют — или что недавно сделали? 1–2 предложения с <span class="en">is / are being …</span> или <span class="en">has / have been …</span></div>
+</div>
+
+<!-- ============ БЛОК 5 ============ -->
+<h2 id="send">Блок 5. Перечитай и отправь ответы (~2 мин)</h2>
+
+<div class="note">Сначала пробеги глазами все ответы: в пассиве всегда есть <span class="en">be</span> (<span class="en">is, are, was, were, is being, has been</span>) + третья форма (<span class="en">built, stolen, written</span> — не <span class="en">stole, wrote</span>); родился — <span class="en">was born</span>; в вопросе <span class="en">be</span> — перед подлежащим: <span class="en">When was the bridge built? Where were you born?</span>; сказано «когда» (<span class="en">yesterday, last…, ago, in 1990</span>) — <span class="en">was / were</span>, а не <span class="en">has been</span>; сейчас, в процессе — <span class="en">is being</span>; <span class="en">know</span> и <span class="en">have</span> (= иметь) — без <span class="en">-ing</span>; <span class="en">a</span> перед одним предметом и сроком (<span class="en">a good hotel, a week</span>), «несколько» — <span class="en">a few</span>; очки, джинсы — <span class="en">they / them</span>; и опечатки.</div>
+
+<div class="card nojs">
+<p>Напиши в Telegram одним сообщением:</p>
+<p class="en">Урок 015<br>1.1 …<br>1.2 …<br>…<br>N.M …<br>Время: … мин<br>Трудно: …</p>
+<p>Пропущенные задания можно не писать. Сомневаешься — добавь «?» к ответу. «Трудно» — что было непонятно или долго.</p>
+</div>
+
+<div class="card jsonly">
+<p id="count" class="sub"></p>
+<p><b>Сколько минут занял урок?</b> <span class="sub">(посчитано автоматически, можно исправить)</span></p>
+<input type="number" id="min" inputmode="numeric" min="0" max="300">
+<p><b>Что было трудно?</b> <span class="sub">(непонятное правило, слово, долго думал(а)…)</span></p>
+<textarea id="hard"></textarea>
+<button type="button" class="btn" id="copy">Скопировать ответы</button>
+<p id="msg"></p>
+<textarea id="out" readonly hidden></textarea>
+<p class="sub">Дальше открой чат в Telegram и вставь текст одним сообщением.</p>
+<button type="button" class="btn secondary" id="reset">Очистить все ответы</button>
+</div>
+
+</main>
+<script>
+(function () {
+  var LESSON = '015';
+  var KEY = 'egu-lesson-' + LESSON;
+  var st = { a: {}, sec: 0, min: '', hard: '' };
+  var store = null;
+  try {
+    store = window.localStorage;
+    var raw = store.getItem(KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      for (var k in saved) if (saved.hasOwnProperty(k)) st[k] = saved[k];
+    }
+  } catch (e) { store = null; }
+
+  function save() {
+    if (!store) return;
+    try { store.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  var lastActive = Date.now();
+  function touch() { lastActive = Date.now(); }
+  ['input', 'click', 'scroll', 'touchstart', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, touch, { passive: true });
+  });
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.q'));
+
+  // Порядок перехода по Tab и Enter — как на странице: блоки теории (.theory), тексты для чтения (.read)
+  // и задания. Теорию между заданиями не перепрыгиваем — фокус останавливается на ней.
+  var flow = Array.prototype.slice.call(document.querySelectorAll('.theory, .read, .q'));
+  function target(el) {
+    if (!el.classList.contains('q')) return el;
+    return el.querySelector('input[type=text]') || el.querySelector('button[tabindex="0"]');
+  }
+  function focusNext(el) {
+    var nx = flow[flow.indexOf(el) + 1];
+    var t = nx && target(nx);
+    if (t) { t.focus(); }
+    else if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); }
+  }
+  // прокручивать к началу блока теории — только при переходе с клавиатуры, не при касании
+  var viaKeys = false;
+  document.addEventListener('keydown', function () { viaKeys = true; }, true);
+  document.addEventListener('mousedown', function () { viaKeys = false; }, true);
+  document.addEventListener('touchstart', function () { viaKeys = false; }, { capture: true, passive: true });
+  flow.forEach(function (el) {
+    if (el.classList.contains('q')) return;
+    el.tabIndex = 0;
+    el.setAttribute('role', 'region');
+    var h = el.querySelector('h3');
+    el.setAttribute('aria-label', h ? h.textContent : 'Текст для чтения');
+    el.addEventListener('focus', function () {
+      if (!viaKeys) return;
+      setTimeout(function () {
+        var top = el.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ block: 'start' });
+      }, 0);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.target !== el || (e.key !== 'Enter' && e.keyCode !== 13)) return;
+      e.preventDefault();
+      focusNext(el);
+    });
+  });
+
+  function chipValue(letters, unsure) {
+    return letters.join(',') + (unsure ? '?' : '');
+  }
+
+  items.forEach(function (q) {
+    var id = q.getAttribute('data-id');
+    var type = q.getAttribute('data-t');
+    var box = document.createElement('div');
+    box.className = 'ans';
+    if (type === 'c') {
+      box.className += ' chips';
+      var opts = q.getAttribute('data-o').split('').concat(['?']);
+      var cur = st.a[id] || '';
+      var letters = cur.replace('?', '').split(',').filter(Boolean);
+      var unsure = cur.indexOf('?') !== -1;
+      var buttons = [];
+      var setTab = function (x) {
+        buttons.forEach(function (bb) { bb.tabIndex = (bb === x) ? 0 : -1; });
+      };
+      var apply = function () {
+        buttons.forEach(function (bb) {
+          var t = bb.textContent;
+          bb.setAttribute('aria-pressed', (t === '?' ? unsure : letters.indexOf(t) !== -1) ? 'true' : 'false');
+        });
+        var v = chipValue(letters, unsure);
+        if (v) st.a[id] = v; else delete st.a[id];
+        save(); updCount();
+      };
+      opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = o;
+        b.setAttribute('aria-label', o === '?' ? 'не знаю или не уверен(а)' : 'вариант ' + o);
+        b.setAttribute('aria-pressed', (o === '?' ? unsure : letters.indexOf(o) !== -1) ? 'true' : 'false');
+        // касание / пробел — переключить вариант
+        b.addEventListener('click', function () {
+          if (o === '?') {
+            unsure = !unsure;
+          } else {
+            var i = letters.indexOf(o);
+            if (i === -1) letters.push(o); else letters.splice(i, 1);
+            letters.sort();
+          }
+          apply();
+        });
+        b.tabIndex = -1;
+        b.addEventListener('focus', function () { setTab(b); });
+        b.addEventListener('keydown', function (e) {
+          // Enter — выбрать этот вариант (только его; «?» — пометить) и перейти к следующему элементу
+          if (e.key === 'Enter' || e.keyCode === 13) {
+            e.preventDefault();
+            if (o === '?') unsure = true; else letters = [o];
+            apply();
+            focusNext(q);
+            return;
+          }
+          var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1
+                : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          var nb = buttons[(buttons.indexOf(b) + d + buttons.length) % buttons.length];
+          setTab(nb); nb.focus();
+        });
+        buttons.push(b);
+        box.appendChild(b);
+      });
+      setTab(buttons.filter(function (bb) { return bb.getAttribute('aria-pressed') === 'true'; })[0] || buttons[0]);
+    } else {
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.setAttribute('autocapitalize', 'sentences');
+      inp.setAttribute('enterkeyhint', 'next');
+      inp.setAttribute('autocorrect', 'off');
+      inp.setAttribute('autocomplete', 'off');
+      inp.spellcheck = false;
+      inp.setAttribute('aria-label', 'ответ ' + id);
+      inp.value = st.a[id] || '';
+      inp.addEventListener('input', function () {
+        var v = inp.value.trim();
+        if (v) st.a[id] = inp.value; else delete st.a[id];
+        save(); updCount();
+      });
+      inp.addEventListener('keydown', function (e) {
+        if ((e.key !== 'Enter' && e.keyCode !== 13) || e.isComposing) return;
+        e.preventDefault();
+        focusNext(q);
+      });
+      box.appendChild(inp);
+    }
+    q.appendChild(box);
+  });
+
+  var minEl = document.getElementById('min');
+  var hardEl = document.getElementById('hard');
+  var outEl = document.getElementById('out');
+  var msgEl = document.getElementById('msg');
+  var countEl = document.getElementById('count');
+  var timerTop = document.getElementById('timerTop');
+
+  function autoMin() { return Math.max(1, Math.round(st.sec / 60)); }
+  function updTime() {
+    if (!st.min) minEl.value = st.sec > 0 ? autoMin() : '';
+    timerTop.textContent = st.sec > 0 ? ' Время на уроке: ' + autoMin() + ' мин.' : '';
+  }
+  function updCount() {
+    var done = items.filter(function (q) { return st.a[q.getAttribute('data-id')]; }).length;
+    countEl.textContent = 'Отвечено: ' + done + ' из ' + items.length + '.';
+  }
+
+  minEl.value = st.min || '';
+  hardEl.value = st.hard || '';
+  minEl.addEventListener('input', function () { st.min = minEl.value; save(); });
+  hardEl.addEventListener('input', function () { st.hard = hardEl.value; save(); });
+
+  // активное время: считаем, только пока страница видна и были действия за последние 3 минуты
+  setInterval(function () {
+    if (document.visibilityState !== 'hidden' && Date.now() - lastActive < 180000) {
+      st.sec += 10; save(); updTime();
+    }
+  }, 10000);
+
+  function oneLine(s) { return String(s).replace(/\s*\n+\s*/g, ' / ').trim(); }
+
+  function build() {
+    var lines = ['Урок ' + LESSON];
+    items.forEach(function (q) {
+      var id = q.getAttribute('data-id');
+      lines.push(id + ' ' + (st.a[id] ? oneLine(st.a[id]) : '—'));
+    });
+    lines.push('Время: ' + (st.min || autoMin()) + ' мин');
+    lines.push('Трудно: ' + (st.hard.trim() ? oneLine(st.hard) : '—'));
+    return lines.join('\n');
+  }
+
+  function fallbackCopy() {
+    outEl.hidden = false;
+    outEl.focus();
+    outEl.select();
+    try { outEl.setSelectionRange(0, outEl.value.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    msgEl.textContent = ok ? 'Скопировано ✓ Вставь в Telegram.'
+      : 'Не получилось скопировать автоматически: выдели текст ниже и скопируй вручную.';
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = build();
+    outEl.value = text;
+    outEl.hidden = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        msgEl.textContent = 'Скопировано ✓ Вставь в Telegram.';
+      }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!window.confirm('Стереть все ответы этого урока?')) return;
+    try { if (store) store.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+
+  updTime();
+  updCount();
+})();
+</script>
+</body>
+</html>
